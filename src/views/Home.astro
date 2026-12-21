@@ -54,7 +54,7 @@ const hero = Object.values(heroFiles)[0]?.default;
         {projects.map((p) => (
           <li>
             <a class="tile" href={`${route(lang, 'projects')}${p.data.url}/`}>
-              {(p.data.cover ?? coverFor(p.data.key)) ? <Image src={(p.data.cover ?? coverFor(p.data.key))!} alt="" width={480} /> : <span class="ph" />}
+              {(p.data.cover ?? coverFor(p.data.key)) ? <Image src={(p.data.cover ?? coverFor(p.data.key))!} alt="" width={480} densities={[1, 2]} /> : <span class="ph" />}
               <span class="tile-label">{p.data.short ?? p.data.title}<span class="go"><Icon name="arrow" /></span></span>
             </a>
           </li>

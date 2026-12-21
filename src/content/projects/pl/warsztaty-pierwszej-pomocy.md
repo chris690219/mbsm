@@ -8,6 +8,8 @@ summary: "Bezpłatne warsztaty pierwszej pomocy dla mieszkańców gminy Kosakowo
 status: current
 period: "2024–2026"
 audience: "Mieszkańcy gminy Kosakowo"
+cover: ../../../assets/projects/pierwsza-pomoc.jpg
+coverAlt: "Dwóch ratowników w czerwonych kombinezonach i kaskach podczas ćwiczeń na zamarzniętym akwenie"
 order: 4
 ---
 

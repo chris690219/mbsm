@@ -8,6 +8,8 @@ summary: "Free first aid workshops for residents of Kosakowo municipality. Third
 status: current
 period: "2024–2026"
 audience: "Residents of Kosakowo municipality"
+cover: ../../../assets/projects/pierwsza-pomoc.jpg
+coverAlt: "Two rescuers in red suits and helmets during training on a frozen lake"
 order: 4
 ---
 
