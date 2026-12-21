@@ -12,13 +12,18 @@ export const org = {
   osm: 'https://www.openstreetmap.org/search?query=Nadmorska%2036%2C%20Mechelinki',
 } as const;
 
-/** Partnerzy na stronie głównej. Logo (plik w src/assets/partners/) do uzupełnienia. */
-export const partners = [
-  { name: 'Gmina Kosakowo' },
-  { name: 'Akademia Marynarki Wojennej' },
-  { name: 'PZMiNW' },
-  { name: 'Formoza Dive' },
-  { name: 'Akwarium Gdyńskie' },
-] as { name: string; url?: string }[];
+import type { ImageMetadata } from 'astro';
+import logoKosakowo from './assets/partners/gmina-kosakowo.png';
+import logoJit from './assets/partners/jit-team.png';
+import logoGsp from './assets/partners/gas-storage-poland.png';
+import logoTicada from './assets/partners/ticada.png';
+
+/** Partnerzy na stronie głównej (logo w src/assets/partners/). */
+export const partners: { name: string; url: string; logo: ImageMetadata }[] = [
+  { name: 'Gmina Kosakowo', url: 'https://gminakosakowo.pl', logo: logoKosakowo },
+  { name: 'Jit Team', url: 'https://jit.team', logo: logoJit },
+  { name: 'Gas Storage Poland', url: 'https://ipi.gasstoragepoland.pl', logo: logoGsp },
+  { name: 'Ticada', url: 'https://ticada.pl', logo: logoTicada },
+];
 
 export const coords = '54°36′N / 18°30′E';
