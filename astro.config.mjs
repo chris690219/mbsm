@@ -2,8 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// SITE_URL i BASE_PATH ustawia workflow wersji testowej (GitHub Pages).
 export default defineConfig({
-  site: 'https://mbsm.org.pl',
+  site: process.env.SITE_URL ?? 'https://mbsm.org.pl',
+  base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'always',
   i18n: {
     locales: ['pl', 'en'],

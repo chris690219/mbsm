@@ -21,6 +21,7 @@ Wymaga Node.js 22 (wersja w `.nvmrc`).
 - `src/site.ts` – dane stowarzyszenia (adres, KRS, konto, partnerzy).
 - `deploy/` – przykładowa konfiguracja nginx z przekierowaniami ze starej strony.
 - `.github/workflows/deploy.yml` – build przy każdym PR, wdrożenie na serwer po merge do `main`.
+- `.github/workflows/pages.yml` – tymczasowa wersja testowa na https://chris690219.github.io/mbsm/.
 
 ## Dokumenty
 

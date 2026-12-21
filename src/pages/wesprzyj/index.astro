@@ -1,5 +1,6 @@
 ---
 import Simple from '../../views/Simple.astro';
+import { route } from '../../i18n/ui';
 import { org } from '../../site';
 ---
 <Simple lang="pl" page="support">
@@ -9,6 +10,6 @@ import { org } from '../../site';
 <h2>Darowizna</h2>
 <p>Konto ({org.bank.name}): <strong>{org.bank.account}</strong><br />Odbiorca: {org.name}<br />Tytuł: „Darowizna na cele statutowe”</p>
 <h2>Współpraca i sponsoring</h2>
-<p>Chcesz wesprzeć konkretny projekt, przekazać sprzęt albo zostać wolontariuszem? <a href="/kontakt/">Skontaktuj się z nami</a>.</p>
+<p>Chcesz wesprzeć konkretny projekt, przekazać sprzęt albo zostać wolontariuszem? <a href={route('pl', 'contact')}>Skontaktuj się z nami</a>.</p>
 <style>.big { font-size: 2rem; font-weight: 900; color: var(--navy); }</style>
 </Simple>

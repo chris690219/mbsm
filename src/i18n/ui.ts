@@ -164,8 +164,17 @@ export function t(lang: Lang, key: UiKey): string {
   return ui[lang][key] ?? ui.pl[key];
 }
 
+/** Prefiks adresu, gdy strona nie stoi w katalogu głównym domeny (np. testowo na GitHub Pages). */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Adres sekcji z uwzględnieniem prefiksu. Linki wewnętrzne buduj zawsze przez tę funkcję. */
 export function route(lang: Lang, key: RouteKey): string {
-  return routes[key][lang];
+  return BASE + routes[key][lang];
+}
+
+/** Dowolna ścieżka wewnętrzna z prefiksem, np. asset('/favicon.svg'). */
+export function asset(path: string): string {
+  return BASE + path;
 }
 
 export function formatDate(date: Date, lang: Lang): string {
