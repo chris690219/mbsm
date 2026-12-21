@@ -3,7 +3,7 @@ lang: pl
 key: rescue-eco-patrol
 url: rescue-eco-patrol
 title: "Rescue Eco Patrol"
-short: "ON DUTY Mechelinki"
+short: "Rescue Eco Patrol"
 summary: "Patrole ratownicze na Zatoce Puckiej i Gdańskiej na pontonie RIB."
 status: current
 period: "od 2020"
