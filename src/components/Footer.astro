@@ -1,0 +1,47 @@
+---
+import { t, route, type Lang, type RouteKey } from '../i18n/ui';
+import { org, coords } from '../site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Rope from './Rope.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const links: RouteKey[] = ['about', 'offer', 'projects', 'news', 'calendar', 'gallery', 'support', 'contact'];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Rope color="#3b82c4" bg="var(--navy-deep)" />
+  <div class="container cols">
+    <a class="brand" href={route(lang, 'home')}>
+      <Logo size={80} />
+      <span><strong>MBSM</strong><small>{coords}</small></span>
+    </a>
+    <nav aria-label="Footer">
+      <ul class="links">
+        {links.map((k) => <li><a href={route(lang, k)}>{t(lang, `nav.${k}`)}</a></li>)}
+        <li><a href={route(lang, 'privacy')}>{t(lang, 'nav.privacy')}</a></li>
+        <li><a href={route(lang, 'accessibility')}>{t(lang, 'nav.accessibility')}</a></li>
+      </ul>
+    </nav>
+    <ul class="social">
+      <li><a href={org.facebook} rel="noopener"><Icon name="facebook" /><span class="sr">Facebook</span></a></li>
+    </ul>
+    <div class="legal">
+      <p>© {year} MBSM – {t(lang, 'footer.rights')}<br />KRS {org.krs} · NIP {org.nip}</p>
+      <p>{org.base.street}, {org.base.city}<br /><a href={`tel:${org.phone.replace(/\s/g, '')}`}>{org.phone}</a> · <a href={`mailto:${org.email}`}>{org.email}</a></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--navy-deep); color: #fff; font-size: 0.9rem; }
+  .cols { display: grid; gap: 1.5rem; padding-block: 2rem; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .cols { grid-template-columns: auto 1fr auto auto; } .legal { border-left: 1px solid rgba(255,255,255,0.4); padding-left: 1.5rem; } }
+  .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; }
+  .brand span { display: flex; flex-direction: column; line-height: 1; }
+  .brand strong { font-size: 1.8rem; font-weight: 900; }
+  a { color: #fff; }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .social { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.75rem; }
+  .social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--navy-deep); font-size: 1.4rem; }
+  .legal p { margin: 0 0 0.5rem; }
+</style>

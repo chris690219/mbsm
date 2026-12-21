@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { t, route, formatDate, type Lang, type UiKey } from '../i18n/ui';
+import { postsFor, projectsFor } from '../content/helpers';
+import { partners } from '../site';
+import Icon from '../components/Icon.astro';
+import Rope from '../components/Rope.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const posts = (await postsFor(lang)).slice(0, 3);
+const projects = (await projectsFor(lang)).filter((p) => p.data.status === 'current').slice(0, 5);
+const pillars: { icon: 'lifebuoy' | 'cap' | 'swim' | 'people'; key: UiKey }[] = [
+  { icon: 'lifebuoy', key: 'pillar.safety' },
+  { icon: 'cap', key: 'pillar.edu' },
+  { icon: 'swim', key: 'pillar.sport' },
+  { icon: 'people', key: 'pillar.social' },
+];
+// Zdjęcie w tle hero: wrzuć plik do src/assets/hero/ (np. hero.jpg).
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/*.{jpg,jpeg,png,webp}', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+---
+<Base lang={lang} altHref={route(other, 'home')}>
+  <section class="hero">
+    {hero && <Image class="hero-bg" src={hero} alt="" widths={[640, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    <div class="container hero-inner">
+      <h1>{t(lang, 'site.name')}</h1>
+      <p class="motto">{t(lang, 'hero.motto')}</p>
+      <p><a class="btn" href={route(lang, 'about')}>{t(lang, 'hero.cta')} <Icon name="arrow" /></a></p>
+      <p class="slogan" aria-hidden="true">{t(lang, 'hero.slogan')}</p>
+    </div>
+  </section>
+  <Rope bg="var(--navy)" />
+
+  <section class="pillars" aria-label={t(lang, 'nav.offer')}>
+    <ul class="container plain">
+      {pillars.map((p) => (
+        <li><span class="ring"><Icon name={p.icon} /></span><span>{t(lang, p.key)}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section waves">
+    <div class="container">
+      <div class="heading">
+        <h2>{t(lang, 'home.projects')}</h2>
+        <a href={route(lang, 'projects')}>{t(lang, 'home.allProjects')} <Icon name="arrow" /></a>
+      </div>
+      <ul class="tiles plain">
+        {projects.map((p) => (
+          <li>
+            <a class="tile" href={`${route(lang, 'projects')}${p.data.url}/`}>
+              {p.data.cover ? <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={480} /> : <span class="ph" />}
+              <span class="tile-label">{p.data.short ?? p.data.title}<span class="go"><Icon name="arrow" /></span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="heading news-head">
+        <h2>{t(lang, 'home.news')}</h2>
+        <a href={route(lang, 'news')}>{t(lang, 'home.allNews')} <Icon name="arrow" /></a>
+      </div>
+      <ul class="news plain">
+        {posts.map((p) => (
+          <li class="news-card">
+            <div class="thumb">
+              {p.data.cover ? <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={640} /> : <span class="ph" />}
+              <span class="date"><Icon name="calendar" /> <time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { timeZone: 'Europe/Warsaw' })}</time></span>
+            </div>
+            <div class="body">
+              <h3><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h3>
+              <p>{p.data.lead}</p>
+              <p class="more" aria-hidden="true">{t(lang, 'readMore')} <Icon name="arrow" /></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section partners">
+    <div class="container partners-row">
+      <div>
+        <div class="heading"><h2>{t(lang, 'home.partners')}</h2></div>
+        <ul class="logos plain">
+          {partners.map((p) => <li>{p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}</li>)}
+        </ul>
+      </div>
+      <p class="slogan-orange">{t(lang, 'home.partnersSlogan')}</p>
+    </div>
+  </section>
+
+  <section class="coop">
+    <div class="container coop-row">
+      <span class="coop-icon"><Icon name="handshake" /></span>
+      <div>
+        <h2>{t(lang, 'home.coopTitle')}</h2>
+        <p>{t(lang, 'home.coopText')}</p>
+      </div>
+      <a class="btn" href={route(lang, 'contact')}>{t(lang, 'cta.contact')} <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; color: #fff; background: linear-gradient(160deg, var(--navy-deep) 0%, var(--blue) 70%, #3b82c4 100%); overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,29,66,0.85) 0%, rgba(7,29,66,0.35) 60%, rgba(7,29,66,0.1) 100%); }
+  .hero-inner { position: relative; z-index: 1; padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 900; max-width: 12ch; margin: 0 0 0.75rem; }
+  .motto { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 800; margin: 0 0 1.5rem; }
+  .slogan { font-family: var(--script); font-size: clamp(1.4rem, 3vw, 2.2rem); text-align: right; margin: 1rem 0 0; transform: rotate(-6deg); }
+  .pillars { background: var(--navy); color: #fff; padding-block: 1.5rem 2.5rem; }
+  .pillars ul { display: grid; gap: 1.25rem 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 56rem) { .pillars ul { grid-template-columns: repeat(4, 1fr); } }
+  .pillars li { display: flex; flex-direction: column; text-align: center; align-items: center; gap: 0.6rem; font-size: 0.95rem; line-height: 1.3; }
+  @media (min-width: 56rem) { .pillars li { flex-direction: row; text-align: left; font-size: 1.05rem; } }
+  .ring { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; border: 3px solid #fff; font-size: 1.8rem; }
+  @media (min-width: 56rem) { .ring { width: 4.5rem; height: 4.5rem; font-size: 2.2rem; } }
+  .waves { background: linear-gradient(180deg, var(--sky), #fff 60%); }
+  .tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); } }
+  .tile { position: relative; display: block; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; aspect-ratio: 6 / 5; }
+  .tile img, .tile .ph { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; display: block; }
+  .tile-label { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: end; gap: 0.5rem; padding: 2rem 0.75rem 0.75rem; font-weight: 800; font-size: clamp(0.85rem, 2.5vw, 1rem); line-height: 1.2; background: linear-gradient(transparent, rgba(7,29,66,0.9)); }
+  .go { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; color: var(--navy); }
+  .tile:hover .go, .tile:focus-visible .go { background: var(--orange); color: #fff; }
+  .news-head { margin-top: 3rem; }
+  .news { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .news-card { position: relative; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 12px rgba(11,42,91,0.12); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; }
+  .thumb img, .thumb .ph { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+  .date { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgba(7,29,66,0.85); color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+  .body { padding: 1rem 1.25rem 1.25rem; }
+  .body h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+  .body h3 a { color: var(--navy); text-decoration: none; }
+  .body h3 a::after { content: ''; position: absolute; inset: 0; } /* cała karta klikalna */
+  .body p { margin: 0 0 0.5rem; color: var(--muted); }
+  .more { font-weight: 700; color: var(--navy) !important; }
+  .news-card:hover h3 a { text-decoration: underline; }
+  .partners { background: var(--sky); }
+  .partners-row { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 64rem) { .partners-row { grid-template-columns: 1fr auto; } .slogan-orange { border-left: 2px solid var(--navy); padding-left: 2rem; } }
+  .logos { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+  .logos li { font-weight: 800; color: var(--navy); padding: 0.5rem 0.75rem; background: #fff; border-radius: 8px; }
+  .logos a { color: inherit; text-decoration: none; }
+  .slogan-orange { font-family: var(--script); color: var(--orange-text); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.3; max-width: 16ch; transform: rotate(-4deg); margin: 0; }
+  .coop { background: linear-gradient(90deg, var(--navy-deep), var(--navy) 55%, var(--blue)); color: #fff; padding-block: 2.5rem; }
+  .coop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  .coop h2 { color: #fff; margin: 0; }
+  .coop p { margin: 0.25rem 0 0; }
+  .coop-icon { font-size: 3.5rem; line-height: 0; }
+</style>

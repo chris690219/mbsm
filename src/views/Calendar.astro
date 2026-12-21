@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { eventsFor } from '../content/helpers';
+import type { CollectionEntry } from 'astro:content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const { upcoming, past } = await eventsFor(lang);
+const range = (e: CollectionEntry<'events'>) =>
+  e.data.end && e.data.end.toDateString() !== e.data.start.toDateString()
+    ? `${formatDate(e.data.start, lang)} – ${formatDate(e.data.end, lang)}`
+    : formatDate(e.data.start, lang);
+---
+<Base lang={lang} title={t(lang, 'nav.calendar')} altHref={route(other, 'calendar')}>
+  <div class="container section">
+    <h1>{t(lang, 'nav.calendar')}</h1>
+    <h2>{t(lang, 'upcoming')}</h2>
+    {upcoming.length === 0 ? <p>{t(lang, 'noUpcoming')}</p> : (
+      <ul class="grid plain">{upcoming.map((e) => <li class="card"><p class="meta">{range(e)} · {e.data.place}</p><h3>{e.data.title}</h3><p>{e.data.summary}</p></li>)}</ul>
+    )}
+    {past.length > 0 && (
+      <>
+        <h2>{t(lang, 'past')}</h2>
+        <ul class="grid plain">{past.map((e) => <li class="card"><p class="meta">{range(e)} · {e.data.place}</p><h3>{e.data.title}</h3><p>{e.data.summary}</p></li>)}</ul>
+      </>
+    )}
+  </div>
+</Base>
+<style>.plain { list-style: none; padding: 0; }</style>

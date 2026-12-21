@@ -1,0 +1,13 @@
+---
+import Simple from '../../../views/Simple.astro';
+import { org } from '../../../site';
+---
+<Simple lang="en" page="contact">
+<dl class="facts">
+  <dt>Phone</dt><dd><a href={`tel:${org.phone.replace(/\s/g, '')}`}>{org.phone}</a></dd>
+  <dt>Email</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
+  <dt>Base</dt><dd>{org.base.street}, {org.base.city}, Poland</dd>
+  <dt>Postal address</dt><dd>{org.mail.street}, {org.mail.city}, Poland</dd>
+</dl>
+<p><a href={org.osm} rel="noopener">See the base on the map</a></p>
+</Simple>

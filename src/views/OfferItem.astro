@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { t, route, type Lang } from '../i18n/ui';
+import { translationOf } from '../content/helpers';
+interface Props { item: CollectionEntry<'offer'> }
+const { item } = Astro.props;
+const lang = item.data.lang as Lang;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const tr = await translationOf('offer', item.data.key, other);
+const altHref = tr ? `${route(other, 'offer')}${tr.data.url}/` : route(other, 'offer');
+const { Content } = await render(item);
+const d = item.data;
+---
+<Base lang={lang} title={d.title} description={d.summary} altHref={altHref}>
+  <article class="container section prose">
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <dl class="facts">
+      <dt>{t(lang, 'offer.audience')}</dt><dd>{d.audience}</dd>
+      {d.when && <><dt>{t(lang, 'offer.when')}</dt><dd>{d.when}</dd></>}
+      {d.where && <><dt>{t(lang, 'offer.where')}</dt><dd>{d.where}</dd></>}
+      {d.cost && <><dt>{t(lang, 'offer.cost')}</dt><dd>{d.cost}</dd></>}
+    </dl>
+    <Content />
+    <p><a class="btn" href={route(lang, 'contact')}>{t(lang, 'offer.ask')}</a></p>
+  </article>
+</Base>

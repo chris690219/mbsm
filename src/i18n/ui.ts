@@ -1,0 +1,187 @@
+export const languages = { pl: 'Polski', en: 'English' } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'pl';
+
+/** Adresy sekcji w obu językach. Klucz = identyfikator sekcji. */
+export const routes = {
+  home: { pl: '/', en: '/en/' },
+  offer: { pl: '/oferta/', en: '/en/offer/' },
+  projects: { pl: '/projekty/', en: '/en/projects/' },
+  news: { pl: '/aktualnosci/', en: '/en/news/' },
+  calendar: { pl: '/kalendarz/', en: '/en/calendar/' },
+  gallery: { pl: '/galeria/', en: '/en/gallery/' },
+  about: { pl: '/o-nas/', en: '/en/about/' },
+  support: { pl: '/wesprzyj/', en: '/en/support/' },
+  contact: { pl: '/kontakt/', en: '/en/contact/' },
+  privacy: { pl: '/polityka-prywatnosci/', en: '/en/privacy/' },
+  accessibility: { pl: '/deklaracja-dostepnosci/', en: '/en/accessibility/' },
+} as const;
+export type RouteKey = keyof typeof routes;
+
+/** Menu główne (zgodnie z projektem strony głównej). `children` = rozwijane podmenu. */
+export const nav: { key: RouteKey; children?: RouteKey[] }[] = [
+  { key: 'home' },
+  { key: 'about', children: ['about', 'support'] },
+  { key: 'projects' },
+  { key: 'offer', children: ['offer', 'calendar'] },
+  { key: 'news' },
+  { key: 'gallery' },
+  { key: 'contact' },
+];
+
+export const ui = {
+  pl: {
+    'site.name': 'Morska Baza Szkoleniowa Mechelinki',
+    'site.short': 'MBSM',
+    'site.tagline': 'Ratownictwo, nurkowanie, pływanie i morsowanie nad Zatoką Pucką',
+    'nav.home': 'Strona główna',
+    'nav.offer': 'Szkolenia',
+    'nav.projects': 'Nasze projekty',
+    'nav.news': 'Aktualności',
+    'nav.calendar': 'Kalendarz',
+    'nav.gallery': 'Galeria',
+    'nav.about': 'O nas',
+    'nav.support': 'Wesprzyj',
+    'nav.contact': 'Kontakt',
+    'nav.privacy': 'Polityka prywatności',
+    'nav.accessibility': 'Deklaracja dostępności',
+    'nav.menu': 'Menu',
+    'skip': 'Przejdź do treści',
+    'lang.switch': 'English version',
+    'cta.contact': 'Skontaktuj się',
+    'cta.projects': 'Zobacz projekty',
+    'cta.support': 'Przekaż 1,5%',
+    'readMore': 'Czytaj dalej',
+    'allNews': 'Wszystkie aktualności',
+    'latestNews': 'Najnowsze aktualności',
+    'upcoming': 'Najbliższe wydarzenia',
+    'past': 'Minione wydarzenia',
+    'noUpcoming': 'Brak zaplanowanych wydarzeń. Śledź nasz Facebook.',
+    'empty': 'Wkrótce.',
+    'project.current': 'Bieżące projekty',
+    'project.archived': 'Archiwum projektów',
+    'project.period': 'Okres',
+    'project.audience': 'Dla kogo',
+    'project.funding': 'Finansowanie',
+    'project.partners': 'Partnerzy',
+    'project.posts': 'Wpisy o projekcie',
+    'offer.training': 'Szkolenia',
+    'offer.water': 'Zajęcia wodne',
+    'offer.winter': 'Morsowanie',
+    'offer.audience': 'Dla kogo',
+    'offer.when': 'Kiedy',
+    'offer.where': 'Gdzie',
+    'offer.cost': 'Koszt',
+    'offer.ask': 'Zapytaj o termin',
+    'footer.address': 'Baza',
+    'footer.mail': 'Adres do korespondencji',
+    'back': 'Wróć',
+    'hero.motto': 'Szkolimy • Edukujemy • Ratujemy',
+    'hero.slogan': 'Bezpieczeństwo. Pasja. Morze.',
+    'hero.cta': 'Poznaj nas',
+    'pillar.safety': 'Szkolenia i bezpieczeństwo wodne',
+    'pillar.edu': 'Edukacja morska',
+    'pillar.sport': 'Sport wodny i rekreacja',
+    'pillar.social': 'Integracja i działalność społeczna',
+    'home.projects': 'Nasze projekty',
+    'home.allProjects': 'Zobacz wszystkie projekty',
+    'home.news': 'Aktualności i wydarzenia',
+    'home.allNews': 'Zobacz wszystkie',
+    'home.partners': 'Partnerzy i współpraca',
+    'home.partnersSlogan': 'Razem tworzymy bezpieczną i aktywną społeczność',
+    'home.coopTitle': 'Współpraca i wsparcie',
+    'home.coopText': 'Razem możemy więcej – dołącz do naszej misji!',
+    'footer.rights': 'Stowarzyszenie Morska Baza Szkoleniowa Mechelinki',
+  },
+  en: {
+    'site.name': 'Mechelinki Maritime Training Base',
+    'site.short': 'MBSM',
+    'site.tagline': 'Water rescue, diving, swimming and winter swimming on the Bay of Puck',
+    'nav.home': 'Home',
+    'nav.offer': 'Training',
+    'nav.projects': 'Our projects',
+    'nav.news': 'News',
+    'nav.calendar': 'Calendar',
+    'nav.gallery': 'Gallery',
+    'nav.about': 'About us',
+    'nav.support': 'Support us',
+    'nav.contact': 'Contact',
+    'nav.privacy': 'Privacy policy',
+    'nav.accessibility': 'Accessibility statement',
+    'nav.menu': 'Menu',
+    'skip': 'Skip to content',
+    'lang.switch': 'Wersja polska',
+    'cta.contact': 'Get in touch',
+    'cta.projects': 'See our projects',
+    'cta.support': 'Support us',
+    'readMore': 'Read more',
+    'allNews': 'All news',
+    'latestNews': 'Latest news',
+    'upcoming': 'Upcoming events',
+    'past': 'Past events',
+    'noUpcoming': 'No events scheduled yet. Follow us on Facebook.',
+    'empty': 'Coming soon.',
+    'project.current': 'Current projects',
+    'project.archived': 'Project archive',
+    'project.period': 'Period',
+    'project.audience': 'Who it is for',
+    'project.funding': 'Funding',
+    'project.partners': 'Partners',
+    'project.posts': 'Related news',
+    'offer.training': 'Training',
+    'offer.water': 'Water activities',
+    'offer.winter': 'Winter swimming',
+    'offer.audience': 'Who it is for',
+    'offer.when': 'When',
+    'offer.where': 'Where',
+    'offer.cost': 'Cost',
+    'offer.ask': 'Ask about dates',
+    'footer.address': 'Base',
+    'footer.mail': 'Postal address',
+    'back': 'Back',
+    'hero.motto': 'We train • We educate • We rescue',
+    'hero.slogan': 'Safety. Passion. Sea.',
+    'hero.cta': 'About us',
+    'pillar.safety': 'Training and water safety',
+    'pillar.edu': 'Maritime education',
+    'pillar.sport': 'Water sports and recreation',
+    'pillar.social': 'Inclusion and community work',
+    'home.projects': 'Our projects',
+    'home.allProjects': 'See all projects',
+    'home.news': 'News and events',
+    'home.allNews': 'See all',
+    'home.partners': 'Partners',
+    'home.partnersSlogan': 'Together we build a safe and active community',
+    'home.coopTitle': 'Cooperation and support',
+    'home.coopText': 'Together we can do more – join our mission!',
+    'footer.rights': 'Mechelinki Maritime Training Base Association',
+  },
+} as const;
+
+export type UiKey = keyof (typeof ui)['pl'];
+
+export function t(lang: Lang, key: UiKey): string {
+  return ui[lang][key] ?? ui.pl[key];
+}
+
+/** Prefiks adresu, gdy strona nie stoi w katalogu głównym domeny (np. testowo na GitHub Pages). */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Adres sekcji z uwzględnieniem prefiksu. Linki wewnętrzne buduj zawsze przez tę funkcję. */
+export function route(lang: Lang, key: RouteKey): string {
+  return BASE + routes[key][lang];
+}
+
+/** Dowolna ścieżka wewnętrzna z prefiksem, np. asset('/favicon.svg'). */
+export function asset(path: string): string {
+  return BASE + path;
+}
+
+export function formatDate(date: Date, lang: Lang): string {
+  return date.toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Warsaw',
+  });
+}

@@ -1,0 +1,15 @@
+---
+import Simple from '../../views/Simple.astro';
+import { org } from '../../site';
+---
+<Simple lang="pl" page="contact">
+<dl class="facts">
+  <dt>Telefon</dt><dd><a href={`tel:${org.phone.replace(/\s/g, '')}`}>{org.phone}</a></dd>
+  <dt>E-mail</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
+  <dt>Baza</dt><dd>{org.base.street}, {org.base.city}</dd>
+  <dt>Korespondencja</dt><dd>{org.mail.street}, {org.mail.city}</dd>
+  <dt>KRS / NIP</dt><dd>{org.krs} / {org.nip}</dd>
+</dl>
+<p><a href={org.osm} rel="noopener">Zobacz bazę na mapie</a></p>
+<!-- TODO: formularz kontaktowy (wymaga obsługi wysyłki na serwerze). -->
+</Simple>

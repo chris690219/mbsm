@@ -1,0 +1,75 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const lang = z.enum(['pl', 'en']);
+
+// Wspólne pola: `lang` i `key`. `key` łączy wersję PL i EN tego samego wpisu
+// (przełącznik języka), a `url` to końcówka adresu URL (nie `slug`: to pole ma w Astro specjalne znaczenie).
+const base = {
+  lang,
+  key: z.string(),
+  url: z.string(),
+  title: z.string(),
+};
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: ({ image }) =>
+    z.object({
+      ...base,
+      date: z.coerce.date(),
+      lead: z.string().max(300),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      project: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+      facebook: z.boolean().default(false),
+      draft: z.boolean().default(false),
+    }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: ({ image }) => z.object({
+    ...base,
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    /** Krótka nazwa na kafelku strony głównej. */
+    short: z.string().optional(),
+    summary: z.string(),
+    status: z.enum(['current', 'archived']),
+    period: z.string(),
+    audience: z.string(),
+    funding: z.string().optional(),
+    partners: z.array(z.string()).default([]),
+    order: z.number().default(100),
+  }),
+});
+
+const offer = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/offer' }),
+  schema: z.object({
+    ...base,
+    summary: z.string(),
+    group: z.enum(['training', 'water', 'winter']),
+    audience: z.string(),
+    when: z.string().optional(),
+    where: z.string().optional(),
+    cost: z.string().optional(),
+    order: z.number().default(100),
+  }),
+});
+
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    ...base,
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
+    place: z.string(),
+    summary: z.string(),
+  }),
+});
+
+export const collections = { posts, projects, offer, events };

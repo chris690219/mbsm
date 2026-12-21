@@ -1,0 +1,52 @@
+name: Build i wdrożenie
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  # Wdrożenie na serwer stowarzyszenia przez SSH (rsync).
+  # Wymaga sekretów repozytorium: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH, DEPLOY_SSH_KEY.
+  # Bez nich krok jest pomijany.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.DEPLOY_HOST != '' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        if: env.HAS_SECRETS == 'true'
+        with:
+          name: dist
+          path: dist
+      - name: Wgraj pliki na serwer
+        if: env.HAS_SECRETS == 'true'
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          DEST: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          install -m 600 /dev/null ~/.ssh_key && printf '%s\n' "$SSH_KEY" > ~/.ssh_key
+          rsync -az --delete -e "ssh -i ~/.ssh_key -o StrictHostKeyChecking=accept-new" dist/ "$USER@$HOST:$DEST/"
+      - name: Brak konfiguracji serwera
+        if: env.HAS_SECRETS != 'true'
+        run: echo "Pominięto wdrożenie – brak sekretów DEPLOY_*."

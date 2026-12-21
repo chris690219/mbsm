@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import OfferItem from '../../views/OfferItem.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('offer', (e) => e.data.lang === 'pl');
+  return entries.map((e) => ({ params: { slug: e.data.url }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+---
+<OfferItem item={entry} />

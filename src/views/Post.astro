@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { translationOf } from '../content/helpers';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const tr = await translationOf('posts', post.data.key, other);
+const altHref = tr ? `${route(other, 'news')}${tr.data.url}/` : route(other, 'news');
+const { Content } = await render(post);
+const og = post.data.cover ? (await getImage({ src: post.data.cover, width: 1200 })).src : undefined;
+---
+<Base lang={lang} title={post.data.title} description={post.data.lead} altHref={altHref} image={og} type="article">
+  <article class="container section prose">
+    <p class="meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time></p>
+    <h1>{post.data.title}</h1>
+    <p class="lead"><strong>{post.data.lead}</strong></p>
+    {post.data.cover && <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} width={1200} />}
+    <Content />
+    <p><a href={route(lang, 'news')}>← {t(lang, 'allNews')}</a></p>
+  </article>
+</Base>

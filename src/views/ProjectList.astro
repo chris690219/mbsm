@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, route, type Lang } from '../i18n/ui';
+import { projectsFor } from '../content/helpers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const projects = await projectsFor(lang);
+const sections = [
+  { title: t(lang, 'project.current'), items: projects.filter((p) => p.data.status === 'current') },
+  { title: t(lang, 'project.archived'), items: projects.filter((p) => p.data.status === 'archived') },
+];
+---
+<Base lang={lang} title={t(lang, 'nav.projects')} altHref={route(other, 'projects')}>
+  <div class="container section">
+    <h1>{t(lang, 'nav.projects')}</h1>
+    {sections.filter((s) => s.items.length).map((s) => (
+      <section>
+        <h2>{s.title}</h2>
+        <ul class="grid plain">
+          {s.items.map((p) => (
+            <li class="card">
+              <p class="meta">{p.data.period}</p>
+              <h3><a href={`${route(lang, 'projects')}${p.data.url}/`}>{p.data.title}</a></h3>
+              <p>{p.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>.plain { list-style: none; padding: 0; }</style>
