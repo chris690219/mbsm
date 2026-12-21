@@ -12,7 +12,11 @@ server {
     # Stare adresy -> nowe (301)
     location = /aktualnosci-2/ { return 301 /aktualnosci/; }
     location = /contact/       { return 301 /kontakt/; }
+    location = /ogloszenia/850/ { return 301 /aktualnosci/pomoc-dla-7-szpitala-mw/; }
+    location ~ ^/(ogloszenia|morsowanie)/?$ { return 301 /aktualnosci/; }
     location ~ ^/(ogloszenia|morsowanie)/(.+)$ { return 301 /aktualnosci/$2; }
+    location = /blog/ { return 301 /aktualnosci/; }
+    # Wpisy z /aktualnosci/<slug>/ zachowały adresy. Strony „Co robimy” (/projekty/) i /kalendarz/ też.
     location ^~ /wp-content/   { return 410; }
     location ^~ /wp-admin/     { return 410; }
     location = /wp-login.php   { return 410; }

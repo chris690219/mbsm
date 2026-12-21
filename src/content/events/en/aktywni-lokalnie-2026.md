@@ -1,6 +1,6 @@
 ---
 lang: en
-key: aktywni-lokalnie-2026
+key: aktywni-lokalnie
 url: aktywni-lokalnie-2026
 title: "Aktywni Lokalnie"
 start: 2026-08-17T10:00:00+02:00
