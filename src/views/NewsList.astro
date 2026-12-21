@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { postsFor } from '../content/helpers';
+import { Image } from 'astro:assets';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const posts = await postsFor(lang);
+---
+<Base lang={lang} title={t(lang, 'nav.news')} altHref={route(other, 'news')}>
+  <div class="container section">
+    <h1>{t(lang, 'nav.news')}</h1>
+    {posts.length === 0 ? <p>{t(lang, 'empty')}</p> : (
+      <ul class="grid plain">
+        {posts.map((p) => (
+          <li class="card">
+            {p.data.cover && <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={640} />}
+            <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></p>
+            <h2 class="h3"><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h2>
+            <p>{p.data.lead}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>
+<style>.plain { list-style: none; padding: 0; } .h3 { font-size: 1.2rem; margin: 0; }</style>

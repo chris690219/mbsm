@@ -1,0 +1,14 @@
+---
+// Prosta strona z treścią w slocie (O nas, Wesprzyj, Kontakt, Galeria itd.).
+import Base from '../layouts/Base.astro';
+import { t, route, type Lang, type RouteKey } from '../i18n/ui';
+interface Props { lang: Lang; page: RouteKey; description?: string }
+const { lang, page, description } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+---
+<Base lang={lang} title={t(lang, `nav.${page}` as any)} description={description} altHref={route(other, page)}>
+  <div class="container section prose">
+    <h1>{t(lang, `nav.${page}` as any)}</h1>
+    <slot />
+  </div>
+</Base>

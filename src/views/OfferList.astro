@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, route, type Lang } from '../i18n/ui';
+import { offerFor } from '../content/helpers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const offer = await offerFor(lang);
+const groups = ['training', 'water', 'winter'] as const;
+---
+<Base lang={lang} title={t(lang, 'nav.offer')} altHref={route(other, 'offer')}>
+  <div class="container section">
+    <h1>{t(lang, 'nav.offer')}</h1>
+    {groups.map((g) => (
+      <section>
+        <h2>{t(lang, `offer.${g}`)}</h2>
+        <ul class="grid plain">
+          {offer.filter((o) => o.data.group === g).map((o) => (
+            <li class="card"><h3><a href={`${route(lang, 'offer')}${o.data.url}/`}>{o.data.title}</a></h3><p>{o.data.summary}</p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>.plain { list-style: none; padding: 0; }</style>

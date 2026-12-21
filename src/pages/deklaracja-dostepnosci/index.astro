@@ -1,0 +1,8 @@
+---
+import Simple from '../../views/Simple.astro';
+import { org } from '../../site';
+---
+<Simple lang="pl" page="accessibility">
+<p><!-- TODO: uzupełnić datę publikacji i wyniki audytu. -->{org.name} zobowiązuje się zapewnić dostępność swojej strony internetowej zgodnie z WCAG 2.2 na poziomie AA.</p>
+<p>Problemy z dostępnością prosimy zgłaszać: <a href={`mailto:${org.email}`}>{org.email}</a>, tel. {org.phone}.</p>
+</Simple>

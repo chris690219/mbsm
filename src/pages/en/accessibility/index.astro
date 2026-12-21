@@ -1,0 +1,8 @@
+---
+import Simple from '../../../views/Simple.astro';
+import { org } from '../../../site';
+---
+<Simple lang="en" page="accessibility">
+<p>{org.name} aims to make this website accessible in line with WCAG 2.2 level AA.</p>
+<p>Please report accessibility issues to <a href={`mailto:${org.email}`}>{org.email}</a>.</p>
+</Simple>

@@ -17,8 +17,22 @@ Portal Stowarzyszenia Morska Baza Szkoleniowa Mechelinki (MBSM). Zastępuje stro
 - Oferta bez cen i zapisów online, tylko kontakt (zajęcia zwykle bezpłatne, finansowane z grantów).
 - Archiwum wpisów 2020–2026 przenosimy całe, z możliwością usunięcia nieaktualnych po weryfikacji. Stare URL-e -> przekierowania 301.
 
+## Technologia
+- Astro 7 (strona statyczna), treści w Markdown (content collections, `src/content.config.ts`).
+- Hosting: własny serwer stowarzyszenia (nginx), wdrożenie przez GitHub Actions + rsync (`.github/workflows/deploy.yml`).
+- Czcionki lokalnie z @fontsource (Nunito, Kaushan Script) – żadnych zewnętrznych CDN (RODO).
+- Wygląd według `docs/design/strona-glowna.png`.
+
+## Konwencje
+- Treść PL i EN to osobne pliki w `pl/` i `en/`, połączone polem `key`. Adres strony z pola `url` (nie `slug`).
+- Nowe teksty interfejsu dodawaj do `src/i18n/ui.ts` w obu językach.
+- Dane organizacji tylko w `src/site.ts`.
+- Przed commitem: `npm run build` musi przejść.
+- Wpisy: patrz `docs/dodawanie-wpisow.md`.
+
 ## Dokumenty
 - docs/analiza-obecnego-portalu.md – analiza starej strony i proponowana architektura informacji.
+- docs/dodawanie-wpisow.md – jak dodać wpis.
 
 ## Język
 Treści i komunikacja po polsku. Konkretnie, bez lania wody.

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { translationOf, postsFor } from '../content/helpers';
+interface Props { item: CollectionEntry<'projects'> }
+const { item } = Astro.props;
+const lang = item.data.lang as Lang;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const tr = await translationOf('projects', item.data.key, other);
+const altHref = tr ? `${route(other, 'projects')}${tr.data.url}/` : route(other, 'projects');
+const { Content } = await render(item);
+const d = item.data;
+const related = (await postsFor(lang)).filter((p) => p.data.project === d.key);
+---
+<Base lang={lang} title={d.title} description={d.summary} altHref={altHref}>
+  <article class="container section prose">
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <dl class="facts">
+      <dt>{t(lang, 'project.period')}</dt><dd>{d.period}</dd>
+      <dt>{t(lang, 'project.audience')}</dt><dd>{d.audience}</dd>
+      {d.funding && <><dt>{t(lang, 'project.funding')}</dt><dd>{d.funding}</dd></>}
+      {d.partners.length > 0 && <><dt>{t(lang, 'project.partners')}</dt><dd>{d.partners.join(', ')}</dd></>}
+    </dl>
+    <Content />
+    {related.length > 0 && (
+      <section>
+        <h2>{t(lang, 'project.posts')}</h2>
+        <ul>{related.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({formatDate(p.data.date, lang)})</span></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>

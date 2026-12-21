@@ -1,0 +1,11 @@
+---
+import Simple from '../../../views/Simple.astro';
+import { org } from '../../../site';
+---
+<Simple lang="en" page="support">
+<h2>Donations</h2>
+<p>Bank account ({org.bank.name}): <strong>{org.bank.account}</strong><br />Recipient: {org.name}<br />Reference: “Donation for statutory purposes”</p>
+<p>Polish taxpayers can also give 1.5% of their income tax: KRS <strong>{org.krs}</strong>.</p>
+<h2>Partnership and sponsorship</h2>
+<p>Would you like to support a project, donate equipment or volunteer? <a href="/en/contact/">Get in touch</a>.</p>
+</Simple>
