@@ -9,7 +9,7 @@ status: current
 period: "2024–2026"
 audience: "Mieszkańcy gminy Kosakowo"
 cover: ../../../assets/projects/pierwsza-pomoc.jpg
-coverAlt: "Dwóch ratowników w czerwonych kombinezonach i kaskach podczas ćwiczeń na zamarzniętym akwenie"
+coverAlt: "Sala szkoleniowa przygotowana do warsztatów: fantomy do resuscytacji na matach"
 order: 4
 ---
 
