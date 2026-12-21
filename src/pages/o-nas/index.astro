@@ -1,6 +1,7 @@
 ---
 import Simple from '../../views/Simple.astro';
 import { org } from '../../site';
+import { asset } from '../../i18n/ui';
 ---
 <Simple lang="pl" page="about">
 <p><strong>Stowarzyszenie Morska Baza Szkoleniowa Mechelinki (MBSM)</strong> łączy pasję do wody z ratownictwem, edukacją i wsparciem osób potrzebujących. Zostało założone przez pasjonatów i byłych żołnierzy Jednostki Wojskowej FORMOZA.</p>
@@ -19,6 +20,9 @@ import { org } from '../../site';
   <li>Monika Borek – wiceprezes</li>
 </ul>
 <h2>Dokumenty</h2>
-<p><!-- TODO: dodać statut i sprawozdania (PDF) do public/dokumenty/ i podlinkować. -->Statut i sprawozdania roczne – wkrótce.</p>
+<ul>
+  <li><a href={asset('/dokumenty/statut.pdf')}>Statut stowarzyszenia</a> (PDF)</li>
+  {[2025, 2024, 2023, 2022, 2021, 2020].map((y) => <li><a href={asset(`/dokumenty/sprawozdanie-${y}.pdf`)}>Sprawozdanie za {y} rok</a> (PDF)</li>)}
+</ul>
 <p>KRS {org.krs} · NIP {org.nip}</p>
 </Simple>

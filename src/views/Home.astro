@@ -11,6 +11,9 @@ const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const posts = (await postsFor(lang)).slice(0, 3);
 const projects = (await projectsFor(lang)).filter((p) => p.data.status === 'current').slice(0, 5);
+// Projekt bez własnego zdjęcia dostaje okładkę najnowszego wpisu o nim (wpisy PL, bo EN jest mniej).
+const plPosts = await postsFor('pl');
+const coverFor = (key: string) => plPosts.find((p) => p.data.project === key && p.data.cover)?.data.cover;
 const pillars: { icon: 'lifebuoy' | 'cap' | 'swim' | 'people'; key: UiKey }[] = [
   { icon: 'lifebuoy', key: 'pillar.safety' },
   { icon: 'cap', key: 'pillar.edu' },
@@ -51,7 +54,7 @@ const hero = Object.values(heroFiles)[0]?.default;
         {projects.map((p) => (
           <li>
             <a class="tile" href={`${route(lang, 'projects')}${p.data.url}/`}>
-              {p.data.cover ? <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={480} /> : <span class="ph" />}
+              {(p.data.cover ?? coverFor(p.data.key)) ? <Image src={(p.data.cover ?? coverFor(p.data.key))!} alt="" width={480} /> : <span class="ph" />}
               <span class="tile-label">{p.data.short ?? p.data.title}<span class="go"><Icon name="arrow" /></span></span>
             </a>
           </li>

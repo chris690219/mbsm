@@ -1,6 +1,6 @@
 ---
 lang: en
-key: civil-protection-entity
+key: stowarzyszenie-mbsm-uznane-za-podmiot-ochrony-ludnosci
 url: civil-protection-entity
 title: "MBSM recognised as a civil protection entity"
 date: 2026-10-21

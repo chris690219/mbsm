@@ -1,0 +1,12 @@
+---
+import NewsList from '../../../views/NewsList.astro';
+import { postsFor } from '../../../content/helpers';
+import { PER_PAGE } from '../../../content/paging';
+
+export async function getStaticPaths() {
+  const n = Math.ceil((await postsFor('pl')).length / PER_PAGE);
+  return Array.from({ length: Math.max(0, n - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const page = Number(Astro.params.page);
+---
+<NewsList lang="pl" page={page} />

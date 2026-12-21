@@ -25,6 +25,8 @@ const posts = defineCollection({
       project: z.string().optional(),
       tags: z.array(z.string()).default([]),
       facebook: z.boolean().default(false),
+      /** Adres na starej stronie WordPress (do przekierowań). */
+      oldUrl: z.string().optional(),
       draft: z.boolean().default(false),
     }),
 });

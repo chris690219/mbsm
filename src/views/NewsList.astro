@@ -3,19 +3,22 @@ import Base from '../layouts/Base.astro';
 import { t, route, formatDate, type Lang } from '../i18n/ui';
 import { postsFor } from '../content/helpers';
 import { Image } from 'astro:assets';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { PER_PAGE, pageHref } from '../content/paging';
+interface Props { lang: Lang; page?: number }
+const { lang, page = 1 } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
-const posts = await postsFor(lang);
+const all = await postsFor(lang);
+const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+const posts = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 ---
-<Base lang={lang} title={t(lang, 'nav.news')} altHref={route(other, 'news')}>
+<Base lang={lang} title={page > 1 ? `${t(lang, 'nav.news')} – ${page}` : t(lang, 'nav.news')} altHref={route(other, 'news')}>
   <div class="container section">
     <h1>{t(lang, 'nav.news')}</h1>
     {posts.length === 0 ? <p>{t(lang, 'empty')}</p> : (
       <ul class="grid plain">
         {posts.map((p) => (
           <li class="card">
-            {p.data.cover && <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={640} />}
+            {p.data.cover && <Image src={p.data.cover} alt="" width={480} class="thumb" />}
             <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></p>
             <h2 class="h3"><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h2>
             <p>{p.data.lead}</p>
@@ -23,6 +26,19 @@ const posts = await postsFor(lang);
         ))}
       </ul>
     )}
+    {pages > 1 && (
+      <nav class="pager" aria-label={lang === 'pl' ? 'Strony' : 'Pages'}>
+        {page > 1 && <a href={pageHref(lang, page - 1)} rel="prev">← {lang === 'pl' ? 'Nowsze' : 'Newer'}</a>}
+        <span>{page} / {pages}</span>
+        {page < pages && <a href={pageHref(lang, page + 1)} rel="next">{lang === 'pl' ? 'Starsze' : 'Older'} →</a>}
+      </nav>
+    )}
   </div>
 </Base>
-<style>.plain { list-style: none; padding: 0; } .h3 { font-size: 1.2rem; margin: 0; }</style>
+<style>
+  .plain { list-style: none; padding: 0; }
+  .h3 { font-size: 1.15rem; margin: 0; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 2rem; font-weight: 700; }
+  .pager a { padding: 0.6rem 1rem; border: 2px solid var(--navy); border-radius: 999px; text-decoration: none; color: var(--navy); }
+</style>
