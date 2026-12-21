@@ -1,14 +1,8 @@
 ---
-// Tymczasowe logo SVG odwzorowane z projektu. Do podmiany na plik od grafika.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 interface Props { size?: number }
 const { size = 72 } = Astro.props;
 ---
-<svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <circle cx="50" cy="50" r="46" fill="#fff" />
-  <circle cx="50" cy="50" r="46" fill="none" stroke="#0b2a5b" stroke-width="4" stroke-dasharray="6 3" />
-  <circle cx="50" cy="50" r="39" fill="none" stroke="#0b2a5b" stroke-width="2" />
-  <path d="M52 22 L52 62 L74 62 Z" fill="#0b2a5b" />
-  <path d="M48 28 L48 62 L30 62 Z" fill="#1565c0" />
-  <path d="M26 66 H74 L68 72 H32 Z" fill="#0b2a5b" />
-  <path d="M24 78 q6 -5 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#1565c0" stroke-width="3" />
-</svg>
+<Image src={logo} alt="" width={size} height={size} densities={[1, 2]} loading="eager" class="logo-img" />
+<style>.logo-img { flex: none; border-radius: 50%; }</style>

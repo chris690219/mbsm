@@ -29,7 +29,8 @@ const other = lang === 'pl' ? 'en' : 'pl';
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={alt} />
-    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title ?? t(lang, 'site.name')} />
     <meta property="og:description" content={description} />
