@@ -29,6 +29,8 @@ const posts = defineCollection({
       oldUrl: z.string().optional(),
       /** Album(y) z galerii do pokazania pod wpisem (nazwa pliku albumu bez .md). */
       album: z.union([z.string(), z.array(z.string())]).optional(),
+      /** Wydarzenie z kalendarza (jego `key`) – pod wpisem ramka z datą i „Dodaj do kalendarza”. */
+      event: z.string().optional(),
       draft: z.boolean().default(false),
     }),
 });
@@ -72,10 +74,20 @@ const events = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
   schema: z.object({
     ...base,
+    /** Początek, z godziną i strefą, np. 2027-01-10T11:00:00+01:00 (dla allDay wystarczy 2027-01-10). */
     start: z.coerce.date(),
+    /** Koniec (opcjonalnie). Dla wydarzeń wielodniowych: ostatni dzień. */
     end: z.coerce.date().optional(),
+    /** Wydarzenie całodniowe (bez godzin). */
+    allDay: z.boolean().default(false),
+    /** Powtarzanie, np. co tydzień do końca sezonu. */
+    repeat: z.object({ freq: z.enum(['weekly']), until: z.coerce.date() }).optional(),
     place: z.string(),
+    /** Adres do mapy / kalendarza (opcjonalnie, domyślnie `place`). */
+    address: z.string().optional(),
     summary: z.string(),
+    /** Link do zapisów lub szczegółów u partnera (opcjonalnie). */
+    link: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     project: z.string().optional(),
     album: z.union([z.string(), z.array(z.string())]).optional(),

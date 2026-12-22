@@ -1,34 +1,191 @@
 ---
+// Kalendarz: widok miesiąca (domyślny, z JS) + lista wydarzeń (zawsze w HTML, działa bez JS).
 import Base from '../layouts/Base.astro';
-import { t, route, formatDate, type Lang } from '../i18n/ui';
-import { eventsFor, albumsForEvent, albumTitle } from '../content/helpers';
-import type { CollectionEntry } from 'astro:content';
+import EventWhen from '../components/EventWhen.astro';
+import { t, route, type Lang } from '../i18n/ui';
+import { calendarEvents, occurrences, eventHref, localDay, type Ev } from '../content/calendar';
+import { albumsForEvent } from '../content/helpers';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
-const { upcoming, past } = await eventsFor(lang);
-const photos = new Map<string, { href: string; label: string }[]>();
-for (const e of [...upcoming, ...past]) {
-  photos.set(e.id, (await albumsForEvent(e)).map((a) => ({ href: `${route(lang, 'gallery')}${a.id}/`, label: `${t(lang, 'gallery.related')}: ${albumTitle(a, lang)} (${a.data.photos.length})` })));
-}
-const range = (e: CollectionEntry<'events'>) =>
-  e.data.end && e.data.end.toDateString() !== e.data.start.toDateString()
-    ? `${formatDate(e.data.start, lang)} – ${formatDate(e.data.end, lang)}`
-    : formatDate(e.data.start, lang);
+const events = await calendarEvents(lang);
+const now = Date.now();
+const lastEnd = (e: Ev) => {
+  const o = occurrences(e);
+  return o[o.length - 1].end.valueOf();
+};
+const upcoming = events.filter((e) => lastEnd(e) >= now).sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
+const past = events.filter((e) => lastEnd(e) < now).sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf());
+// Dane dla widoku miesiąca: każde wystąpienie z dniami (czas Warszawy).
+const timeFmt = (d: Date) => d.toLocaleTimeString(lang === 'pl' ? 'pl-PL' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
+const data = events.flatMap((e) => occurrences(e).map((o) => ({
+  title: e.data.title,
+  href: eventHref(e),
+  place: e.data.place,
+  from: localDay(o.start),
+  to: localDay(o.end),
+  time: e.data.allDay ? '' : timeFmt(o.start),
+})));
+const photos = new Map<string, number>();
+for (const e of events) photos.set(e.id, (await albumsForEvent(e)).length);
+const ui = {
+  prev: t(lang, 'cal.prev'), next: t(lang, 'cal.next'), today: t(lang, 'cal.today'),
+  none: t(lang, 'cal.none'), more: t(lang, 'cal.more'), allDay: t(lang, 'cal.allDay'), inMonth: t(lang, 'cal.inMonth'),
+};
 ---
 <Base lang={lang} title={t(lang, 'nav.calendar')} altHref={route(other, 'calendar')}>
   <div class="container section">
-    <h1>{t(lang, 'nav.calendar')}</h1>
-    <h2>{t(lang, 'upcoming')}</h2>
-    {upcoming.length === 0 ? <p>{t(lang, 'noUpcoming')}</p> : (
-      <ul class="grid plain">{upcoming.map((e) => <li class="card"><p class="meta">{range(e)} · {e.data.place}</p><h3>{e.data.title}</h3><p>{e.data.summary}</p>{photos.get(e.id)!.map((a) => <p><a href={a.href}>{a.label} →</a></p>)}</li>)}</ul>
-    )}
-    {past.length > 0 && (
-      <>
-        <h2>{t(lang, 'past')}</h2>
-        <ul class="grid plain">{past.map((e) => <li class="card"><p class="meta">{range(e)} · {e.data.place}</p><h3>{e.data.title}</h3><p>{e.data.summary}</p>{photos.get(e.id)!.map((a) => <p><a href={a.href}>{a.label} →</a></p>)}</li>)}</ul>
-      </>
-    )}
+    <div class="cal-head">
+      <h1>{t(lang, 'nav.calendar')}</h1>
+      <div class="views" role="group" aria-label={t(lang, 'cal.view')} data-views hidden>
+        <button type="button" aria-pressed="true" data-view="month">{t(lang, 'cal.month')}</button>
+        <button type="button" aria-pressed="false" data-view="list">{t(lang, 'cal.list')}</button>
+      </div>
+    </div>
+
+    <section class="month" data-month hidden aria-labelledby="month-title">
+      <div class="month-bar">
+        <button type="button" class="nav" data-prev aria-label={ui.prev}>‹</button>
+        <h2 id="month-title" aria-live="polite" data-title></h2>
+        <button type="button" class="nav" data-next aria-label={ui.next}>›</button>
+        <button type="button" class="today" data-today>{ui.today}</button>
+      </div>
+      <table class="grid-month">
+        <thead><tr data-weekdays></tr></thead>
+        <tbody data-body></tbody>
+      </table>
+      <h3 class="in-month">{ui.inMonth}</h3>
+      <ul class="month-list plain" data-list></ul>
+    </section>
+
+    <div data-listview>
+      <h2>{t(lang, 'upcoming')}</h2>
+      {upcoming.length === 0 ? <p>{t(lang, 'noUpcoming')}</p> : (
+        <ul class="grid plain">{upcoming.map((e) => (
+          <li class="card"><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p></li>
+        ))}</ul>
+      )}
+      {past.length > 0 && (
+        <>
+          <h2>{t(lang, 'past')}</h2>
+          <ul class="grid plain">{past.map((e) => (
+            <li class="card"><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p>{photos.get(e.id)! > 0 && <p><a href={eventHref(e)}>{t(lang, 'gallery.related')} →</a></p>}</li>
+          ))}</ul>
+        </>
+      )}
+    </div>
+    <p class="cal-subscribe"><a href={`${route(lang, 'calendar')}mbsm.ics`}>📅 {t(lang, 'cal.subscribe')} (.ics)</a></p>
   </div>
+  <script type="application/json" id="cal-data" set:html={JSON.stringify({ lang, events: data, ui })} />
 </Base>
-<style>.plain { list-style: none; padding: 0; }</style>
+<script>
+  type E = { title: string; href: string; place: string; from: string; to: string; time: string };
+  const { lang, events, ui } = JSON.parse(document.getElementById('cal-data')!.textContent!) as { lang: string; events: E[]; ui: Record<string, string> };
+  const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';
+  const month = document.querySelector<HTMLElement>('[data-month]')!;
+  const listview = document.querySelector<HTMLElement>('[data-listview]')!;
+  const views = document.querySelector<HTMLElement>('[data-views]')!;
+  const title = month.querySelector<HTMLElement>('[data-title]')!;
+  const body = month.querySelector<HTMLElement>('[data-body]')!;
+  const list = month.querySelector<HTMLElement>('[data-list]')!;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const key = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(new Date());
+  let [y, m] = todayKey.split('-').map(Number); m -= 1;
+  const readHash = () => {
+    const h = /^#(\d{4})-(\d{2})$/.exec(location.hash);
+    if (h) { y = +h[1]; m = +h[2] - 1; return true; }
+    return false;
+  };
+  readHash();
+  addEventListener('hashchange', () => { if (readHash()) render(); });
+
+  // Nagłówek dni tygodnia (od poniedziałku).
+  const wd = month.querySelector('[data-weekdays]')!;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(Date.UTC(2024, 0, 1 + i)); // 1.01.2024 = poniedziałek
+    const th = document.createElement('th'); th.scope = 'col';
+    th.innerHTML = `<abbr title="${d.toLocaleDateString(loc, { weekday: 'long', timeZone: 'UTC' })}">${d.toLocaleDateString(loc, { weekday: 'short', timeZone: 'UTC' })}</abbr>`;
+    wd.append(th);
+  }
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const onDay = (k: string) => events.filter((e) => e.from <= k && k <= e.to);
+
+  function render() {
+    const first = new Date(Date.UTC(y, m, 1));
+    title.textContent = first.toLocaleDateString(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    const lead = (first.getUTCDay() + 6) % 7;
+    body.innerHTML = '';
+    let tr = document.createElement('tr');
+    for (let i = 0; i < lead; i++) tr.append(document.createElement('td'));
+    for (let d = 1; d <= days; d++) {
+      const k = key(y, m, d);
+      const td = document.createElement('td');
+      const evs = onDay(k);
+      if (k === todayKey) td.classList.add('is-today');
+      if (evs.length) td.classList.add('has-events');
+      const label = new Date(Date.UTC(y, m, d)).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      td.innerHTML = `<span class="day" aria-label="${label}">${d}</span>` +
+        evs.slice(0, 3).map((e) => `<a class="chip" href="${e.href}" title="${esc(e.title)}">${e.time && e.from === k ? `<b>${e.time}</b> ` : ''}${esc(e.title)}</a>`).join('') +
+        (evs.length > 3 ? `<span class="more">+${evs.length - 3} ${ui.more}</span>` : '');
+      tr.append(td);
+      if ((lead + d) % 7 === 0) { body.append(tr); tr = document.createElement('tr'); }
+    }
+    if (tr.children.length) { while (tr.children.length < 7) tr.append(document.createElement('td')); body.append(tr); }
+    // Lista wydarzeń miesiąca pod siatką.
+    const mStart = key(y, m, 1), mEnd = key(y, m, days);
+    const inM = events.filter((e) => e.from <= mEnd && e.to >= mStart).sort((a, b) => a.from.localeCompare(b.from));
+    const fmt = (k: string) => new Date(k + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    list.innerHTML = inM.length ? inM.map((e) => `<li><span class="when">${fmt(e.from)}${e.to !== e.from ? ` – ${fmt(e.to)}` : ''}${e.time ? `, ${e.time}` : ` · ${ui.allDay}`}</span> <a href="${e.href}">${esc(e.title)}</a> <span class="place">· ${esc(e.place)}</span></li>`).join('') : `<li class="none">${ui.none}</li>`;
+    history.replaceState(null, '', `#${y}-${pad(m + 1)}`);
+  }
+  const move = (n: number) => { m += n; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } render(); };
+  month.querySelector('[data-prev]')!.addEventListener('click', () => move(-1));
+  month.querySelector('[data-next]')!.addEventListener('click', () => move(1));
+  month.querySelector('[data-today]')!.addEventListener('click', () => { [y, m] = todayKey.split('-').map(Number); m -= 1; render(); });
+  const show = (v: string) => {
+    month.hidden = v !== 'month'; listview.hidden = v === 'month';
+    views.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  };
+  views.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => show(b.dataset.view!)));
+  views.hidden = false;
+  show('month');
+  render();
+</script>
+<style is:global>
+  /* global: komórki siatki są tworzone skryptem, więc style ograniczone do komponentu by ich nie objęły */
+  .cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .views { display: inline-flex; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; }
+  .views[hidden], .month[hidden], [data-listview][hidden] { display: none; }
+  .views button { font: inherit; font-weight: 700; border: 0; background: #fff; color: var(--navy); padding: 0.4rem 1.1rem; cursor: pointer; }
+  .views button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .month-bar { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+  .month-bar h2 { margin: 0 0.5rem; min-width: 12ch; text-transform: capitalize; font-size: 1.6rem; }
+  .month-bar .nav { font: inherit; font-size: 1.6rem; line-height: 1; width: 2.6rem; height: 2.6rem; border-radius: 999px; border: 2px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+  .month-bar .today { font: inherit; font-weight: 700; margin-left: auto; border: 2px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 0.35rem 1rem; cursor: pointer; }
+  .month-bar button:hover { background: var(--sky); }
+  .grid-month { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .grid-month th { padding: 0.4rem; font-size: 0.85rem; text-transform: uppercase; color: var(--muted); text-align: left; }
+  .grid-month th abbr { text-decoration: none; }
+  .grid-month td { vertical-align: top; height: 7rem; border: 1px solid #d7e2f0; padding: 0.3rem; overflow: hidden; }
+  .grid-month td:empty { background: #f6f9fd; }
+  .grid-month .day { display: inline-block; font-weight: 700; color: var(--navy); min-width: 1.8rem; height: 1.8rem; line-height: 1.8rem; text-align: center; border-radius: 999px; }
+  .grid-month .is-today .day { background: var(--orange); color: #fff; }
+  .grid-month .chip { display: block; margin-top: 0.2rem; padding: 0.15rem 0.4rem; border-radius: 5px; background: var(--navy); color: #fff; font-size: 0.8rem; line-height: 1.3; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid-month .chip:hover, .grid-month .chip:focus-visible { background: var(--blue); color: #fff; }
+  .grid-month .more { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+  .in-month { margin-top: 1.75rem; }
+  .month-list li { padding: 0.6rem 0; border-bottom: 1px solid #e3ebf5; }
+  .month-list .when { font-weight: 700; color: var(--navy); margin-right: 0.4rem; }
+  .month-list .place, .month-list .none { color: var(--muted); }
+  .cal-subscribe { margin-top: 2rem; font-weight: 700; }
+  @media (max-width: 40rem) {
+    .grid-month td { height: 3.2rem; padding: 0.15rem; text-align: center; }
+    .grid-month th { text-align: center; padding: 0.2rem; font-size: 0.75rem; }
+    .grid-month .chip { font-size: 0; height: 0.45rem; width: 0.45rem; padding: 0; margin: 0.15rem auto 0; border-radius: 999px; background: var(--orange); }
+    .grid-month .chip b { display: none; }
+    .grid-month .more { display: none; }
+    .month-bar h2 { font-size: 1.25rem; min-width: 0; }
+  }
+</style>

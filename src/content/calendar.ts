@@ -1,0 +1,104 @@
+// Kalendarz: wystąpienia wydarzeń (z powtarzaniem), linki „Dodaj do kalendarza” i pliki .ics.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { route, type Lang } from '../i18n/ui';
+
+export type Ev = CollectionEntry<'events'>;
+const TZ = 'Europe/Warsaw';
+const DAY = 86_400_000;
+
+/** Data w strefie Warszawy jako RRRR-MM-DD. */
+export const localDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+export const eventHref = (e: Ev) => `${route(e.data.lang as Lang, 'calendar')}${e.data.url}/`;
+export const icsHref = (e: Ev) => `${route(e.data.lang as Lang, 'calendar')}${e.data.url}.ics`;
+
+/** Wydarzenia dla języka; w EN brakujące tłumaczenia uzupełnia wersja PL. */
+export async function calendarEvents(lang: Lang) {
+  const all = await getCollection('events');
+  const mine = all.filter((e) => e.data.lang === lang);
+  if (lang === 'pl') return mine;
+  const keys = new Set(mine.map((e) => e.data.key));
+  return [...mine, ...all.filter((e) => e.data.lang === 'pl' && !keys.has(e.data.key))];
+}
+
+/** Kolejne wystąpienia (dla `repeat`), maks. 60. */
+export function occurrences(e: Ev): { start: Date; end: Date }[] {
+  const start = e.data.start;
+  const end = e.data.end ?? e.data.start;
+  if (!e.data.repeat) return [{ start, end }];
+  const out = [];
+  const step = 7 * DAY;
+  for (let i = 0; i < 60; i++) {
+    const s = new Date(start.valueOf() + i * step);
+    if (s > e.data.repeat.until) break;
+    out.push({ start: s, end: new Date(end.valueOf() + i * step) });
+  }
+  return out;
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const utc = (d: Date) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+const ymd = (d: Date) => localDay(d).replaceAll('-', '');
+const nextDay = (d: Date) => ymd(new Date(d.valueOf() + DAY));
+
+const rrule = (e: Ev) => `FREQ=WEEKLY;UNTIL=${e.data.allDay ? ymd(e.data.repeat!.until) : utc(e.data.repeat!.until)}`;
+
+/** Link „Dodaj do Google Calendar”. */
+export function googleUrl(e: Ev, site: URL) {
+  const end = e.data.end ?? (e.data.allDay ? e.data.start : new Date(e.data.start.valueOf() + 2 * 3600_000));
+  const dates = e.data.allDay ? `${ymd(e.data.start)}/${nextDay(end)}` : `${utc(e.data.start)}/${utc(end)}`;
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: e.data.title,
+    dates,
+    details: `${e.data.summary}\n\n${new URL(eventHref(e), site).href}`,
+    location: e.data.address ?? e.data.place,
+    ctz: TZ,
+  });
+  if (e.data.repeat) q.set('recur', `RRULE:${rrule(e)}`);
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, (m) => `\\${m}`);
+/** Linie dłuższe niż 75 bajtów zawijamy wg RFC 5545. */
+function fold(line: string) {
+  const bytes = new TextEncoder().encode(line);
+  if (bytes.length <= 75) return line;
+  const parts: string[] = [];
+  let cur = '';
+  for (const ch of line) {
+    if (new TextEncoder().encode(cur + ch).length > (parts.length ? 74 : 75)) { parts.push(cur); cur = ''; }
+    cur += ch;
+  }
+  parts.push(cur);
+  return parts.join('\r\n ');
+}
+
+export function vevent(e: Ev, site: URL) {
+  const end = e.data.end ?? (e.data.allDay ? e.data.start : new Date(e.data.start.valueOf() + 2 * 3600_000));
+  const url = new URL(eventHref(e), site).href;
+  const lines = [
+    'BEGIN:VEVENT',
+    `UID:${e.data.key}-${e.data.lang}@mbsm.org.pl`,
+    `DTSTAMP:${utc(new Date())}`,
+    ...(e.data.allDay
+      ? [`DTSTART;VALUE=DATE:${ymd(e.data.start)}`, `DTEND;VALUE=DATE:${nextDay(end)}`]
+      : [`DTSTART:${utc(e.data.start)}`, `DTEND:${utc(end)}`]),
+    ...(e.data.repeat ? [`RRULE:${rrule(e)}`] : []),
+    `SUMMARY:${esc(e.data.title)}`,
+    `DESCRIPTION:${esc(`${e.data.summary}\n\n${url}`)}`,
+    `LOCATION:${esc(e.data.address ?? e.data.place)}`,
+    `URL:${url}`,
+    'END:VEVENT',
+  ];
+  return lines.map(fold).join('\r\n');
+}
+
+export function ics(events: Ev[], site: URL, name = 'MBSM – Morska Baza Szkoleniowa Mechelinki') {
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MBSM//Kalendarz//PL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    fold(`X-WR-CALNAME:${esc(name)}`), `X-WR-TIMEZONE:${TZ}`,
+    ...events.map((e) => vevent(e, site)),
+    'END:VCALENDAR', '',
+  ].join('\r\n');
+}

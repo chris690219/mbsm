@@ -24,6 +24,7 @@ cover: ../../../assets/posts/2026-10-31-wystartowal-projekt-klub/okladka.jpg   #
 coverAlt: "Dzieci w kamizelkach ratunkowych na plaży w Mechelinkach"         # wymagany, gdy jest cover
 project: klub                   # opcjonalnie: `key` projektu z src/content/projects/
 album: 2026-10-klub            # opcjonalnie: album z galerii (patrz docs/galeria.md)
+event: aktywni-lokalnie        # opcjonalnie: wydarzenie z kalendarza – ramka „Dodaj do kalendarza” (docs/kalendarz.md)
 facebook: true                  # true = opublikuj na Facebooku po wdrożeniu
 draft: false                    # true = widoczny tylko lokalnie
 ---

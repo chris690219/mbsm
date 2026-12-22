@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import AddToCalendar from '../components/AddToCalendar.astro';
+import EventWhen from '../components/EventWhen.astro';
+import RelatedAlbums from '../components/RelatedAlbums.astro';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { org } from '../site';
+import { translationOf, albumsForEvent, postsFor } from '../content/helpers';
+import { eventHref, localDay, type Ev } from '../content/calendar';
+interface Props { event: Ev; lang: Lang }
+const { event: e, lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const tr = await translationOf('events', e.data.key, other);
+const altHref = tr ? eventHref(tr) : route(other, 'calendar');
+const { Content } = await render(e);
+const albums = await albumsForEvent(e);
+const posts = (await postsFor(lang)).filter((p) => p.data.event === e.data.key);
+const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(e.data.address ?? `${e.data.place}, Mechelinki`)}`;
+const monthHash = localDay(e.data.start).slice(0, 7);
+---
+<Base lang={lang} title={e.data.title} description={e.data.summary} altHref={altHref}>
+  <article class="container section prose">
+    <p class="meta">{t(lang, 'cal.event')}</p>
+    <h1>{e.data.title}</h1>
+    <dl class="facts">
+      <dt>{t(lang, 'cal.when')}</dt><dd><EventWhen event={e} lang={lang} /></dd>
+      <dt>{t(lang, 'cal.where')}</dt><dd>{e.data.place}{e.data.address && <>, {e.data.address}</>} · <a href={mapUrl} target="_blank" rel="noopener">{t(lang, 'cal.map')}</a></dd>
+    </dl>
+    <div class="actions">
+      <AddToCalendar event={e} lang={lang} />
+      {e.data.link && <a class="btn secondary" href={e.data.link} rel="noopener">{t(lang, 'cal.details')}</a>}
+    </div>
+    <p class="lead">{e.data.summary}</p>
+    <Content />
+    {posts.length > 0 && (
+      <section>
+        <h2>{t(lang, 'cal.posts')}</h2>
+        <ul>{posts.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({formatDate(p.data.date, lang)})</span></li>)}</ul>
+      </section>
+    )}
+    <RelatedAlbums albums={albums} lang={lang} />
+    <p><a href={`${route(lang, 'calendar')}#${monthHash}`}>← {t(lang, 'cal.back')}</a></p>
+  </article>
+</Base>
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
+</style>

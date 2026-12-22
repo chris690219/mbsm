@@ -9,6 +9,7 @@ cover: ../../../assets/posts/aktywni-lokalnie-aktywna-integracja-wodna-mechelink
 coverAlt: "Zdjęcie do wpisu: Aktywni Lokalnie – „Aktywna Integracja Wodna” – Mechelinki 2026"
 tags: ["Aktualności"]
 project: active-water-inclusion
+event: aktywni-lokalnie
 facebook: false
 ---
 
