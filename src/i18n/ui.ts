@@ -46,6 +46,14 @@ export const ui = {
     'nav.contact': 'Kontakt',
     'nav.privacy': 'Polityka prywatności',
     'nav.accessibility': 'Deklaracja dostępności',
+    'about.board': 'Zarząd MBSM',
+    'about.docs': 'Dokumenty i referencje',
+    'about.docsHint': 'Kliknij folder, aby zobaczyć jego zawartość.',
+    'about.reports': 'Sprawozdania i statut',
+    'about.refs': 'Referencje i podziękowania',
+    'about.report': 'Sprawozdanie za rok',
+    'about.statute': 'Statut stowarzyszenia',
+    'about.refOpen': 'Zobacz dokument',
     'nav.menu': 'Menu',
     'skip': 'Przejdź do treści',
     'lang.switch': 'English version',
@@ -149,6 +157,14 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.privacy': 'Privacy policy',
     'nav.accessibility': 'Accessibility statement',
+    'about.board': 'MBSM Board',
+    'about.docs': 'Documents and references',
+    'about.docsHint': 'Click a folder to see what is inside.',
+    'about.reports': 'Reports and statute',
+    'about.refs': 'References and acknowledgements',
+    'about.report': 'Annual report',
+    'about.statute': 'Statute of the association',
+    'about.refOpen': 'View document',
     'nav.menu': 'Menu',
     'skip': 'Skip to content',
     'lang.switch': 'Wersja polska',
@@ -254,6 +270,13 @@ export function photosLabel(n: number, lang: Lang): string {
   const w = n === 1 ? 'zdjęcie' : d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? 'zdjęcia' : 'zdjęć';
   return `${n} ${w}`;
 }
+/** „1 dokument / 2 dokumenty / 5 dokumentów”. */
+export function docsLabel(n: number, lang: Lang): string {
+  if (lang === 'en') return `${n} ${n === 1 ? 'document' : 'documents'}`;
+  const few = n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
+  return `${n} ${n === 1 ? 'dokument' : few ? 'dokumenty' : 'dokumentów'}`;
+}
+
 export const tagLabel = (tag: string, lang: Lang) => (lang === 'en' && tagEn[tag]) || tag;
 
 export function t(lang: Lang, key: UiKey): string {

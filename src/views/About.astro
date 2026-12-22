@@ -1,0 +1,124 @@
+---
+// „O nas”: opis (slot), zdjęcia bazy, zarząd i foldery z dokumentami.
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Folder from '../components/Folder.astro';
+import { t, route, asset, formatDate, docsLabel, type Lang } from '../i18n/ui';
+import { org, board } from '../site';
+import { reportYears, references } from '../documents';
+import baza from '../assets/about/baza-z-lotu-ptaka.jpg';
+import hangar from '../assets/about/hangar.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const pdf = lang === 'pl' ? 'PDF' : 'PDF, in Polish';
+const reports = [
+  ...reportYears.map((y) => ({ href: asset(`/dokumenty/sprawozdanie-${y}.pdf`), label: `${t(lang, 'about.report')} ${y}` })),
+  { href: asset('/dokumenty/statut.pdf'), label: t(lang, 'about.statute') },
+];
+const refs = await Promise.all(references.map(async (r) => ({
+  ...r,
+  full: (await getImage({ src: r.image, width: Math.min(1600, r.image.width), format: 'webp' })).src,
+})));
+const photos = lang === 'pl'
+  ? [{ src: hangar, alt: 'Hangar z siedzibą MBSM w Mechelinkach, za nim plaża i Zatoka Pucka' }, { src: baza, alt: 'Widok z lotu ptaka na hangar, parking i plażę w Mechelinkach' }]
+  : [{ src: hangar, alt: 'The hangar housing the MBSM base in Mechelinki, with the beach and the Bay of Puck behind it' }, { src: baza, alt: 'Aerial view of the hangar, car park and beach in Mechelinki' }];
+---
+<Base lang={lang} title={t(lang, 'nav.about')} altHref={route(other, 'about')}>
+  <div class="container section about">
+    <h1>{t(lang, 'nav.about')}</h1>
+
+    <section aria-labelledby="zarzad">
+      <h2 id="zarzad">{t(lang, 'about.board')}</h2>
+      <ul class="plain board">
+        {board.map((b) => (
+          <li>
+            <Image src={b.photo} alt={`${b.name}, ${b.role[lang]}`} width={320} height={320} loading="eager" />
+            <div>
+              <h3>{b.name}</h3>
+              <p class="role">{b.role[lang]}</p>
+              <p><a href={`mailto:${b.email}`}>{b.email.split('@')[0]}@<wbr />{b.email.split('@')[1]}</a></p>
+              <p><a href={b.facebook} aria-label={`Facebook: ${b.name}`}>Facebook</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="cols">
+      <div class="text"><slot /></div>
+      <aside>
+        {photos.map((p) => <Image src={p.src} alt={p.alt} widths={[480, 800]} sizes="(max-width: 60rem) 100vw, 26rem" width={800} height={600} />)}
+        <address>
+          <strong>{org.name}</strong><br />
+          {org.base.street}, {org.base.city}<br />
+          NIP {org.nip}<br />KRS {org.krs}<br />
+          {org.bank.name} {org.bank.account}
+        </address>
+      </aside>
+    </div>
+
+    <section aria-labelledby="dokumenty">
+      <h2 id="dokumenty">{t(lang, 'about.docs')}</h2>
+      <p>{t(lang, 'about.docsHint')}</p>
+      <div class="folders">
+        <Folder title={t(lang, 'about.reports')} count={docsLabel(reports.length, lang)} color="navy" icon="report">
+          <ul class="plain files">
+            {reports.map((d) => (
+              <li><a href={d.href}>
+                <svg viewBox="0 0 32 40" aria-hidden="true" focusable="false"><path d="M3 2h18l8 8v28H3z" fill="#fff" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round" /><path d="M21 2v8h8" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round" /><rect y="19" width="26" height="12" rx="2" fill="#b91c1c" /><text x="13" y="28.2" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Arial, sans-serif">PDF</text></svg>
+                <span>{d.label} <small>({pdf})</small></span>
+              </a></li>
+            ))}
+          </ul>
+        </Folder>
+        <Folder title={t(lang, 'about.refs')} count={docsLabel(refs.length, lang)} color="orange" icon="award">
+          <ul class="plain refs">
+            {refs.map((r) => (
+              <li>
+                <Image src={r.image} alt={r.alt[lang]} width={Math.min(320, r.image.width)} loading="lazy" />
+                <div>
+                  <h4>{r.from[lang]}</h4>
+                  <p class="meta"><time datetime={r.date}>{formatDate(new Date(r.date), lang)}</time></p>
+                  <p>{r.text[lang]}</p>
+                  <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.from[lang]}`}>{t(lang, 'about.refOpen')}</a></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Folder>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .about h2 { margin-top: 2.5rem; }
+  .about h1 + section h2 { margin-top: 0; }
+  .board { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .board li { display: flex; align-items: center; gap: 1.5rem; background: var(--sky); border-radius: var(--radius); padding: 1.5rem; }
+  .board li > div { min-width: 0; }
+  .board img { width: clamp(6.5rem, 26vw, 10rem); height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 2px 12px rgba(11,42,91,0.25); }
+  .board h3, .board p { margin: 0; }
+  .board a { overflow-wrap: anywhere; }
+  .role { color: var(--orange-text); font-weight: 800; }
+  .cols { display: grid; gap: 1.5rem 3rem; }
+  .text { max-width: 46rem; }
+  aside { display: grid; gap: 1.25rem; align-content: start; }
+  aside img { border-radius: var(--radius); width: 100%; }
+  address { font-style: normal; background: var(--sky); border-radius: var(--radius); padding: 1.25rem; }
+  @media (min-width: 60rem) { .cols { grid-template-columns: minmax(0, 1fr) 24rem; } aside { padding-top: 2.75rem; } }
+  .folders { display: grid; gap: 1.5rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  .files { display: grid; gap: 0.5rem; }
+  .files a { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0.75rem; border-radius: 8px; font-weight: 700; color: var(--navy); }
+  .files a:hover { background: var(--sky); }
+  .files svg { width: 1.9rem; flex: none; }
+  .files small { font-weight: 400; color: var(--muted); }
+  .refs { display: grid; gap: 1.5rem; }
+  .refs li { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .refs li + li { border-top: 1px solid #cbd5e1; padding-top: 1.5rem; }
+  .refs img { width: 8rem; flex: none; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 2px 3px 8px rgba(11,42,91,0.2); }
+  .refs h4 { margin: 0; color: var(--navy); font-size: 1.1rem; line-height: 1.25; }
+  .refs p { margin: 0.25rem 0 0; }
+  @media (max-width: 30rem) { .board li { padding: 1rem; gap: 1rem; } .refs li { gap: 0.9rem; } .refs img { width: 6rem; } }
+</style>

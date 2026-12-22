@@ -16,10 +16,18 @@ export const org = {
 } as const;
 
 import type { ImageMetadata } from 'astro';
+import fotoPrezes from './assets/about/sebastian-borek.jpg';
+import fotoWiceprezes from './assets/about/monika-borek.jpg';
 import logoKosakowo from './assets/partners/gmina-kosakowo.png';
 import logoJit from './assets/partners/jit-team.png';
 import logoGsp from './assets/partners/gas-storage-poland.png';
 import logoTicada from './assets/partners/ticada.png';
+
+/** Zarząd (strona „O nas”). */
+export const board = [
+  { name: 'Sebastian Borek', role: { pl: 'prezes zarządu', en: 'President of the Board' }, photo: fotoPrezes, email: 'sebastian.borek@mbsm.org.pl', facebook: 'https://www.facebook.com/sebastian.borek.12' },
+  { name: 'Monika Borek', role: { pl: 'wiceprezes zarządu', en: 'Vice President of the Board' }, photo: fotoWiceprezes, email: 'monika.borek@mbsm.org.pl', facebook: 'https://www.facebook.com/monika.borek.5811' },
+];
 
 /** Partnerzy na stronie głównej (logo w src/assets/partners/). */
 export const partners: { name: string; url: string; logo: ImageMetadata }[] = [
