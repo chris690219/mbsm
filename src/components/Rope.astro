@@ -16,9 +16,15 @@ for (let x = -step; x <= W + step; x += step) {
   const angle = (Math.atan(slope) * 180) / Math.PI;
   strands.push({ x: x.toFixed(1), y: y(x).toFixed(2), r: (angle - 55).toFixed(1) });
 }
+// Tło tylko POD środkiem liny (wzdłuż fali). Nad liną jest przezroczysto,
+// więc widać to, co jest wyżej (np. zdjęcie w nagłówku), a nie pasek koloru.
+const pts: string[] = [];
+for (let x = -step; x <= W + step; x += 10) pts.push(`${x},${y(x).toFixed(2)}`);
+const fillPath = `M${pts.join(' L')} L${W + step},${H + 2} L${-step},${H + 2} Z`;
 ---
-<div class="rope" style={`background:${bg}`} aria-hidden="true">
+<div class="rope" aria-hidden="true">
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+    <path d={fillPath} fill={bg} />
     {strands.map((s) => (
       <ellipse cx={s.x} cy={s.y} rx="14" ry="6.8" transform={`rotate(${s.r} ${s.x} ${s.y})`}
         fill={color} stroke={shade} stroke-width="1.8" />
@@ -26,6 +32,7 @@ for (let x = -step; x <= W + step; x += step) {
   </svg>
 </div>
 <style>
-  .rope { line-height: 0; overflow: hidden; }
+  /* lina nachodzi na element powyżej o swoją wysokość */
+  .rope { line-height: 0; overflow: hidden; position: relative; z-index: 2; margin-top: -40px; pointer-events: none; }
   .rope svg { width: 100%; height: 40px; display: block; }
 </style>
