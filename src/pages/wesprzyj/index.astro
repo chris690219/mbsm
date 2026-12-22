@@ -4,12 +4,16 @@ import { route } from '../../i18n/ui';
 import { org } from '../../site';
 ---
 <Simple lang="pl" page="support">
+<h2 id="darowizna">Przekaż darowiznę</h2>
+{org.donateUrl && (
+  <p><a class="btn" href={org.donateUrl} rel="noopener">Wpłać online – BLIK, Apple Pay, karta</a></p>
+)}
+<p>{org.donateUrl ? 'Albo przelewem na konto' : 'Przelewem na konto'} ({org.bank.name}):<br /><strong class="acct">{org.bank.account}</strong><br />Odbiorca: {org.name}<br />Tytuł: „Darowizna na cele statutowe”</p>
+<p class="note">Darowiznę na organizację pożytku publicznego można odliczyć od dochodu w rocznym PIT.</p>
 <h2>Przekaż 1,5% podatku</h2>
 <p>Jesteśmy organizacją pożytku publicznego. W zeznaniu PIT wpisz nasz numer KRS:</p>
 <p class="big">KRS {org.krs}</p>
-<h2>Darowizna</h2>
-<p>Konto ({org.bank.name}): <strong>{org.bank.account}</strong><br />Odbiorca: {org.name}<br />Tytuł: „Darowizna na cele statutowe”</p>
 <h2>Współpraca i sponsoring</h2>
 <p>Chcesz wesprzeć konkretny projekt, przekazać sprzęt albo zostać wolontariuszem? <a href={route('pl', 'contact')}>Skontaktuj się z nami</a>.</p>
-<style>.big { font-size: 2rem; font-weight: 900; color: var(--navy); }</style>
+<style>.big { font-size: 2rem; font-weight: 900; color: var(--navy); } .acct { font-size: 1.2rem; letter-spacing: 0.02em; } .note { color: var(--muted); }</style>
 </Simple>
