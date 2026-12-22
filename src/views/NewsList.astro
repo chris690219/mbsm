@@ -21,7 +21,7 @@ const posts = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
             {p.data.cover && <Image src={p.data.cover} alt="" width={480} class="thumb" />}
             <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></p>
             <h2 class="h3"><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h2>
-            <p>{p.data.lead}</p>
+            <p class="lead">{p.data.lead}</p>
           </li>
         ))}
       </ul>
@@ -41,4 +41,5 @@ const posts = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
   .pager { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 2rem; font-weight: 700; }
   .pager a { padding: 0.6rem 1rem; border: 2px solid var(--navy); border-radius: 999px; text-decoration: none; color: var(--navy); }
+  .lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 </style>
