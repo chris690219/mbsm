@@ -38,7 +38,7 @@ export function occurrences(e: Ev): { start: Date; end: Date }[] {
   const step = 7 * DAY;
   for (let i = 0; i < 60; i++) {
     const s = new Date(start.valueOf() + i * step);
-    if (s > e.data.repeat.until) break;
+    if (localDay(s) > localDay(e.data.repeat.until)) break; // `until` = cały ostatni dzień
     out.push({ start: s, end: new Date(end.valueOf() + i * step) });
   }
   return out;
@@ -49,7 +49,8 @@ const utc = (d: Date) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(
 const ymd = (d: Date) => localDay(d).replaceAll('-', '');
 const nextDay = (d: Date) => ymd(new Date(d.valueOf() + DAY));
 
-const rrule = (e: Ev) => `FREQ=WEEKLY;UNTIL=${e.data.allDay ? ymd(e.data.repeat!.until) : utc(e.data.repeat!.until)}`;
+// UNTIL obejmuje cały ostatni dzień (koniec doby UTC daty `until` – po każdej godzinie zajęć w Polsce).
+const rrule = (e: Ev) => `FREQ=WEEKLY;UNTIL=${e.data.allDay ? ymd(e.data.repeat!.until) : `${ymd(e.data.repeat!.until)}T235959Z`}`;
 
 /** Link „Dodaj do Google Calendar”. */
 export function googleUrl(e: Ev, site: URL) {
