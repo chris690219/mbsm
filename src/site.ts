@@ -25,8 +25,8 @@ import logoTicada from './assets/partners/ticada.png';
 
 /** Zarząd (strona „O nas”). */
 export const board = [
-  { name: 'Sebastian Borek', role: { pl: 'prezes zarządu', en: 'President of the Board' }, photo: fotoPrezes, email: 'sebastian.borek@mbsm.org.pl', facebook: 'https://www.facebook.com/sebastian.borek.12' },
-  { name: 'Monika Borek', role: { pl: 'wiceprezes zarządu', en: 'Vice President of the Board' }, photo: fotoWiceprezes, email: 'monika.borek@mbsm.org.pl', facebook: 'https://www.facebook.com/monika.borek.5811' },
+  { name: 'Sebastian Borek', role: { pl: 'prezes zarządu', en: 'President of the Board' }, photo: fotoPrezes, email: 's.borek@mbsm.org.pl', facebook: 'https://www.facebook.com/sebastian.borek.12' },
+  { name: 'Monika Borek', role: { pl: 'wiceprezes zarządu', en: 'Vice President of the Board' }, photo: fotoWiceprezes, email: 'biuro@mbsm.org.pl', facebook: 'https://www.facebook.com/monika.borek.5811' },
 ];
 
 /** Partnerzy na stronie głównej (logo w src/assets/partners/). */
