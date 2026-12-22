@@ -27,6 +27,8 @@ const posts = defineCollection({
       facebook: z.boolean().default(false),
       /** Adres na starej stronie WordPress (do przekierowań). */
       oldUrl: z.string().optional(),
+      /** Album(y) z galerii do pokazania pod wpisem (nazwa pliku albumu bez .md). */
+      album: z.union([z.string(), z.array(z.string())]).optional(),
       draft: z.boolean().default(false),
     }),
 });
@@ -71,7 +73,33 @@ const events = defineCollection({
     end: z.coerce.date().optional(),
     place: z.string(),
     summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    project: z.string().optional(),
+    album: z.union([z.string(), z.array(z.string())]).optional(),
   }),
 });
 
-export const collections = { posts, projects, offer, events };
+// Albumy galerii: jeden plik .md na album (wspólny dla PL i EN), zdjęcia w src/assets/gallery/<album>/.
+// Powiązanie z wpisami i wydarzeniami: wspólny tag lub projekt + data w odstępie do 3 dni,
+// albo wprost polem `album` we wpisie/wydarzeniu. Opis w docs/galeria.md.
+const gallery = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/gallery' }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    titleEn: z.string().optional(),
+    date: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+    project: z.string().optional(),
+    place: z.string().optional(),
+    /** Zdjęcia są już w treści wpisu (album z migracji) – pod wpisem tylko link do galerii. */
+    inPost: z.string().optional(),
+    cover: z.number().int().min(0).default(0),
+    photos: z.array(z.object({
+      src: image(),
+      alt: z.string(),
+      altEn: z.string().optional(),
+    })).min(1),
+  }),
+});
+
+export const collections = { posts, projects, offer, events, gallery };

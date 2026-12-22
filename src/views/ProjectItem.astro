@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { t, route, formatDate, type Lang } from '../i18n/ui';
-import { translationOf, postsFor } from '../content/helpers';
+import { translationOf, postsFor, albumsForProject } from '../content/helpers';
+import RelatedAlbums from '../components/RelatedAlbums.astro';
 interface Props { item: CollectionEntry<'projects'> }
 const { item } = Astro.props;
 const lang = item.data.lang as Lang;
@@ -12,6 +13,7 @@ const altHref = tr ? `${route(other, 'projects')}${tr.data.url}/` : route(other,
 const { Content } = await render(item);
 const d = item.data;
 const related = (await postsFor(lang)).filter((p) => p.data.project === d.key);
+const projectAlbums = await albumsForProject(d.key);
 ---
 <Base lang={lang} title={d.title} description={d.summary} altHref={altHref}>
   <article class="container section prose">
@@ -30,5 +32,6 @@ const related = (await postsFor(lang)).filter((p) => p.data.project === d.key);
         <ul>{related.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({formatDate(p.data.date, lang)})</span></li>)}</ul>
       </section>
     )}
+    <RelatedAlbums albums={projectAlbums} lang={lang} mode="cards" heading={t(lang, 'gallery.project')} />
   </article>
 </Base>

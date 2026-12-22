@@ -1,0 +1,9 @@
+---
+import AlbumPage from '../../../views/AlbumPage.astro';
+import { albums } from '../../../content/helpers';
+export async function getStaticPaths() {
+  return (await albums()).map((album) => ({ params: { album: album.id }, props: { album } }));
+}
+const { album } = Astro.props;
+---
+<AlbumPage album={album} lang="en" />

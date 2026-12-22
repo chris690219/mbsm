@@ -1,0 +1,36 @@
+---
+// Kafelek albumu (galeria, wpis, projekt).
+import { Image } from 'astro:assets';
+import { t, route, formatDate, tagLabel, type Lang, photosLabel } from '../i18n/ui';
+import { albumTitle, photoAlt, type Album } from '../content/helpers';
+interface Props { album: Album; lang: Lang; headingLevel?: 'h2' | 'h3' }
+const { album, lang, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const cover = album.data.photos[album.data.cover] ?? album.data.photos[0];
+const href = `${route(lang, 'gallery')}${album.id}/`;
+---
+<li class="album-card" data-tags={album.data.tags.join('|')}>
+  <div class="cover">
+    <Image src={cover.src} alt="" width={480} height={320} fit="cover" loading="lazy" />
+    <span class="count">{photosLabel(album.data.photos.length, lang)}</span>
+  </div>
+  <div class="body">
+    <H class="title"><a href={href}>{albumTitle(album, lang)}</a></H>
+    <p class="meta"><time datetime={album.data.date.toISOString()}>{formatDate(album.data.date, lang)}</time>{album.data.tags.length > 0 && <> · {album.data.tags.map((x) => tagLabel(x, lang)).join(', ')}</>}</p>
+  </div>
+</li>
+<style>
+  .album-card { position: relative; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 12px rgba(11,42,91,0.12); display: flex; flex-direction: column; }
+  .album-card[hidden] { display: none; }
+  .cover { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--sky); }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+  .album-card:hover .cover img { transform: scale(1.04); }
+  .count { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(7,29,66,0.85); color: #fff; font-size: 0.85rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 6px; }
+  .body { padding: 0.9rem 1.1rem 1.1rem; }
+  .title { margin: 0 0 0.25rem; font-size: 1.1rem; line-height: 1.3; }
+  .title a { color: var(--navy); text-decoration: none; }
+  .title a::after { content: ''; position: absolute; inset: 0; } /* cały kafelek klikalny */
+  .album-card:hover .title a { text-decoration: underline; }
+  .meta { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+</style>
