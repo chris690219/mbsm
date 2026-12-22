@@ -23,6 +23,7 @@ lead: "1–2 zdania. Idą na listę wpisów, do Google i na Facebooka."
 cover: ../../../assets/posts/2026-10-31-wystartowal-projekt-klub/okladka.jpg   # opcjonalnie
 coverAlt: "Dzieci w kamizelkach ratunkowych na plaży w Mechelinkach"         # wymagany, gdy jest cover
 project: klub                   # opcjonalnie: `key` projektu z src/content/projects/
+album: 2026-10-klub            # opcjonalnie: album z galerii (patrz docs/galeria.md)
 facebook: true                  # true = opublikuj na Facebooku po wdrożeniu
 draft: false                    # true = widoczny tylko lokalnie
 ---
@@ -40,6 +41,9 @@ Pod nagłówkiem zwykły Markdown: akapity, `## Śródtytuły`, listy, `![opis](
 > Dodaj wpis: 14 grudnia odbyło się morsowanie mikołajkowe, przyszło 40 osób, dziękujemy Gminie Kosakowo. Zdjęcia w załączniku. Opublikuj na FB.
 
 Claude tworzy oba pliki, kopiuje zdjęcia, uruchamia `npm run build` i otwiera PR (albo robi commit na `main`, gdy tak ustalimy).
+
+## Zdjęcia z galerii pod wpisem
+Wpis sam pokazuje albumy z tym samym tagiem (np. Morsowanie) lub projektem i datą ±3 dni. Szczegóły: `docs/galeria.md`.
 
 ## Inne treści
 Tak samo działają: `src/content/projects/`, `src/content/offer/`, `src/content/events/`. Pola opisuje `src/content.config.ts`.

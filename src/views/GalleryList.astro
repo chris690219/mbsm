@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import AlbumCard from '../components/AlbumCard.astro';
+import { t, route, tagLabel, type Lang } from '../i18n/ui';
+import { albums } from '../content/helpers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const list = await albums();
+// Tagi do filtra, od najczęstszych.
+const counts = new Map<string, number>();
+for (const a of list) for (const tag of a.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pl')).map(([tag]) => tag);
+---
+<Base lang={lang} title={t(lang, 'nav.gallery')} description={t(lang, 'gallery.intro')} altHref={route(other, 'gallery')}>
+  <div class="container section">
+    <h1>{t(lang, 'nav.gallery')}</h1>
+    {list.length === 0 ? <p>{t(lang, 'gallery.empty')}</p> : (
+      <>
+        <p class="intro">{t(lang, 'gallery.intro')}</p>
+        {tags.length > 0 && (
+          <div class="filters" role="group" aria-label={t(lang, 'gallery.filter')} data-filters hidden>
+            <button type="button" aria-pressed="true" data-tag="">{t(lang, 'gallery.all')}</button>
+            {tags.map((tag) => <button type="button" aria-pressed="false" data-tag={tag}>{tagLabel(tag, lang)}</button>)}
+          </div>
+        )}
+        <ul class="albums plain" data-albums>
+          {list.map((a) => <AlbumCard album={a} lang={lang} />)}
+        </ul>
+      </>
+    )}
+  </div>
+</Base>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-filters]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-albums] > li')];
+  if (box) {
+    box.hidden = false; // filtr działa tylko z JS; bez JS widać wszystkie albumy
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('button')];
+    const apply = (tag: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
+      cards.forEach((c) => { c.hidden = !!tag && !(c.dataset.tags ?? '').split('|').includes(tag); });
+      history.replaceState(null, '', tag ? `#${encodeURIComponent(tag)}` : location.pathname);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.tag ?? '')));
+    const start = decodeURIComponent(location.hash.slice(1));
+    if (start && buttons.some((b) => b.dataset.tag === start)) apply(start);
+  }
+</script>
+<style>
+  .intro { color: var(--muted); max-width: 60ch; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+  .filters[hidden] { display: none; }
+  .filters button { font: inherit; font-weight: 700; color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: 999px; padding: 0.35rem 0.95rem; cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .albums { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+</style>

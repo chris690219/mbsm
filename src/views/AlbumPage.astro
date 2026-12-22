@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { getImage } from 'astro:assets';
+import { t, route, formatDate, tagLabel, type Lang, photosLabel } from '../i18n/ui';
+import { albumTitle, postsForAlbum, projectsFor, type Album } from '../content/helpers';
+interface Props { album: Album; lang: Lang }
+const { album, lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const title = albumTitle(album, lang);
+const posts = await postsForAlbum(album, lang);
+const project = album.data.project ? (await projectsFor(lang)).find((p) => p.data.key === album.data.project) : undefined;
+const cover = album.data.photos[album.data.cover] ?? album.data.photos[0];
+const og = (await getImage({ src: cover.src, width: 1200 })).src;
+---
+<Base lang={lang} title={title} description={`${t(lang, 'nav.gallery')}: ${title}`} altHref={`${route(other, 'gallery')}${album.id}/`} image={og}>
+  <div class="container section">
+    <p class="meta">
+      <time datetime={album.data.date.toISOString()}>{formatDate(album.data.date, lang)}</time>{album.data.place && <> · {album.data.place}</>}{` · ${photosLabel(album.data.photos.length, lang)}`}
+    </p>
+    <h1>{title}</h1>
+    {album.data.tags.length > 0 && (
+      <ul class="tags plain">{album.data.tags.map((tag) => <li><a href={`${route(lang, 'gallery')}#${encodeURIComponent(tag)}`}>{tagLabel(tag, lang)}</a></li>)}</ul>
+    )}
+    <PhotoGrid album={album} lang={lang} />
+    {(posts.length > 0 || project) && (
+      <aside class="related">
+        {posts.length > 0 && (
+          <>
+            <h2>{t(lang, 'gallery.posts')}</h2>
+            <ul>{posts.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({formatDate(p.data.date, lang)})</span></li>)}</ul>
+          </>
+        )}
+        {project && <p><strong>{t(lang, 'nav.projects')}:</strong> <a href={`${route(lang, 'projects')}${project.data.url}/`}>{project.data.title}</a></p>}
+      </aside>
+    )}
+    <p><a href={route(lang, 'gallery')}>← {t(lang, 'gallery.back')}</a></p>
+  </div>
+</Base>
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.25rem; }
+  .tags a { display: inline-block; font-size: 0.9rem; font-weight: 700; color: var(--navy); background: var(--sky); border-radius: 999px; padding: 0.2rem 0.75rem; text-decoration: none; }
+  .tags a:hover { text-decoration: underline; }
+  .related { margin-top: 2.5rem; background: var(--sky); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+  .related h2 { font-size: 1.2rem; margin-top: 0; }
+</style>

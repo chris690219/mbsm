@@ -1,0 +1,37 @@
+---
+// Zdjęcia z galerii pod wpisem / przy projekcie.
+import PhotoGrid from './PhotoGrid.astro';
+import AlbumCard from './AlbumCard.astro';
+import { t, route, type Lang, photosLabel } from '../i18n/ui';
+import { albumTitle, type Album } from '../content/helpers';
+interface Props { albums: Album[]; lang: Lang; postKey?: string; mode?: 'photos' | 'cards'; heading?: string }
+const { albums, lang, postKey, mode = 'photos', heading = t(lang, 'gallery.related') } = Astro.props;
+const href = (a: Album) => `${route(lang, 'gallery')}${a.id}/`;
+// Albumy z migracji mają zdjęcia już w treści wpisu – wtedy tylko link.
+const own = albums.filter((a) => postKey && a.data.inPost === postKey);
+const rest = albums.filter((a) => !own.includes(a));
+const LIMIT = 8;
+---
+{own.map((a) => <p class="see-album"><a href={href(a)}>{t(lang, 'gallery.seeAlbum')} →</a></p>)}
+{rest.length > 0 && (
+  <section class="related-albums" aria-labelledby="related-albums-h">
+    <h2 id="related-albums-h">{heading}</h2>
+    {mode === 'cards' ? (
+      <ul class="cards plain">{rest.map((a) => <AlbumCard album={a} lang={lang} headingLevel="h3" />)}</ul>
+    ) : rest.map((a) => (
+      <div class="album">
+        <h3><a href={href(a)}>{albumTitle(a, lang)}</a> <span class="meta">({photosLabel(a.data.photos.length, lang)})</span></h3>
+        <PhotoGrid album={a} lang={lang} limit={LIMIT} />
+        {a.data.photos.length > LIMIT && <p><a href={href(a)}>{t(lang, 'gallery.seeAlbum')} →</a></p>}
+      </div>
+    ))}
+  </section>
+)}
+<style>
+  .related-albums { margin-top: 2.5rem; }
+  .related-albums h3 { font-size: 1.1rem; }
+  .related-albums h3 a { color: var(--navy); }
+  .album + .album { margin-top: 1.5rem; }
+  .see-album { font-weight: 700; }
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+</style>

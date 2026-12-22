@@ -33,3 +33,61 @@ export async function translationOf<C extends Translatable>(collection: C, key: 
   const all = await getCollection(collection);
   return all.find((e) => e.data.key === key && e.data.lang === lang) as CollectionEntry<C> | undefined;
 }
+
+// ---------- Galeria ----------
+
+/** Tagi zbyt ogólne, żeby łączyć po nich albumy z wpisami. */
+const GENERIC_TAGS = new Set(['aktualności', 'kronika', 'ogłoszenia', 'news', 'wydarzenia', 'projekty']);
+const norm = (t: string) => t.trim().toLowerCase();
+const DAY = 86_400_000;
+/** Ile dni przed/po dacie wpisu (wydarzenia) szukać albumów. */
+export const ALBUM_WINDOW_DAYS = 3;
+
+export async function albums() {
+  const all = await getCollection('gallery');
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+export type Album = CollectionEntry<'gallery'>;
+
+export const albumTitle = (a: Album, lang: Lang) => (lang === 'en' && a.data.titleEn) || a.data.title;
+export const photoAlt = (p: Album['data']['photos'][number], lang: Lang) => (lang === 'en' && p.altEn) || p.alt;
+
+const asList = (v?: string | string[]) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+
+function matches(a: Album, tags: string[], project: string | undefined, from: Date, to: Date) {
+  const start = from.valueOf() - ALBUM_WINDOW_DAYS * DAY;
+  const end = to.valueOf() + ALBUM_WINDOW_DAYS * DAY;
+  const d = a.data.date.valueOf();
+  if (d < start || d > end) return false;
+  const mine = new Set(tags.map(norm).filter((t) => !GENERIC_TAGS.has(t)));
+  if (a.data.tags.some((t) => mine.has(norm(t)))) return true;
+  return !!project && a.data.project === project;
+}
+
+/** Albumy do pokazania pod wpisem: wskazane polem `album` + dopasowane po tagu/projekcie i dacie. */
+export async function albumsForPost(post: CollectionEntry<'posts'>) {
+  const all = await albums();
+  const explicit = asList(post.data.album);
+  return all.filter((a) =>
+    explicit.includes(a.id) || a.data.inPost === post.data.key ||
+    matches(a, post.data.tags, post.data.project, post.data.date, post.data.date));
+}
+
+export async function albumsForEvent(e: CollectionEntry<'events'>) {
+  const all = await albums();
+  const explicit = asList(e.data.album);
+  return all.filter((a) => explicit.includes(a.id) || matches(a, e.data.tags, e.data.project, e.data.start, e.data.end ?? e.data.start));
+}
+
+export async function albumsForProject(key: string) {
+  return (await albums()).filter((a) => a.data.project === key);
+}
+
+/** Wpisy powiązane z albumem (odwrotność albumsForPost). */
+export async function postsForAlbum(a: Album, lang: Lang) {
+  const posts = await postsFor(lang);
+  const out = [];
+  for (const p of posts) if ((await albumsForPost(p)).some((x) => x.id === a.id)) out.push(p);
+  return out;
+}

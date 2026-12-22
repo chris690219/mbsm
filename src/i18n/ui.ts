@@ -93,6 +93,22 @@ export const ui = {
     'home.coopTitle': 'Współpraca i wsparcie',
     'home.coopText': 'Razem możemy więcej – dołącz do naszej misji!',
     'footer.rights': 'Stowarzyszenie Morska Baza Szkoleniowa Mechelinki',
+    'gallery.intro': 'Zdjęcia z naszych zajęć, szkoleń i wydarzeń. Wybierz temat, aby zawęzić listę.',
+    'gallery.all': 'Wszystkie',
+    'gallery.filter': 'Filtruj albumy',
+    'gallery.photos': 'zdjęć',
+    'gallery.back': 'Wszystkie albumy',
+    'gallery.related': 'Zdjęcia z galerii',
+    'gallery.seeAlbum': 'Zobacz album w galerii',
+    'gallery.posts': 'Wpisy z tego wydarzenia',
+    'gallery.project': 'Albumy z projektu',
+    'gallery.open': 'Powiększ zdjęcie',
+    'gallery.close': 'Zamknij',
+    'gallery.prev': 'Poprzednie zdjęcie',
+    'gallery.next': 'Następne zdjęcie',
+    'gallery.empty': 'Galeria w przygotowaniu.',
+    'gallery.photo': 'Zdjęcie',
+    'gallery.of': 'z',
   },
   en: {
     'site.name': 'Mechelinki Maritime Training Base',
@@ -157,10 +173,41 @@ export const ui = {
     'home.coopTitle': 'Cooperation and support',
     'home.coopText': 'Together we can do more – join our mission!',
     'footer.rights': 'Mechelinki Maritime Training Base Association',
+    'gallery.intro': 'Photos from our classes, training and events. Pick a topic to narrow the list.',
+    'gallery.all': 'All',
+    'gallery.filter': 'Filter albums',
+    'gallery.photos': 'photos',
+    'gallery.back': 'All albums',
+    'gallery.related': 'Photos from the gallery',
+    'gallery.seeAlbum': 'See the album in the gallery',
+    'gallery.posts': 'Posts about this event',
+    'gallery.project': 'Project albums',
+    'gallery.open': 'Enlarge photo',
+    'gallery.close': 'Close',
+    'gallery.prev': 'Previous photo',
+    'gallery.next': 'Next photo',
+    'gallery.empty': 'Gallery coming soon.',
+    'gallery.photo': 'Photo',
+    'gallery.of': 'of',
   },
 } as const;
 
 export type UiKey = keyof (typeof ui)['pl'];
+
+/** Nazwy tagów galerii po angielsku (tagi zapisujemy po polsku). Brak = bez tłumaczenia. */
+export const tagEn: Record<string, string> = {
+  'Morsowanie': 'Winter swimming', 'Ratownictwo': 'Water rescue', 'Szkolenia': 'Training',
+  'Nurkowanie': 'Diving', 'Integracja': 'Inclusion', 'Seniorzy': 'Seniors', 'Pierwsza pomoc': 'First aid',
+  'Baza': 'The base', 'Sporty wodne': 'Water sports', 'Dzieci': 'Children', 'Konferencje': 'Conferences',
+};
+/** „3 zdjęcia”, „5 zdjęć”, „1 photo”. */
+export function photosLabel(n: number, lang: Lang): string {
+  if (lang === 'en') return `${n} ${n === 1 ? 'photo' : 'photos'}`;
+  const d = n % 10, dd = n % 100;
+  const w = n === 1 ? 'zdjęcie' : d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? 'zdjęcia' : 'zdjęć';
+  return `${n} ${w}`;
+}
+export const tagLabel = (tag: string, lang: Lang) => (lang === 'en' && tagEn[tag]) || tag;
 
 export function t(lang: Lang, key: UiKey): string {
   return ui[lang][key] ?? ui.pl[key];

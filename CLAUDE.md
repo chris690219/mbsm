@@ -29,11 +29,12 @@ Portal Stowarzyszenia Morska Baza Szkoleniowa Mechelinki (MBSM). Zastępuje stro
 - Dane organizacji tylko w `src/site.ts`.
 - Linki wewnętrzne zawsze przez `route()` lub `asset()` z `src/i18n/ui.ts` (obsługa prefiksu, np. /mbsm/ na GitHub Pages).
 - Przed commitem: `npm run build` musi przejść.
-- Wpisy: patrz `docs/dodawanie-wpisow.md`.
+- Wpisy: patrz `docs/dodawanie-wpisow.md`. Galeria (albumy, tagi, powiązania z wpisami): `docs/galeria.md`.
 
 ## Dokumenty
 - docs/analiza-obecnego-portalu.md – analiza starej strony i proponowana architektura informacji.
 - docs/dodawanie-wpisow.md – jak dodać wpis.
+- docs/galeria.md – jak dodać album i jak łączy się z wpisami/wydarzeniami.
 
 ## Język
 Treści i komunikacja po polsku. Konkretnie, bez lania wody.
