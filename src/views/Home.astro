@@ -6,10 +6,13 @@ import { postsFor, projectsFor } from '../content/helpers';
 import { partners } from '../site';
 import Icon from '../components/Icon.astro';
 import Rope from '../components/Rope.astro';
+import EventWhen from '../components/EventWhen.astro';
+import { calendarEvents, eventForPost, eventHref } from '../content/calendar';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const posts = (await postsFor(lang)).slice(0, 3);
+const events = await calendarEvents(lang);
 const projects = (await projectsFor(lang)).filter((p) => p.data.status === 'current').slice(0, 5);
 // Projekt bez własnego zdjęcia dostaje okładkę najnowszego wpisu o nim (wpisy PL, bo EN jest mniej).
 const plPosts = await postsFor('pl');
@@ -71,7 +74,7 @@ const hero = Object.values(heroFiles)[0]?.default;
         <a href={route(lang, 'news')}>{t(lang, 'home.allNews')} <Icon name="arrow" /></a>
       </div>
       <ul class="news plain">
-        {posts.map((p) => (
+        {posts.map((p) => { const ev = eventForPost(p, events); return (
           <li class="news-card">
             <div class="thumb">
               {p.data.cover ? <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={640} /> : <span class="ph" />}
@@ -80,10 +83,11 @@ const hero = Object.values(heroFiles)[0]?.default;
             <div class="body">
               <h3><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h3>
               <p class="lead">{p.data.lead}</p>
+              {ev && <p class="ev"><a href={eventHref(ev)}>📅 <span class="sr">{t(lang, 'cal.event')}: </span><EventWhen event={ev} lang={lang} /></a></p>}
               <p class="more" aria-hidden="true">{t(lang, 'readMore')} <Icon name="arrow" /></p>
             </div>
           </li>
-        ))}
+        ); })}
       </ul>
     </div>
   </section>
@@ -175,4 +179,5 @@ const hero = Object.values(heroFiles)[0]?.default;
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn.light { background: #fff; color: var(--navy); }
   .btn.light:hover { background: var(--sky); color: var(--navy); }
+  .ev { margin: 0 0 0.5rem; font-weight: 700; font-size: 0.95rem; position: relative; z-index: 1; }
 </style>

@@ -23,8 +23,9 @@ export const nav: { key: RouteKey; children?: RouteKey[] }[] = [
   { key: 'home' },
   { key: 'about', children: ['about', 'support'] },
   { key: 'projects' },
-  { key: 'offer', children: ['offer', 'calendar'] },
+  { key: 'offer' },
   { key: 'news' },
+  { key: 'calendar' },
   { key: 'gallery' },
   { key: 'contact' },
 ];

@@ -31,7 +31,8 @@ Dłuższy opis (opcjonalnie).
 
 ## „Dodaj do kalendarza” w innych miejscach
 - Strona wydarzenia: przycisk „Dodaj do kalendarza” (Google + plik .ics dla Apple/Outlook).
-- Wpis w Aktualnościach: dodaj `event: <key wydarzenia>` – nad treścią pojawi się ramka z datą, miejscem i tym samym przyciskiem.
+- Wpis w Aktualnościach: dodaj `event: <key wydarzenia>` (albo nadaj wpisowi ten sam `key` co wydarzeniu) – nad treścią pojawi się ramka z datą, miejscem i tym samym przyciskiem, a na kafelku wpisu (Aktualności, strona główna) link 📅 z datą do strony wydarzenia.
+- „Kalendarz” jest w głównym menu.
 
 ## Przykładowy prompt
 > Dodaj wydarzenie: Morsowanie mikołajkowe, 6.12.2026 11:00–13:00, plaża w Mechelinkach, dla wszystkich, zabierz czapkę Mikołaja. Dodaj też wpis z zapowiedzią.

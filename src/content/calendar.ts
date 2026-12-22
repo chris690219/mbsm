@@ -21,6 +21,14 @@ export async function calendarEvents(lang: Lang) {
   return [...mine, ...all.filter((e) => e.data.lang === 'pl' && !keys.has(e.data.key))];
 }
 
+/** Wydarzenie wpisu: pole `event:` albo wydarzenie o tym samym `key`. */
+export function eventForPost(post: CollectionEntry<'posts'>, events: Ev[]) {
+  const key = post.data.event ?? post.data.key;
+  const e = events.find((x) => x.data.key === key);
+  if (post.data.event && !e) throw new Error(`Wpis „${post.id}”: brak wydarzenia o key „${post.data.event}”`);
+  return e;
+}
+
 /** Kolejne wystąpienia (dla `repeat`), maks. 60. */
 export function occurrences(e: Ev): { start: Date; end: Date }[] {
   const start = e.data.start;
