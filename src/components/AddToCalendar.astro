@@ -1,0 +1,24 @@
+---
+// „Dodaj do kalendarza”: Google (link) i plik .ics (Apple, Outlook, inne).
+import { t, type Lang } from '../i18n/ui';
+import { googleUrl, icsHref, type Ev } from '../content/calendar';
+interface Props { event: Ev; lang: Lang }
+const { event, lang } = Astro.props;
+const site = Astro.site ?? new URL('https://mbsm.org.pl');
+---
+<details class="add-cal">
+  <summary class="btn">📅 {t(lang, 'cal.add')}</summary>
+  <ul class="plain">
+    <li><a href={googleUrl(event, site)} target="_blank" rel="noopener">{t(lang, 'cal.google')}<span class="sr-only"> ({t(lang, 'a11y.newTab')})</span></a></li>
+    <li><a href={icsHref(event)} download={`${event.data.url}.ics`}>{t(lang, 'cal.ics')}</a></li>
+  </ul>
+</details>
+<style>
+  .add-cal { position: relative; display: inline-block; }
+  .add-cal summary { list-style: none; cursor: pointer; }
+  .add-cal summary::-webkit-details-marker { display: none; }
+  .add-cal ul { position: absolute; z-index: 5; top: calc(100% + 0.4rem); left: 0; min-width: 16rem; background: #fff; border-radius: var(--radius); box-shadow: 0 6px 24px rgba(11,42,91,0.2); padding: 0.4rem; margin: 0; }
+  .add-cal li a { display: block; padding: 0.6rem 0.8rem; border-radius: 6px; color: var(--navy); font-weight: 700; text-decoration: none; }
+  .add-cal li a:hover, .add-cal li a:focus-visible { background: var(--sky); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

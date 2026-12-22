@@ -110,6 +110,28 @@ export const ui = {
     'gallery.empty': 'Galeria w przygotowaniu.',
     'gallery.photo': 'Zdjęcie',
     'gallery.of': 'z',
+    'cal.add': 'Dodaj do kalendarza',
+    'cal.google': 'Kalendarz Google',
+    'cal.ics': 'Apple / Outlook / inny (.ics)',
+    'cal.subscribe': 'Subskrybuj cały kalendarz MBSM',
+    'cal.prev': 'Poprzedni miesiąc',
+    'cal.next': 'Następny miesiąc',
+    'cal.today': 'Dziś',
+    'cal.month': 'Miesiąc',
+    'cal.list': 'Lista',
+    'cal.view': 'Widok kalendarza',
+    'cal.inMonth': 'Wydarzenia w tym miesiącu',
+    'cal.none': 'Brak wydarzeń w tym miesiącu.',
+    'cal.more': 'więcej',
+    'cal.allDay': 'cały dzień',
+    'cal.when': 'Kiedy',
+    'cal.where': 'Gdzie',
+    'cal.weekly': 'co tydzień do',
+    'cal.details': 'Szczegóły i zapisy',
+    'cal.back': 'Wróć do kalendarza',
+    'cal.event': 'Wydarzenie',
+    'cal.posts': 'Wpisy o tym wydarzeniu',
+    'cal.map': 'Pokaż na mapie',
   },
   en: {
     'site.name': 'Mechelinki Maritime Training Base',
@@ -191,6 +213,28 @@ export const ui = {
     'gallery.empty': 'Gallery coming soon.',
     'gallery.photo': 'Photo',
     'gallery.of': 'of',
+    'cal.add': 'Add to calendar',
+    'cal.google': 'Google Calendar',
+    'cal.ics': 'Apple / Outlook / other (.ics)',
+    'cal.subscribe': 'Subscribe to the whole MBSM calendar',
+    'cal.prev': 'Previous month',
+    'cal.next': 'Next month',
+    'cal.today': 'Today',
+    'cal.month': 'Month',
+    'cal.list': 'List',
+    'cal.view': 'Calendar view',
+    'cal.inMonth': 'Events this month',
+    'cal.none': 'No events this month.',
+    'cal.more': 'more',
+    'cal.allDay': 'all day',
+    'cal.when': 'When',
+    'cal.where': 'Where',
+    'cal.weekly': 'weekly until',
+    'cal.details': 'Details and registration',
+    'cal.back': 'Back to the calendar',
+    'cal.event': 'Event',
+    'cal.posts': 'Posts about this event',
+    'cal.map': 'Show on map',
   },
 } as const;
 
@@ -226,6 +270,10 @@ export function route(lang: Lang, key: RouteKey): string {
 /** Dowolna ścieżka wewnętrzna z prefiksem, np. asset('/favicon.svg'). */
 export function asset(path: string): string {
   return BASE + path;
+}
+
+export function formatTime(date: Date, lang: Lang): string {
+  return date.toLocaleTimeString(lang === 'pl' ? 'pl-PL' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 }
 
 export function formatDate(date: Date, lang: Lang): string {

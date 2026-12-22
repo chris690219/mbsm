@@ -1,0 +1,11 @@
+---
+import EventPage from '../../../views/EventPage.astro';
+import { calendarEvents } from '../../../content/calendar';
+export async function getStaticPaths() {
+  // W EN także wydarzenia bez tłumaczenia (wersja PL), żeby link z kalendarza EN zawsze działał.
+  const list = (await calendarEvents('en')).filter((e) => e.data.lang === 'en');
+  return list.map((event) => ({ params: { url: event.data.url }, props: { event } }));
+}
+const { event } = Astro.props;
+---
+<EventPage event={event} lang="en" />

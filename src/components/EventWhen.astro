@@ -1,0 +1,15 @@
+---
+// Data i godzina wydarzenia jako tekst (np. „17 sierpnia 2026, 10:00 – 21 sierpnia 2026, 14:00”).
+import { t, formatDate, formatTime, type Lang } from '../i18n/ui';
+import { localDay, type Ev } from '../content/calendar';
+interface Props { event: Ev; lang: Lang }
+const { event: e, lang } = Astro.props;
+const s = e.data.start, en = e.data.end;
+const sameDay = !en || localDay(s) === localDay(en);
+let text: string;
+if (e.data.allDay) text = sameDay ? formatDate(s, lang) : `${formatDate(s, lang)} – ${formatDate(en!, lang)}`;
+else if (sameDay) text = `${formatDate(s, lang)}, ${formatTime(s, lang)}${en ? `–${formatTime(en, lang)}` : ''}`;
+else text = `${formatDate(s, lang)}, ${formatTime(s, lang)} – ${formatDate(en!, lang)}, ${formatTime(en!, lang)}`;
+if (e.data.repeat) text += ` (${t(lang, 'cal.weekly')} ${formatDate(e.data.repeat.until, lang)})`;
+---
+<time datetime={s.toISOString()}>{text}</time>
