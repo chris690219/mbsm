@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { t, route, type Lang } from '../i18n/ui';
-import { offerFor } from '../content/helpers';
+import { Image } from 'astro:assets';
+import { offerFor, offerPhoto } from '../content/helpers';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const offer = await offerFor(lang);
 const groups = ['training', 'water', 'winter'] as const;
+const photos = new Map(await Promise.all(offer.map(async (o) => [o.id, await offerPhoto(o)] as const)));
 ---
 <Base lang={lang} title={t(lang, 'nav.offer')} altHref={route(other, 'offer')}>
   <div class="container section">
@@ -16,11 +18,14 @@ const groups = ['training', 'water', 'winter'] as const;
         <h2>{t(lang, `offer.${g}`)}</h2>
         <ul class="grid plain">
           {offer.filter((o) => o.data.group === g).map((o) => (
-            <li class="card"><h3><a href={`${route(lang, 'offer')}${o.data.url}/`}>{o.data.title}</a></h3><p>{o.data.summary}</p></li>
+            <li class="card">{photos.get(o.id) && <Image src={photos.get(o.id)!.photo.src} alt="" width={480} height={270} fit="cover" densities={[1, 2]} class="thumb" />}<h3><a href={`${route(lang, 'offer')}${o.data.url}/`}>{o.data.title}</a></h3><p>{o.data.summary}</p></li>
           ))}
         </ul>
       </section>
     ))}
   </div>
 </Base>
-<style>.plain { list-style: none; padding: 0; }</style>
+<style>
+  .plain { list-style: none; padding: 0; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+</style>

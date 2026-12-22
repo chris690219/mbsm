@@ -1,5 +1,7 @@
 # Galeria – albumy i powiązanie z wpisami
 
+Zdjęcie z albumu można przypisać też do pozycji oferty (Szkolenia): pola `album` i `photo` (numer od 0) w `src/content/offer/`.
+
 Album to jeden plik `src/content/gallery/<album>.md` (wspólny dla PL i EN) + zdjęcia w `src/assets/gallery/<album>/`.
 Adres albumu: `/galeria/<album>/` (EN: `/en/gallery/<album>/`).
 

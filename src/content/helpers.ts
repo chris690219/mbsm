@@ -91,3 +91,11 @@ export async function postsForAlbum(a: Album, lang: Lang) {
   for (const p of posts) if ((await albumsForPost(p)).some((x) => x.id === a.id)) out.push(p);
   return out;
 }
+
+/** Zdjęcie z galerii przypisane do pozycji oferty (pola `album` + `photo`). */
+export async function offerPhoto(o: CollectionEntry<'offer'>) {
+  if (!o.data.album) return undefined;
+  const a = (await albums()).find((x) => x.id === o.data.album);
+  if (!a) throw new Error(`Oferta „${o.id}”: brak albumu „${o.data.album}” w src/content/gallery/`);
+  return { album: a, photo: a.data.photos[o.data.photo] ?? a.data.photos[0] };
+}
