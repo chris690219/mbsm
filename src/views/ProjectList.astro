@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { t, route, type Lang } from '../i18n/ui';
-import { projectsFor } from '../content/helpers';
+import { Image } from 'astro:assets';
+import { projectsFor, postsFor } from '../content/helpers';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const projects = await projectsFor(lang);
+// Zdjęcie jak na kafelku strony głównej: okładka projektu albo okładka najnowszego wpisu z projektu.
+const plPosts = await postsFor('pl');
+const coverFor = (p: (typeof projects)[number]) => p.data.cover ?? plPosts.find((x) => x.data.project === p.data.key && x.data.cover)?.data.cover;
 const sections = [
   { title: t(lang, 'project.current'), items: projects.filter((p) => p.data.status === 'current') },
   { title: t(lang, 'project.archived'), items: projects.filter((p) => p.data.status === 'archived') },
@@ -20,6 +24,7 @@ const sections = [
         <ul class="grid plain">
           {s.items.map((p) => (
             <li class="card">
+              {coverFor(p) && <Image src={coverFor(p)!} alt="" width={480} densities={[1, 2]} class="thumb" />}
               <p class="meta">{p.data.period}</p>
               <h3><a href={`${route(lang, 'projects')}${p.data.url}/`}>{p.data.title}</a></h3>
               <p>{p.data.summary}</p>
@@ -30,4 +35,7 @@ const sections = [
     ))}
   </div>
 </Base>
-<style>.plain { list-style: none; padding: 0; }</style>
+<style>
+  .plain { list-style: none; padding: 0; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+</style>
