@@ -1,28 +1,23 @@
 ---
-import Simple from '../../views/Simple.astro';
-import { org } from '../../site';
-import { asset } from '../../i18n/ui';
+import About from '../../views/About.astro';
 ---
-<Simple lang="pl" page="about">
-<p><strong>Stowarzyszenie Morska Baza Szkoleniowa Mechelinki (MBSM)</strong> łączy pasję do wody z ratownictwem, edukacją i wsparciem osób potrzebujących. Zostało założone przez pasjonatów i byłych żołnierzy Jednostki Wojskowej FORMOZA.</p>
-<h2>Czym się zajmujemy</h2>
-<ul>
-  <li>Ratownictwo wodne, w tym patrole Rescue Eco Patrol na Zatoce Puckiej</li>
-  <li>Szkolenia z pierwszej pomocy (RKO, AED)</li>
-  <li>Zajęcia wodne dla dzieci i młodzieży z niepełnosprawnościami oraz seniorów</li>
-  <li>Morsowanie (Mechelińskie Morsy, od 2017 roku)</li>
-  <li>Wsparcie służb mundurowych, żołnierzy i weteranów</li>
-</ul>
-<p>Jesteśmy organizacją pożytku publicznego oraz podmiotem ochrony ludności.</p>
-<h2>Zarząd</h2>
-<ul>
-  <li>Sebastian Borek – prezes</li>
-  <li>Monika Borek – wiceprezes</li>
-</ul>
-<h2>Dokumenty</h2>
-<ul>
-  <li><a href={asset('/dokumenty/statut.pdf')}>Statut stowarzyszenia</a> (PDF)</li>
-  {[2025, 2024, 2023, 2022, 2021, 2020].map((y) => <li><a href={asset(`/dokumenty/sprawozdanie-${y}.pdf`)}>Sprawozdanie za {y} rok</a> (PDF)</li>)}
-</ul>
-<p>KRS {org.krs} · NIP {org.nip}</p>
-</Simple>
+<About lang="pl">
+  <h2>O nas – Stowarzyszenie Morska Baza Szkoleniowa Mechelinki (MBSM)</h2>
+  <p>Stowarzyszenie MBSM to organizacja o zasięgu ogólnopolskim z sercem w Mechelinkach (gmina Kosakowo), założona przez pasjonatów i byłych żołnierzy Jednostki Wojskowej FORMOZA. Naszą misją jest łączenie pasji do wody z profesjonalnym ratownictwem, edukacją oraz wsparciem osób potrzebujących. Od lat budujemy społeczność opartą na bezpieczeństwie, aktywności fizycznej i solidarności.</p>
+  <h3>Nasza misja i cele</h3>
+  <p>Nadrzędnym celem MBSM jest nauka, szkolenie i doskonalenie umiejętności dzieci, młodzieży oraz dorosłych. Szczególną opieką otaczamy:</p>
+  <ul>
+    <li><strong>Dzieci i młodzież z niepełnosprawnościami:</strong> Prowadzimy cykliczne zajęcia rehabilitacyjne na basenie (m.in. dla dzieci ze spektrum autyzmu) oraz letnie obozy integracyjne, takie jak „Cassubia Active” czy „Każdy Inny Wszyscy Równi”.</li>
+    <li><strong>Seniorów:</strong> Aktywizujemy lokalnych seniorów poprzez naukę pływania, aqua-aerobik oraz unikalne projekty, jak „Nurkujący Seniorzy” czy morskie wyprawy kajakowe.</li>
+    <li><strong>Służby i weteranów:</strong> Wspieramy szkoleniowo funkcjonariuszy służb mundurowych, żołnierzy oraz weteranów misji zagranicznych.</li>
+  </ul>
+  <h3>Kluczowe obszary działalności</h3>
+  <ul>
+    <li><strong>Bezpieczeństwo i ratownictwo (Rescue Eco Patrol):</strong> Nasz autorski projekt patrolowy, który monitorował wody Zatoki Puckiej. Każdego roku przeprowadzaliśmy dziesiątki interwencji, ratując mienie i życie, monitorując czystość wód i edukując użytkowników skuterów wodnych.</li>
+    <li><strong>Edukacja i pierwsza pomoc:</strong> Jesteśmy liderem w organizacji warsztatów pierwszej pomocy w regionie. W 2024 i 2025 roku przeszkoliliśmy setki osób – od uczniów i nauczycieli po pracowników samorządowych i służby mundurowe, kładąc nacisk na praktyczne umiejętności RKO i obsługę defibrylatorów AED.</li>
+    <li><strong>Mechelińskie Morsy:</strong> Od 2018 roku prowadziliśmy jedną z najbardziej aktywnych grup morsów w regionie. Nasze niedzielne spotkania to nie tylko hartowanie organizmu, ale też okazja do wielkich akcji charytatywnych – regularnie wspieraliśmy Wielką Orkiestrę Świątecznej Pomocy oraz zbiórki na rzecz Ukrainy.</li>
+    <li><strong>Sport i wydarzenia:</strong> Współorganizowaliśmy prestiżowe zawody sportowe, takie jak Mistrzostwa Polski Skuterów Wodnych, WGP#1 Waterjet World Series, a także wspieraliśmy zabezpieczenie ratownicze Memoriału 50-lecia Formozy organizowanego przez Jednostkę Wojskową FORMOZA.</li>
+  </ul>
+  <h3>Nasze osiągnięcia i współpraca</h3>
+  <p>Działamy ramię w ramię z lokalnym samorządem Gminy Kosakowo, Akademią Marynarki Wojennej, Akwarium Gdyńskim, OSP RW Gdynia oraz wieloma partnerami biznesowymi, m.in. Gas Storage Poland, JIT Team, Ticada. W dowód uznania za działalność na rzecz bezpieczeństwa nasi liderzy zostali wyróżnieni prestiżowymi nagrodami, takimi jak „Kordierytowy Kompas”.</p>
+</About>

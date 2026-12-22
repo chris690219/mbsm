@@ -1,0 +1,45 @@
+---
+// Rozwijany folder z dokumentami (natywne <details>: klawiatura i czytniki ekranu działają bez JS).
+interface Props { title: string; count: string; color: 'navy' | 'orange'; icon: 'report' | 'award' }
+const { title, count, color, icon } = Astro.props;
+---
+<details class={`folder ${color}`}>
+  <summary>
+    <svg class="pic" viewBox="0 0 96 80" aria-hidden="true" focusable="false">
+      <path class="back" d="M4 14a6 6 0 0 1 6-6h24l9 10h43a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" />
+      <g class="papers"><rect x="17" y="17" width="58" height="42" rx="2" /><rect x="21" y="13" width="58" height="42" rx="2" /><path d="M29 20h28M29 25h40" /></g>
+      <path class="front" d="M4 34a5 5 0 0 1 5-5h78a5 5 0 0 1 5 5v36a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" />
+      {icon === 'report' && <path class="sign" d="M36 64V54M48 64V42M60 64V48M31 68h34" />}
+      {icon === 'award' && <g class="sign"><circle cx="48" cy="47" r="9" /><path d="M43 55l-3 14 8-5 8 5-3-14M45 47l2.5 2.5L52 45" /></g>}
+    </svg>
+    <span class="label"><h3>{title}</h3><span class="count">{count}</span></span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+  </summary>
+  <div class="inside"><slot /></div>
+</details>
+<style>
+  .folder { --c: var(--navy); --back: var(--navy-deep); border: 2px solid var(--c); border-radius: var(--radius); background: #fff; overflow: hidden; box-shadow: 0 2px 12px rgba(11,42,91,0.12); }
+  .folder.orange { --c: var(--orange-text); --back: #7c2d12; }
+  summary { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; cursor: pointer; list-style: none; background: var(--sky); }
+  .orange summary { background: #fff3ea; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -5px; }
+  .pic { width: 6rem; flex: none; overflow: visible; }
+  .back { fill: var(--back); }
+  .front { fill: var(--c); transform-origin: 48px 76px; transition: transform 0.2s; }
+  .papers { transition: transform 0.2s; }
+  .papers rect { fill: #fff; stroke: #94a3b8; }
+  .papers path { stroke: #94a3b8; stroke-width: 2; }
+  .sign { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  g.sign { stroke-width: 3; }
+  summary:hover .papers, [open] .papers { transform: translateY(-6px); }
+  .label { flex: 1; min-width: 0; }
+  h3 { margin: 0; font-size: 1.25rem; }
+  summary:hover h3 { text-decoration: underline; }
+  .count { color: var(--muted); font-weight: 700; font-size: 0.95rem; }
+  .chev { width: 1.75rem; flex: none; fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  [open] .chev { transform: rotate(180deg); }
+  .inside { padding: 1.25rem; border-top: 2px solid var(--c); }
+  @media (max-width: 30rem) { .pic { width: 4.25rem; } summary { gap: 0.75rem; padding: 1rem; } h3 { font-size: 1.1rem; } .inside { padding: 1rem; } }
+  @media (prefers-reduced-motion: reduce) { .front, .papers, .chev { transition: none; } }
+</style>
