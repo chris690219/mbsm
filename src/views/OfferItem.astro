@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { t, route, type Lang } from '../i18n/ui';
-import { translationOf } from '../content/helpers';
+import { Image } from 'astro:assets';
+import { translationOf, offerPhoto, photoAlt } from '../content/helpers';
 interface Props { item: CollectionEntry<'offer'> }
 const { item } = Astro.props;
 const lang = item.data.lang as Lang;
@@ -11,11 +12,18 @@ const tr = await translationOf('offer', item.data.key, other);
 const altHref = tr ? `${route(other, 'offer')}${tr.data.url}/` : route(other, 'offer');
 const { Content } = await render(item);
 const d = item.data;
+const pic = await offerPhoto(item);
 ---
 <Base lang={lang} title={d.title} description={d.summary} altHref={altHref}>
   <article class="container section prose">
     <h1>{d.title}</h1>
     <p class="lead">{d.summary}</p>
+    {pic && (
+      <figure class="offer-photo">
+        <Image src={pic.photo.src} alt={photoAlt(pic.photo, lang)} width={1200} />
+        <figcaption><a href={`${route(lang, 'gallery')}${pic.album.id}/`}>{t(lang, 'gallery.seeAlbum')} →</a></figcaption>
+      </figure>
+    )}
     <dl class="facts">
       <dt>{t(lang, 'offer.audience')}</dt><dd>{d.audience}</dd>
       {d.when && <><dt>{t(lang, 'offer.when')}</dt><dd>{d.when}</dd></>}
@@ -26,3 +34,8 @@ const d = item.data;
     <p><a class="btn" href={route(lang, 'contact')}>{t(lang, 'offer.ask')}</a></p>
   </article>
 </Base>
+<style>
+  .offer-photo { margin: 0 0 1.5rem; }
+  .offer-photo img { width: 100%; height: auto; border-radius: var(--radius); }
+  .offer-photo figcaption { margin-top: 0.4rem; font-weight: 700; }
+</style>

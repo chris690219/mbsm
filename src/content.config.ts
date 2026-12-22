@@ -61,6 +61,9 @@ const offer = defineCollection({
     when: z.string().optional(),
     where: z.string().optional(),
     cost: z.string().optional(),
+    /** Zdjęcie z galerii: nazwa albumu + numer zdjęcia (od 0). */
+    album: z.string().optional(),
+    photo: z.number().int().min(0).default(0),
     order: z.number().default(100),
   }),
 });
