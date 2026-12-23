@@ -32,6 +32,10 @@ draft: false                    # true = widoczny tylko lokalnie
 
 Pod nagłówkiem zwykły Markdown: akapity, `## Śródtytuły`, listy, `![opis](../../../assets/posts/.../zdjecie.jpg)`.
 
+## Zrealizowane projekty (strona „Nasze projekty”)
+Lista „Zrealizowane projekty” powstaje sama z wpisów z tagiem `Kronika` (od najnowszych, z podziałem na lata): zdjęcie z `cover`, opis to treść wpisu.
+Aby dodać projekt: utwórz wpis PL i EN z `tags: ["Kronika"]` (tag ten sam w obu językach) i `cover`. Gdy znany jest tylko miesiąc, ustaw `date` na 1. dzień miesiąca i dodaj `period: "Sierpień 2021"` (EN: `"August 2021"`).
+
 ## Zasady
 - Każde zdjęcie ma opis (alt) mówiący, co na nim widać. To wymóg dostępności.
 - `url` małymi literami, bez polskich znaków, słowa łączone myślnikiem.

@@ -22,7 +22,7 @@ const events = await calendarEvents(lang);
         {posts.map((p) => { const ev = eventForPost(p, events); return (
           <li class="card">
             {p.data.cover && <Image src={p.data.cover} alt="" width={480} class="thumb" />}
-            <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></p>
+            <p class="meta"><time datetime={p.data.period ? p.data.date.toISOString().slice(0, 7) : p.data.date.toISOString()}>{p.data.period ?? formatDate(p.data.date, lang)}</time></p>
             <h2 class="h3"><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a></h2>
             <p class="lead">{p.data.lead}</p>
             {ev && <p class="ev"><a href={eventHref(ev)}>📅 <span class="sr">{t(lang, 'cal.event')}: </span><EventWhen event={ev} lang={lang} /></a></p>}

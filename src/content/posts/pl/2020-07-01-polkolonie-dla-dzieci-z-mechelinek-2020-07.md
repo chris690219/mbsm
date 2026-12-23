@@ -4,21 +4,14 @@ key: polkolonie-dla-dzieci-z-mechelinek-2020-07
 url: polkolonie-dla-dzieci-z-mechelinek-2020-07
 title: "Półkolonie dla dzieci z Mechelinek"
 date: 2020-07-01
-lead: "przy współpracy z Sołtysem Mechelinek zorganizowaliśmy i przeprowadziliśmy półkolonie dla dzieci pod hasłem „Szkolenia wodne na wesoło” Dofinansowane ze środków sołectwa"
+period: "Lipiec 2020"
+lead: "Przy współpracy z Sołtysem Mechelinek zorganizowaliśmy i przeprowadziliśmy półkolonie dla dzieci pod hasłem „Szkolenia wodne na wesoło”. Dofinansowane ze środków sołectwa."
 cover: ../../../assets/posts/polkolonie-dla-dzieci-z-mechelinek-2020-07/01.jpg
 coverAlt: "Zdjęcie do wpisu: Półkolonie dla dzieci z Mechelinek"
 tags: ["Kronika"]
 facebook: false
 ---
 
-*Lipiec 2020*
+Przy współpracy z Sołtysem Mechelinek zorganizowaliśmy i przeprowadziliśmy półkolonie dla dzieci pod hasłem „Szkolenia wodne na wesoło”.
 
-przy współpracy z Sołtysem Mechelinek
-
-zorganizowaliśmy i przeprowadziliśmy
-
-półkolonie dla dzieci pod hasłem
-
-„Szkolenia wodne na wesoło”
-
-Dofinansowane ze środków sołectwa
+Dofinansowane ze środków sołectwa.
