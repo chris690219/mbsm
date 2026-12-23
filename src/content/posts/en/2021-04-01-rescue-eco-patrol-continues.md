@@ -9,6 +9,7 @@ lead: "In the last days of April we signed an agreement with Gas Storage Poland 
 cover: ../../../assets/posts/rescue-eco-patrol-2021-04/01.jpg
 coverAlt: "Photo: Rescue Eco Patrol continues"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

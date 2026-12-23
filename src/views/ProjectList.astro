@@ -13,7 +13,7 @@ const plPosts = await postsFor('pl');
 const coverFor = (p: (typeof projects)[number]) => p.data.cover ?? plPosts.find((x) => x.data.project === p.data.key && x.data.cover)?.data.cover;
 const sections = [
   { title: t(lang, 'project.current'), items: projects.filter((p) => p.data.status === 'current') },
-  { title: t(lang, 'project.archived'), items: projects.filter((p) => p.data.status === 'archived') },
+  { title: t(lang, 'project.archived'), items: projects.filter((p) => p.data.status === 'archived' && !p.data.endYear) },
 ];
 ---
 <Base lang={lang} title={t(lang, 'nav.projects')} altHref={route(other, 'projects')}>

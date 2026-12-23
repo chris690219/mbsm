@@ -36,6 +36,8 @@ Pod nagłówkiem zwykły Markdown: akapity, `## Śródtytuły`, listy, `![opis](
 Lista „Zrealizowane projekty” powstaje sama z wpisów z tagiem `Kronika` (od najnowszych, z podziałem na lata): zdjęcie z `cover`, opis to treść wpisu.
 Aby dodać projekt: utwórz wpis PL i EN z `tags: ["Kronika"]` (tag ten sam w obu językach) i `cover`. Gdy znany jest tylko miesiąc, ustaw `date` na 1. dzień miesiąca i dodaj `period: "Sierpień 2021"` (EN: `"August 2021"`).
 
+Projekt z `src/content/projects/`, który się zakończył: ustaw `status: archived`, `period: "2020–2021"` i `endYear: 2021`. Zniknie z bieżących i ze strony głównej, a pojawi się na początku tego roku w „Zrealizowanych projektach”.
+
 ## Zasady
 - Każde zdjęcie ma opis (alt) mówiący, co na nim widać. To wymóg dostępności.
 - `url` małymi literami, bez polskich znaków, słowa łączone myślnikiem.

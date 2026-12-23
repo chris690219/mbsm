@@ -3,7 +3,6 @@ title: "Konferencja Ratownicza ON DUTY 2026"
 titleEn: "ON DUTY 2026 rescue conference"
 date: 2026-05-22
 tags: ["Ratownictwo", "Konferencje"]
-project: "rescue-eco-patrol"
 photos:
   - src: ../../assets/gallery/2026-05-konferencja-on-duty/01.jpg
     alt: "Konferencja Ratownicza ON DUTY 2026 – zdjęcie 1 z 16"

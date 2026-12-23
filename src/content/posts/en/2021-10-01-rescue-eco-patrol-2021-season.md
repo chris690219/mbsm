@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol this season: 106 trips and over 1,260 nautical miles! 1
 cover: ../../../assets/posts/rescue-eco-patrol-sezon-2021-2021-10/01.jpg
 coverAlt: "Photo: Rescue Eco Patrol: 2021 season"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol w grupie zabezpieczenia regat katamaranów na wodach Za
 cover: ../../../assets/posts/zabezpieczenieregat-katamaranow-2020-08/01.jpg
 coverAlt: "Zdjęcie do wpisu: Zabezpieczenie regat katamaranów"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

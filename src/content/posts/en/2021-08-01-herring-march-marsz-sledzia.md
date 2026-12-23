@@ -9,6 +9,7 @@ lead: "The Herring March is an annual event in our municipality. Our Rescue Eco 
 cover: ../../../assets/posts/marsz-sledzia-2021-08/01.jpg
 coverAlt: "Photo: Herring March (Marsz Śledzia)"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

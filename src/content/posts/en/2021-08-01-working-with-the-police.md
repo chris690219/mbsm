@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol carried out joint patrols in our area with the water po
 cover: ../../../assets/posts/wspolpraca-z-policja-2021-08/01.jpg
 coverAlt: "Photo: Working with the police"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

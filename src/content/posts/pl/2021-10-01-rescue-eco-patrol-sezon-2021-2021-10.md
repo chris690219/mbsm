@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol w tym sezonie: 106 wypłynięć, ponad 1260 mil morskic
 cover: ../../../assets/posts/rescue-eco-patrol-sezon-2021-2021-10/01.jpg
 coverAlt: "Zdjęcie do wpisu: Rescue Eco Patrol sezon 2021"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

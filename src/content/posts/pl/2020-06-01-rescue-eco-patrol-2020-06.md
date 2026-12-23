@@ -9,6 +9,7 @@ lead: "Dzięki firmie Gas Storage Poland i innym sponsorom: PEKO, JIT Team, Sant
 cover: ../../../assets/posts/rescue-eco-patrol-2020-06/01.jpg
 coverAlt: "Zdjęcie do wpisu: Rescue Eco Patrol"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

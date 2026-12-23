@@ -9,6 +9,7 @@ lead: "Ekipa Rescue Eco Patrolu udzieliła pomocy załodze katamaranu. Jednostka
 cover: ../../../assets/posts/pierwsza-interwencja-patrolu-2020-07/01.jpg
 coverAlt: "Zdjęcie do wpisu: Pierwsza interwencja patrolu !"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 
