@@ -6,8 +6,9 @@ import { t, route, formatDate, type Lang } from '../i18n/ui';
 import { projectHistory } from '../content/helpers';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const years = await Promise.all((await projectHistory(lang)).map(async ({ year, items }) => ({
+const years = await Promise.all((await projectHistory(lang)).map(async ({ year, items, projects }) => ({
   year,
+  projects,
   items: await Promise.all(items.map(async (post) => ({ post, Content: (await render(post)).Content }))),
 })));
 ---
@@ -17,10 +18,20 @@ const years = await Promise.all((await projectHistory(lang)).map(async ({ year, 
     <nav class="years" aria-label={t(lang, 'project.years')}>
       <ul>{years.map(({ year }) => <li><a href={`#rok-${year}`}>{year}</a></li>)}</ul>
     </nav>
-    {years.map(({ year, items }) => (
+    {years.map(({ year, items, projects }) => (
       <section aria-labelledby={`rok-${year}`}>
         <h3 id={`rok-${year}`} class="year">{year}</h3>
         <ul class="items">
+          {projects.map((p) => (
+            <li>
+              {p.data.cover && <Image src={p.data.cover} alt="" width={420} densities={[1, 2]} class="photo" />}
+              <div class="text">
+                <p class="meta">{p.data.period}</p>
+                <h4><a href={`${route(lang, 'projects')}${p.data.url}/`}>{p.data.title}</a></h4>
+                <p>{p.data.summary}</p>
+              </div>
+            </li>
+          ))}
           {items.map(({ post, Content }) => (
             <li>
               {post.data.cover && (

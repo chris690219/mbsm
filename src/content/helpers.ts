@@ -9,7 +9,7 @@ export async function postsFor(lang: Lang) {
 /** Tag wpisów, które tworzą listę „Zrealizowane projekty” na stronie Nasze projekty. */
 export const HISTORY_TAG = 'Kronika';
 
-/** Zrealizowane projekty pogrupowane po roku, od najnowszych. */
+/** Zrealizowane projekty pogrupowane po roku, od najnowszych: wpisy z kroniki i zakończone projekty (`endYear`). */
 export async function projectHistory(lang: Lang) {
   const years = new Map<number, CollectionEntry<'posts'>[]>();
   // Przy tej samej dacie kolejność według `key`, żeby była identyczna w PL i EN.
@@ -20,7 +20,11 @@ export async function projectHistory(lang: Lang) {
     const y = p.data.date.getUTCFullYear();
     years.set(y, [...(years.get(y) ?? []), p]);
   }
-  return [...years].map(([year, items]) => ({ year, items }));
+  const done = (await projectsFor(lang)).filter((p) => p.data.status === 'archived' && p.data.endYear);
+  for (const p of done) if (!years.has(p.data.endYear!)) years.set(p.data.endYear!, []);
+  return [...years]
+    .sort(([a], [b]) => b - a)
+    .map(([year, items]) => ({ year, items, projects: done.filter((p) => p.data.endYear === year) }));
 }
 
 export async function projectsFor(lang: Lang) {

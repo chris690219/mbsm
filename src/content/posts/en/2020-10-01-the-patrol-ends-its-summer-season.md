@@ -9,6 +9,7 @@ lead: "This summer season Rescue Eco Patrol carried out: 73 trips 11 interventio
 cover: ../../../assets/posts/patrol-konczy-sezon-letni-2020-10/01.jpg
 coverAlt: "Photo: The patrol ends its summer season"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

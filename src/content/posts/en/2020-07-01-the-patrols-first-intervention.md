@@ -9,6 +9,7 @@ lead: "The Rescue Eco Patrol crew helped the crew of a catamaran that had capsiz
 cover: ../../../assets/posts/pierwsza-interwencja-patrolu-2020-07/01.jpg
 coverAlt: "Photo: The patrol's first intervention!"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

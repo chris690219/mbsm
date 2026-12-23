@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol prowadził wspólne patrole z Policją Wodną z Gdańsk
 cover: ../../../assets/posts/wspolpraca-z-policja-2021-08/01.jpg
 coverAlt: "Zdjęcie do wpisu: Współpraca z Policją"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

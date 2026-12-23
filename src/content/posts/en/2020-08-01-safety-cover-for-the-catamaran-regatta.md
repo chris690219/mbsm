@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol was part of the safety team for a catamaran regatta in 
 cover: ../../../assets/posts/zabezpieczenieregat-katamaranow-2020-08/01.jpg
 coverAlt: "Photo: Safety cover for the catamaran regatta"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

@@ -9,6 +9,7 @@ cover: ../../../assets/posts/pierwsza-powazna-interwencja/01.jpg
 coverAlt: "Zdjęcie do wpisu: Pierwsza poważna interwencja"
 tags: ["Ogłoszenia"]
 oldUrl: "/ogloszenia/pierwsza-powazna-interwencja/"
+project: rescue-eco-patrol
 facebook: false
 ---
 

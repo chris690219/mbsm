@@ -48,6 +48,8 @@ const projects = defineCollection({
     summary: z.string(),
     status: z.enum(['current', 'archived']),
     period: z.string(),
+    /** Rok zakończenia. Projekt `archived` z tym polem trafia do „Zrealizowanych projektów” w danym roku. */
+    endYear: z.number().int().optional(),
     audience: z.string(),
     funding: z.string().optional(),
     partners: z.array(z.string()).default([]),

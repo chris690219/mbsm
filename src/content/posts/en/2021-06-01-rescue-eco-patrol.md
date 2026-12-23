@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol is our most important undertaking this year. For the se
 cover: ../../../assets/posts/rescue-eco-patrol-2021-06/01.jpg
 coverAlt: "Photo: Rescue Eco Patrol"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

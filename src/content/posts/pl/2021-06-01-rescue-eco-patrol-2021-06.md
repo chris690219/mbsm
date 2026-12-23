@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol to nasze najważniejsze przedsięwzięcie w tym roku. D
 cover: ../../../assets/posts/rescue-eco-patrol-2021-06/01.jpg
 coverAlt: "Zdjęcie do wpisu: Rescue Eco Patrol"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

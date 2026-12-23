@@ -9,6 +9,7 @@ lead: "Rescue Eco Patrol w tym sezonie letnim wykonał: 73 wypłynięcia 11 inte
 cover: ../../../assets/posts/patrol-konczy-sezon-letni-2020-10/01.jpg
 coverAlt: "Zdjęcie do wpisu: Patrol kończy sezon letni"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

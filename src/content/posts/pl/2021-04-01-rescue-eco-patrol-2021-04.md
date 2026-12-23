@@ -9,6 +9,7 @@ lead: "Kontynuacja projektu. W ostatnich dniach kwietnia podpisaliśmy umowę z 
 cover: ../../../assets/posts/rescue-eco-patrol-2021-04/01.jpg
 coverAlt: "Zdjęcie do wpisu: Rescue Eco Patrol"
 tags: ["Kronika"]
+project: rescue-eco-patrol
 facebook: false
 ---
 

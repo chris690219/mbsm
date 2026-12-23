@@ -29,7 +29,7 @@ const projectAlbums = await albumsForProject(d.key);
     {related.length > 0 && (
       <section>
         <h2>{t(lang, 'project.posts')}</h2>
-        <ul>{related.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({formatDate(p.data.date, lang)})</span></li>)}</ul>
+        <ul>{related.map((p) => <li><a href={`${route(lang, 'news')}${p.data.url}/`}>{p.data.title}</a> <span class="meta">({p.data.period ?? formatDate(p.data.date, lang)})</span></li>)}</ul>
       </section>
     )}
     <RelatedAlbums albums={projectAlbums} lang={lang} mode="cards" heading={t(lang, 'gallery.project')} />
