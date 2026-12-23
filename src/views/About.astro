@@ -82,7 +82,7 @@ const photos = lang === 'pl'
                   <h4>{r.from[lang]}</h4>
                   <p class="meta"><time datetime={r.date}>{formatPartialDate(r.date, lang)}</time></p>
                   <p>{r.text[lang]}</p>
-                  <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.from[lang]}, ${formatPartialDate(r.date, lang)}`}>{t(lang, 'about.refOpen')}</a></p>
+                  <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.alt[lang]}`}>{t(lang, 'about.refOpen')}</a></p>
                 </div>
               </li>
             ))}
