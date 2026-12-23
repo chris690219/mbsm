@@ -3,7 +3,7 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Folder from '../components/Folder.astro';
-import { t, route, asset, formatDate, docsLabel, type Lang } from '../i18n/ui';
+import { t, route, asset, formatPartialDate, docsLabel, type Lang } from '../i18n/ui';
 import { org, board } from '../site';
 import { reportYears, references } from '../documents';
 import baza from '../assets/about/baza-z-lotu-ptaka.jpg';
@@ -17,7 +17,7 @@ const reports = [
   ...reportYears.map((y) => ({ href: asset(`/dokumenty/sprawozdanie-${y}.pdf`), label: `${t(lang, 'about.report')} ${y}` })),
   { href: asset('/dokumenty/statut.pdf'), label: t(lang, 'about.statute') },
 ];
-const refs = await Promise.all(references.map(async (r) => ({
+const refs = await Promise.all([...references].sort((a, b) => b.date.localeCompare(a.date)).map(async (r) => ({
   ...r,
   full: (await getImage({ src: r.image, width: Math.min(1600, r.image.width), format: 'webp' })).src,
 })));
@@ -80,9 +80,9 @@ const photos = lang === 'pl'
                 <Image src={r.image} alt={r.alt[lang]} width={Math.min(320, r.image.width)} loading="lazy" />
                 <div>
                   <h4>{r.from[lang]}</h4>
-                  <p class="meta"><time datetime={r.date}>{formatDate(new Date(r.date), lang)}</time></p>
+                  <p class="meta"><time datetime={r.date}>{formatPartialDate(r.date, lang)}</time></p>
                   <p>{r.text[lang]}</p>
-                  <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.from[lang]}`}>{t(lang, 'about.refOpen')}</a></p>
+                  <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.from[lang]}, ${formatPartialDate(r.date, lang)}`}>{t(lang, 'about.refOpen')}</a></p>
                 </div>
               </li>
             ))}
@@ -108,15 +108,15 @@ const photos = lang === 'pl'
   aside img { border-radius: var(--radius); width: 100%; }
   address { font-style: normal; background: var(--sky); border-radius: var(--radius); padding: 1.25rem; }
   @media (min-width: 60rem) { .cols { grid-template-columns: minmax(0, 1fr) 24rem; } aside { padding-top: 2.75rem; } }
-  .folders { display: grid; gap: 1.5rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
-  .files { display: grid; gap: 0.5rem; }
+  .folders { display: grid; gap: 1.5rem; }
+  .files { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
   .files a { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0.75rem; border-radius: 8px; font-weight: 700; color: var(--navy); }
   .files a:hover { background: var(--sky); }
   .files svg { width: 1.9rem; flex: none; }
   .files small { font-weight: 400; color: var(--muted); }
-  .refs { display: grid; gap: 1.5rem; }
+  .refs { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
   .refs li { display: flex; gap: 1.25rem; align-items: flex-start; }
-  .refs li + li { border-top: 1px solid #cbd5e1; padding-top: 1.5rem; }
+  .refs li { border-bottom: 1px solid #cbd5e1; padding-bottom: 1.5rem; }
   .refs img { width: 8rem; flex: none; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 2px 3px 8px rgba(11,42,91,0.2); }
   .refs h4 { margin: 0; color: var(--navy); font-size: 1.1rem; line-height: 1.25; }
   .refs p { margin: 0.25rem 0 0; }

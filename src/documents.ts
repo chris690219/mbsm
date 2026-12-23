@@ -3,6 +3,13 @@ import refSzkolaKosakowo from './assets/references/2026-11-szkola-podstawowa-kos
 import refGops from './assets/references/2026-12-gops-kosakowo.jpg';
 import refSad from './assets/references/2026-12-sad-rejonowy-gdansk-polnoc.jpg';
 import refKlub from './assets/references/2026-08-klub-samopomocy-kosakowo.jpg';
+import refOnDuty2026 from './assets/references/2026-05-lifeguard-gdynia-on-duty.jpg';
+import refFormozaBorek from './assets/references/2025-10-18-jw-formoza.jpg';
+import refFormozaMbsm from './assets/references/2025-10-04-jw-formoza.jpg';
+import refOnDuty2024 from './assets/references/2024-lifeguard-gdynia-on-duty.jpg';
+import refGrom from './assets/references/2022-05-10-sprzymierzeni-z-grom.jpg';
+import refOnDuty2022 from './assets/references/2022-05-lifeguard-gdynia-on-duty.jpg';
+import refLifeguard2020 from './assets/references/2020-lifeguard-gdynia.jpg';
 import refKompas from './assets/references/2020-10-kordierytowy-kompas.jpg';
 
 /** Foldery na dole strony „O nas”. Jak dodać dokument: docs/dokumenty-i-referencje.md */
@@ -13,13 +20,13 @@ export const reportYears = [2025, 2024, 2023, 2022, 2021, 2020];
 type Text = { pl: string; en: string };
 export interface Reference {
   image: ImageMetadata;
-  date: string; // RRRR-MM-DD
+  date: string; // RRRR-MM-DD, RRRR-MM albo RRRR (gdy nie znamy dnia lub miesiąca)
   from: Text;   // kto wystawił / nazwa wyróżnienia
   text: Text;   // cytat albo jedno zdanie opisu
   alt: Text;
 }
 
-/** Referencje, podziękowania i wyróżnienia, od najnowszych. */
+/** Referencje, podziękowania i wyróżnienia. Strona sama układa je po dacie, od najnowszych. */
 export const references: Reference[] = [
   {
     image: refGops,
@@ -74,6 +81,102 @@ export const references: Reference[] = [
     },
   },
   {
+    image: refOnDuty2026,
+    date: '2026-05',
+    from: {
+      pl: 'Lifeguard Gdynia',
+      en: 'Lifeguard Gdynia',
+    },
+    text: {
+      pl: 'Podziękowanie dla MBSM, konferencja On Duty 2026.',
+      en: 'A thank-you to MBSM, On Duty 2026 conference.',
+    },
+    alt: {
+      pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia, konferencja On Duty 2026',
+      en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, On Duty 2026 conference',
+    },
+  },
+  {
+    image: refFormozaBorek,
+    date: '2025-10-18',
+    from: {
+      pl: 'Jednostka Wojskowa FORMOZA',
+      en: 'FORMOZA Military Unit',
+    },
+    text: {
+      pl: 'Dla Sebastiana Borka za uczestnictwo w Memoriale Pływackim „50 kabli na 50 lat” JW FORMOZA.',
+      en: 'For Sebastian Borek, for taking part in the “50 cables for 50 years” FORMOZA Swimming Memorial.',
+    },
+    alt: {
+      pl: 'Oprawione podziękowanie dowódcy JW FORMOZA dla Sebastiana Borka z dwoma medalami pamiątkowymi',
+      en: 'Framed thank-you from the commander of the FORMOZA unit for Sebastian Borek, with two commemorative medals',
+    },
+  },
+  {
+    image: refFormozaMbsm,
+    date: '2025-10-04',
+    from: {
+      pl: 'Jednostka Wojskowa FORMOZA',
+      en: 'FORMOZA Military Unit',
+    },
+    text: {
+      pl: '„Dzięki Państwa zaangażowaniu mogliśmy uczcić 50-lecie naszej jednostki z należnym rozmachem i szacunkiem dla tradycji”.',
+      en: '“Thanks to your commitment we were able to celebrate our unit’s 50th anniversary on a fitting scale and with respect for tradition.”',
+    },
+    alt: {
+      pl: 'Kamienna tabliczka z podziękowaniem dowódcy JW FORMOZA dla MBSM za wsparcie Memoriału Pływackiego',
+      en: 'Stone plaque with a thank-you from the commander of the FORMOZA unit to MBSM for supporting the Swimming Memorial (in Polish)',
+    },
+  },
+  {
+    image: refOnDuty2024,
+    date: '2024',
+    from: {
+      pl: 'Lifeguard Gdynia',
+      en: 'Lifeguard Gdynia',
+    },
+    text: {
+      pl: 'Podziękowanie dla MBSM, konferencja On Duty 2024.',
+      en: 'A thank-you to MBSM, On Duty 2024 conference.',
+    },
+    alt: {
+      pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia, konferencja On Duty 2024',
+      en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, On Duty 2024 conference',
+    },
+  },
+  {
+    image: refGrom,
+    date: '2022-05-10',
+    from: {
+      pl: 'Fundacja Sprzymierzeni z GROM',
+      en: 'Sprzymierzeni z GROM Foundation',
+    },
+    text: {
+      pl: 'Za wsparcie działań fundacji w projekcie „1047 dla Pawełka”.',
+      en: 'For supporting the foundation in the “1047 dla Pawełka” project.',
+    },
+    alt: {
+      pl: 'Drewniana tabliczka z podziękowaniem od Fundacji Sprzymierzeni z GROM',
+      en: 'Wooden plaque with a thank-you from the Sprzymierzeni z GROM Foundation (in Polish)',
+    },
+  },
+  {
+    image: refOnDuty2022,
+    date: '2022-05',
+    from: {
+      pl: 'Lifeguard Gdynia',
+      en: 'Lifeguard Gdynia',
+    },
+    text: {
+      pl: 'Podziękowanie dla MBSM, konferencja On Duty 2022.',
+      en: 'A thank-you to MBSM, On Duty 2022 conference.',
+    },
+    alt: {
+      pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia, konferencja On Duty 2022',
+      en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, On Duty 2022 conference',
+    },
+  },
+  {
     image: refKompas,
     date: '2020-10-16',
     from: { pl: 'Nagroda „Kordierytowy Kompas”', en: '“Kordierytowy Kompas” award' },
@@ -84,6 +187,22 @@ export const references: Reference[] = [
     alt: {
       pl: 'Statuetka i dyplom nagrody „Kordierytowy Kompas” dla Sebastiana Borka',
       en: 'Statuette and certificate of the “Kordierytowy Kompas” award for Sebastian Borek',
+    },
+  },
+  {
+    image: refLifeguard2020,
+    date: '2020',
+    from: {
+      pl: 'Lifeguard Gdynia',
+      en: 'Lifeguard Gdynia',
+    },
+    text: {
+      pl: 'Podziękowanie dla MBSM.',
+      en: 'A thank-you to MBSM.',
+    },
+    alt: {
+      pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia z 2020 roku',
+      en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, 2020',
     },
   },
 ];

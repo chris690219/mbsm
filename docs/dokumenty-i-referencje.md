@@ -8,6 +8,6 @@ Na dole strony „O nas” są dwa rozwijane foldery. Ich zawartość jest w `sr
 
 ## Nowe referencje, podziękowanie lub wyróżnienie
 1. Skan lub zdjęcie (jpg/png) zapisz w `src/assets/references/RRRR-MM-od-kogo.jpg`.
-2. Dopisz pozycję w `references`: `date`, `from` (od kogo), `text` (cytat lub jedno zdanie), `alt` (co widać). Teksty w PL i EN.
+2. Dopisz pozycję w `references`: `date` (RRRR-MM-DD, RRRR-MM albo RRRR), `from` (od kogo), `text` (cytat lub jedno zdanie), `alt` (co widać). Teksty w PL i EN.
 
-Liczba dokumentów na folderze liczy się sama. Przykładowy prompt: „Dodaj referencje od Gminy Kosakowo, skan w załączniku”.
+Kolejność (od najnowszych) i liczba dokumentów na folderze ustalają się same. Przykładowy prompt: „Dodaj referencje od Gminy Kosakowo, skan w załączniku”.
