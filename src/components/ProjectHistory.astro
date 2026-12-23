@@ -36,7 +36,7 @@ const years = await Promise.all((await projectHistory(lang)).map(async ({ year, 
             <li>
               {post.data.cover && (
                 <Image src={post.data.cover} alt="" width={420} densities={[1, 2]}
-                  class:list={['photo', { fit: post.data.cover.height > post.data.cover.width }]} />
+                  class:list={['photo', { fit: post.data.cover.height > post.data.cover.width || post.data.cover.width > post.data.cover.height * 1.9 }]} />
               )}
               <div class="text">
                 <p class="meta">{post.data.period ?? formatDate(post.data.date, lang)}</p>
@@ -58,7 +58,7 @@ const years = await Promise.all((await projectHistory(lang)).map(async ({ year, 
   .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
   .items > li { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; background: var(--sky); border-radius: var(--radius); padding: 1.25rem; }
   .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-  /* Plakaty i pionowe zdjęcia w całości, bez przycinania. */
+  /* Plakaty, pionowe i bardzo szerokie zdjęcia w całości, bez przycinania. */
   .photo.fit { object-fit: contain; background: #fff; }
   .text { max-width: 44rem; }
   .text .meta { margin: 0; font-weight: 700; }
