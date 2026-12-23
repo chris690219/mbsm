@@ -21,7 +21,7 @@ import refKompas from './assets/references/2020-10-kordierytowy-kompas.jpg';
 /** Foldery na dole strony „O nas”. Jak dodać dokument: docs/dokumenty-i-referencje.md */
 
 /** Lata sprawozdań. Plik: public/dokumenty/sprawozdanie-<rok>.pdf */
-export const reportYears = [2025, 2024, 2023, 2022, 2021, 2020];
+export const reportYears = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
 
 type Text = { pl: string; en: string };
 export interface Reference {
