@@ -10,6 +10,11 @@ import refOnDuty2024 from './assets/references/2024-lifeguard-gdynia-on-duty.jpg
 import refGrom from './assets/references/2022-05-10-sprzymierzeni-z-grom.jpg';
 import refOnDuty2022 from './assets/references/2022-05-lifeguard-gdynia-on-duty.jpg';
 import refLifeguard2020 from './assets/references/2020-lifeguard-gdynia.jpg';
+import refK38Mbsm from './assets/references/2026-09-k38-poland-summit-mbsm.jpg';
+import refK38Borek from './assets/references/2026-09-k38-poland-summit-sebastian-borek.jpg';
+import refGminaMbsm from './assets/references/2026-08-gmina-kosakowo-mbsm.jpg';
+import refGminaMonika from './assets/references/2026-08-gmina-kosakowo-monika-borek.jpg';
+import refGminaSebastian from './assets/references/2026-08-gmina-kosakowo-sebastian-borek.jpg';
 import refKompas from './assets/references/2020-10-kordierytowy-kompas.jpg';
 
 /** Foldery na dole strony „O nas”. Jak dodać dokument: docs/dokumenty-i-referencje.md */
@@ -68,6 +73,38 @@ export const references: Reference[] = [
     },
   },
   {
+    image: refK38Mbsm,
+    date: '2026-09',
+    from: {
+      pl: 'K38 Poland Summit 2026',
+      en: 'K38 Poland Summit 2026',
+    },
+    text: {
+      pl: 'Certyfikat uznania dla MBSM jako wspierającego, sponsora i partnera spotkania ratowników wodnych, 25–27 września 2026.',
+      en: 'Certificate of appreciation for MBSM as supporter, sponsor and partner of the water rescue summit, 25–27 September 2026.',
+    },
+    alt: {
+      pl: 'Certyfikat uznania K38 Poland Summit 2026 dla Morskiej Bazy Szkoleniowej Mechelinki (po angielsku)',
+      en: '2026 K38 Poland Summit certificate of appreciation for Morska Baza Szkoleniowa Mechelinki',
+    },
+  },
+  {
+    image: refK38Borek,
+    date: '2026-09',
+    from: {
+      pl: 'K38 Poland Summit 2026',
+      en: 'K38 Poland Summit 2026',
+    },
+    text: {
+      pl: 'Certyfikat uznania dla Sebastiana Borka za wsparcie międzynarodowej społeczności ratownictwa wodnego.',
+      en: 'Certificate of appreciation for Sebastian Borek, for supporting the international water rescue community.',
+    },
+    alt: {
+      pl: 'Certyfikat uznania K38 Poland Summit 2026 dla Sebastiana Borka (po angielsku)',
+      en: '2026 K38 Poland Summit certificate of appreciation for Sebastian Borek',
+    },
+  },
+  {
     image: refKlub,
     date: '2026-08-21',
     from: { pl: 'Klub Samopomocy, Gmina Kosakowo', en: 'Klub Samopomocy (self-help club), Kosakowo municipality' },
@@ -78,6 +115,54 @@ export const references: Reference[] = [
     alt: {
       pl: 'Podziękowania od Klubu Samopomocy ze zdjęciem grupowym uczestników zajęć',
       en: 'Thank-you certificate from Klub Samopomocy with a group photo of participants (in Polish)',
+    },
+  },
+  {
+    image: refGminaMbsm,
+    date: '2026-08-21',
+    from: {
+      pl: 'Gmina Kosakowo',
+      en: 'Kosakowo Municipality',
+    },
+    text: {
+      pl: 'Dla stowarzyszenia MBSM „za całokształt działań podejmowanych na rzecz rozwoju polityki senioralnej oraz aktywizację środowiska senioralnego w Gminie Kosakowo”.',
+      en: 'For the MBSM association, “for all the work undertaken to develop senior policy and to activate the senior community in Kosakowo Municipality.”',
+    },
+    alt: {
+      pl: 'Podziękowanie Gminy Kosakowo dla stowarzyszenia MBSM za działania na rzecz seniorów',
+      en: 'Thank-you certificate from Kosakowo Municipality for the MBSM association for work for seniors (in Polish)',
+    },
+  },
+  {
+    image: refGminaMonika,
+    date: '2026-08-21',
+    from: {
+      pl: 'Gmina Kosakowo',
+      en: 'Kosakowo Municipality',
+    },
+    text: {
+      pl: 'Dla Moniki Borek „za całokształt działań podejmowanych na rzecz rozwoju polityki senioralnej oraz aktywizację środowiska senioralnego w Gminie Kosakowo”.',
+      en: 'For Monika Borek, “for all the work undertaken to develop senior policy and to activate the senior community in Kosakowo Municipality.”',
+    },
+    alt: {
+      pl: 'Podziękowanie Gminy Kosakowo dla Moniki Borek za działania na rzecz seniorów',
+      en: 'Thank-you certificate from Kosakowo Municipality for Monika Borek for work for seniors (in Polish)',
+    },
+  },
+  {
+    image: refGminaSebastian,
+    date: '2026-08-21',
+    from: {
+      pl: 'Gmina Kosakowo',
+      en: 'Kosakowo Municipality',
+    },
+    text: {
+      pl: 'Dla Sebastiana Borka „za całokształt działań podejmowanych na rzecz rozwoju polityki senioralnej oraz aktywizację środowiska senioralnego w Gminie Kosakowo”.',
+      en: 'For Sebastian Borek, “for all the work undertaken to develop senior policy and to activate the senior community in Kosakowo Municipality.”',
+    },
+    alt: {
+      pl: 'Podziękowanie Gminy Kosakowo dla Sebastiana Borka za działania na rzecz seniorów',
+      en: 'Thank-you certificate from Kosakowo Municipality for Sebastian Borek for work for seniors (in Polish)',
     },
   },
   {
