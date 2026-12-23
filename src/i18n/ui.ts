@@ -300,6 +300,13 @@ export function formatTime(date: Date, lang: Lang): string {
   return date.toLocaleTimeString(lang === 'pl' ? 'pl-PL' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 }
 
+/** Data z dokumentu: „RRRR-MM-DD”, „RRRR-MM” (miesiąc i rok) albo „RRRR” (sam rok). */
+export function formatPartialDate(date: string, lang: Lang): string {
+  if (date.length === 4) return date;
+  if (date.length === 10) return formatDate(new Date(date), lang);
+  return new Date(`${date}-01T12:00:00Z`).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
+}
+
 export function formatDate(date: Date, lang: Lang): string {
   return date.toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', {
     day: 'numeric',
