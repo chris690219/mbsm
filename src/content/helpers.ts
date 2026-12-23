@@ -6,6 +6,23 @@ export async function postsFor(lang: Lang) {
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** Tag wpisów, które tworzą listę „Zrealizowane projekty” na stronie Nasze projekty. */
+export const HISTORY_TAG = 'Kronika';
+
+/** Zrealizowane projekty pogrupowane po roku, od najnowszych. */
+export async function projectHistory(lang: Lang) {
+  const years = new Map<number, CollectionEntry<'posts'>[]>();
+  // Przy tej samej dacie kolejność według `key`, żeby była identyczna w PL i EN.
+  const items = (await postsFor(lang))
+    .filter((p) => p.data.tags.includes(HISTORY_TAG))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.key.localeCompare(b.data.key));
+  for (const p of items) {
+    const y = p.data.date.getUTCFullYear();
+    years.set(y, [...(years.get(y) ?? []), p]);
+  }
+  return [...years].map(([year, items]) => ({ year, items }));
+}
+
 export async function projectsFor(lang: Lang) {
   const all = await getCollection('projects', (p) => p.data.lang === lang);
   return all.sort((a, b) => a.data.order - b.data.order);

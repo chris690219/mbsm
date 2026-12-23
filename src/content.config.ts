@@ -19,6 +19,8 @@ const posts = defineCollection({
     z.object({
       ...base,
       date: z.coerce.date(),
+      /** Okres pokazywany zamiast dokładnej daty, np. „Sierpień 2021” (kronika projektów: znamy tylko miesiąc). */
+      period: z.string().optional(),
       lead: z.string().max(300),
       cover: image().optional(),
       coverAlt: z.string().optional(),

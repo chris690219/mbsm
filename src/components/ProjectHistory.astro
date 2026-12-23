@@ -1,0 +1,57 @@
+---
+// „Zrealizowane projekty”: wpisy z tagiem Kronika, od najnowszych, z podziałem na lata.
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { t, route, formatDate, type Lang } from '../i18n/ui';
+import { projectHistory } from '../content/helpers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const years = await Promise.all((await projectHistory(lang)).map(async ({ year, items }) => ({
+  year,
+  items: await Promise.all(items.map(async (post) => ({ post, Content: (await render(post)).Content }))),
+})));
+---
+{years.length > 0 && (
+  <section aria-labelledby="zrealizowane">
+    <h2 id="zrealizowane">{t(lang, 'project.done')}</h2>
+    <nav class="years" aria-label={t(lang, 'project.years')}>
+      <ul>{years.map(({ year }) => <li><a href={`#rok-${year}`}>{year}</a></li>)}</ul>
+    </nav>
+    {years.map(({ year, items }) => (
+      <section aria-labelledby={`rok-${year}`}>
+        <h3 id={`rok-${year}`} class="year">{year}</h3>
+        <ul class="items">
+          {items.map(({ post, Content }) => (
+            <li>
+              {post.data.cover && (
+                <Image src={post.data.cover} alt="" width={420} densities={[1, 2]}
+                  class:list={['photo', { fit: post.data.cover.height > post.data.cover.width }]} />
+              )}
+              <div class="text">
+                <p class="meta">{post.data.period ?? formatDate(post.data.date, lang)}</p>
+                <h4><a href={`${route(lang, 'news')}${post.data.url}/`}>{post.data.title}</a></h4>
+                <Content />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+)}
+<style>
+  .years ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .years a { display: block; padding: 0.5rem 1.1rem; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy); font-weight: 700; text-decoration: none; }
+  .years a:hover { background: var(--navy); color: #fff; }
+  .year { font-size: 1.6rem; margin: 2.5rem 0 1rem; padding-left: 0.75rem; border-left: 6px solid var(--orange); scroll-margin-top: 7rem; }
+  .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  .items > li { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; background: var(--sky); border-radius: var(--radius); padding: 1.25rem; }
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  /* Plakaty i pionowe zdjęcia w całości, bez przycinania. */
+  .photo.fit { object-fit: contain; background: #fff; }
+  .text { max-width: 44rem; }
+  .text .meta { margin: 0; font-weight: 700; }
+  h4 { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; line-height: 1.2; }
+  .text :global(p), .text :global(ul) { margin-block: 0 0.6rem; }
+  @media (max-width: 44rem) { .items > li { grid-template-columns: 1fr; gap: 1rem; } }
+</style>
