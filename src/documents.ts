@@ -3,6 +3,7 @@ import refSzkolaKosakowo from './assets/references/2026-11-szkola-podstawowa-kos
 import refGops from './assets/references/2026-12-gops-kosakowo.jpg';
 import refSad from './assets/references/2026-12-sad-rejonowy-gdansk-polnoc.jpg';
 import refKlub from './assets/references/2026-08-klub-samopomocy-kosakowo.jpg';
+import refSpadochroniarze from './assets/references/2026-08-07-zwiazek-polskich-spadochroniarzy.jpg';
 import refOnDuty2026 from './assets/references/2026-05-lifeguard-gdynia-on-duty.jpg';
 import refFormozaBorek from './assets/references/2025-10-18-jw-formoza.jpg';
 import refFormozaMbsm from './assets/references/2025-10-04-jw-formoza.jpg';
@@ -163,6 +164,22 @@ export const references: Reference[] = [
     alt: {
       pl: 'Podziękowanie Gminy Kosakowo dla Sebastiana Borka za działania na rzecz seniorów',
       en: 'Thank-you certificate from Kosakowo Municipality for Sebastian Borek for work for seniors (in Polish)',
+    },
+  },
+  {
+    image: refSpadochroniarze,
+    date: '2026-08-07',
+    from: {
+      pl: 'Związek Polskich Spadochroniarzy, XII Oddział Logistyczny',
+      en: 'Polish Paratroopers Association, 12th Logistics Branch',
+    },
+    text: {
+      pl: '„Dzięki infrastrukturze na poziomie europejskim oraz wyposażeniu najwyższej klasy, ośrodek ten dorównuje najlepszym placówkom tego typu na świecie”.',
+      en: '“With European-standard infrastructure and top-class equipment, this centre matches the best facilities of its kind in the world.”',
+    },
+    alt: {
+      pl: 'List Związku Polskich Spadochroniarzy z podziękowaniem za wsparcie młodzieży i poparciem dla działalności MBSM',
+      en: 'Letter from the Polish Paratroopers Association thanking MBSM for supporting young people and endorsing its work (in Polish)',
     },
   },
   {
