@@ -92,6 +92,8 @@ const events = defineCollection({
     summary: z.string(),
     /** Link do zapisów lub szczegółów u partnera (opcjonalnie). */
     link: z.string().url().optional(),
+    /** Zapisy przez formularz na stronie (docs/zapisy.md). `key` = kod zajęć w arkuszu. */
+    signup: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     project: z.string().optional(),
     album: z.union([z.string(), z.array(z.string())]).optional(),

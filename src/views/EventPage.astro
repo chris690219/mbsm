@@ -7,7 +7,7 @@ import RelatedAlbums from '../components/RelatedAlbums.astro';
 import { t, route, formatDate, type Lang } from '../i18n/ui';
 import { org } from '../site';
 import { translationOf, albumsForEvent, postsFor } from '../content/helpers';
-import { eventHref, localDay, type Ev } from '../content/calendar';
+import { eventHref, signupHref, localDay, type Ev } from '../content/calendar';
 interface Props { event: Ev; lang: Lang }
 const { event: e, lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
@@ -28,6 +28,7 @@ const monthHash = localDay(e.data.start).slice(0, 7);
       <dt>{t(lang, 'cal.where')}</dt><dd>{e.data.place}{e.data.address && <>, {e.data.address}</>} · <a href={mapUrl} target="_blank" rel="noopener">{t(lang, 'cal.map')}</a></dd>
     </dl>
     <div class="actions">
+      {signupHref(e) && <a class="btn" href={signupHref(e)}>{t(lang, 'signup.button')}</a>}
       <AddToCalendar event={e} lang={lang} />
       {e.data.link && <a class="btn secondary" href={e.data.link} rel="noopener">{t(lang, 'cal.details')}</a>}
     </div>

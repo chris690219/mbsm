@@ -1,0 +1,9 @@
+---
+import SignupPage from '../../../views/SignupPage.astro';
+import { signupEvents } from '../../../content/calendar';
+export async function getStaticPaths() {
+  return (await signupEvents('pl')).map((event) => ({ params: { url: event.data.url }, props: { event } }));
+}
+const { event } = Astro.props;
+---
+<SignupPage event={event} lang="pl" />

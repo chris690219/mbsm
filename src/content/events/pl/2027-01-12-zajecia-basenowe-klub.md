@@ -12,4 +12,5 @@ place: "Pływalnia ACS AMW Gdynia"
 summary: "Zajęcia basenowe ze sportowego ratownictwa wodnego w ramach kontynuacji projektu „KLUB”. Co wtorek 18:00–19:00, od 12 stycznia (start po przerwie świątecznej) do końca czerwca 2027."
 tags: ["KLUB"]
 project: klub
+signup: true
 ---

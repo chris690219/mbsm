@@ -1,0 +1,162 @@
+---
+// Formularz zapisów na zajęcia. Zgłoszenia trafiają do Arkusza Google (docs/zapisy.md).
+import Base from '../layouts/Base.astro';
+import EventWhen from '../components/EventWhen.astro';
+import { t, route, type Lang } from '../i18n/ui';
+import { org } from '../site';
+import { translationOf } from '../content/helpers';
+import { eventHref, signupHref, type Ev } from '../content/calendar';
+interface Props { event: Ev; lang: Lang }
+const { event: e, lang } = Astro.props;
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const tr = await translationOf('events', e.data.key, other);
+const altHref = (tr && signupHref(tr)) || route(other, 'calendar');
+const styles = ['kraul', 'zabka', 'grzbiet', 'delfin'] as const;
+const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'error', 'okMail', 'okNoMail'] as const)
+  .map((k) => [k, t(lang, `signup.${k}`)]));
+---
+<Base lang={lang} title={`${t(lang, 'signup.title')}: ${e.data.title}`} description={e.data.summary} altHref={altHref}>
+  <div class="container section prose">
+    <p class="meta">{t(lang, 'signup.title')}</p>
+    <h1>{e.data.title}</h1>
+    <dl class="facts">
+      <dt>{t(lang, 'cal.when')}</dt><dd><EventWhen event={e} lang={lang} /></dd>
+      <dt>{t(lang, 'cal.where')}</dt><dd>{e.data.place}</dd>
+    </dl>
+
+    <p class="status" id="status" role="status" tabindex="-1">{t(lang, 'signup.checking')}</p>
+    <noscript><p class="status">{t(lang, 'signup.noscript')}</p></noscript>
+
+    <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-msg={JSON.stringify(msg)}>
+      <p class="meta">{t(lang, 'signup.required')}</p>
+      <fieldset>
+        <legend>{t(lang, 'signup.participant')}</legend>
+        <label for="uczestnik">{t(lang, 'signup.name')} *</label>
+        <input id="uczestnik" name="uczestnik" type="text" required minlength="3" maxlength="80" autocomplete="off" />
+        <label for="wiek">{t(lang, 'signup.age')} *</label>
+        <input id="wiek" name="wiek" class="short" type="number" inputmode="numeric" required min="1" max="99" step="1" />
+        <div role="group" aria-labelledby="style-l" aria-describedby="style-h">
+          <p class="label" id="style-l">{t(lang, 'signup.styles')}</p>
+          <p class="hint" id="style-h">{t(lang, 'signup.stylesHint')}</p>
+          <div class="checks">
+            {styles.map((s) => <label class="check"><input type="checkbox" name="style" value={s} /> {t(lang, `signup.style.${s}`)}</label>)}
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{t(lang, 'signup.guardian')}</legend>
+        <label for="opiekun">{t(lang, 'signup.name')} *</label>
+        <input id="opiekun" name="opiekun" type="text" required minlength="3" maxlength="80" autocomplete="name" />
+        <label for="telefon">{t(lang, 'signup.phone')} *</label>
+        <input id="telefon" name="telefon" type="tel" required maxlength="20" autocomplete="tel" />
+        <label for="email">{t(lang, 'signup.email')} *</label>
+        <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" />
+      </fieldset>
+      <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="check consent">
+        <input type="checkbox" name="zgoda" required />
+        <span>{t(lang, 'signup.consent')} <a href={route(lang, 'privacy')} target="_blank">{t(lang, 'nav.privacy')}<span class="sr"> ({t(lang, 'a11y.newTab')})</span></a>. *</span>
+      </label>
+      <p class="problem" id="problem" role="alert"></p>
+      <button class="btn" type="submit">{t(lang, 'signup.submit')}</button>
+    </form>
+
+    <p>{t(lang, 'signup.help')} <a href={`tel:${org.phone.replaceAll(' ', '')}`}>{org.phone}</a>, <a href={`mailto:${org.email}`}>{org.email}</a></p>
+    <p><a href={eventHref(e)}>← {t(lang, 'cal.event')}: {e.data.title}</a></p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#signup')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const problem = document.querySelector<HTMLElement>('#problem')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const phone = form.querySelector<HTMLInputElement>('#telefon')!;
+  const { endpoint, key, lang } = form.dataset as Record<string, string>;
+  const msg = JSON.parse(form.dataset.msg!) as Record<string, string>;
+
+  /** Komunikat zamiast formularza (koniec miejsc, zapisy zamknięte, sukces). */
+  function finish(text: string, kind: 'ok' | 'stop', focus: boolean) {
+    form.hidden = true;
+    status.hidden = false;
+    status.textContent = text;
+    status.dataset.kind = kind;
+    if (focus) status.focus();
+  }
+
+  async function check() {
+    try {
+      const r = await (await fetch(`${endpoint}?zajecia=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(20000) })).json();
+      if (form.hidden) return; // zgłoszenie wysłano, zanim przyszła odpowiedź
+      if (!r.ok || !r.open) finish(msg.closed, 'stop', false);
+      else if (r.left <= 0) finish(msg.full, 'stop', false);
+      else status.textContent = msg.left.replace('{left}', r.left).replace('{limit}', r.limit);
+    } catch {
+      status.hidden = true; // bez licznika; o miejscu i tak decyduje serwer przy wysyłce
+    }
+  }
+
+  phone.addEventListener('input', () => phone.setCustomValidity(''));
+  button.addEventListener('click', () => {
+    const digits = phone.value.replace(/\D/g, '').length;
+    const ok = /^\s*\+?[\d ()\-]+$/.test(phone.value) && digits >= 9 && digits <= 15;
+    phone.setCustomValidity(phone.value && !ok ? msg.invalid : '');
+  });
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (button.disabled) return;
+    const f = new FormData(form);
+    const label = button.textContent;
+    problem.textContent = '';
+    button.disabled = true;
+    button.textContent = msg.sending;
+    try {
+      // Zwykły tekst (bez nagłówka JSON): Apps Script nie obsługuje zapytań CORS preflight.
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify({
+          zajecia: key, lang,
+          uczestnik: f.get('uczestnik'), wiek: Number(f.get('wiek')), style: f.getAll('style'),
+          opiekun: f.get('opiekun'), telefon: f.get('telefon'), email: f.get('email'),
+          zgoda: f.get('zgoda') === 'on', website: f.get('website'),
+        }),
+      });
+      const r = await res.json();
+      if (r.ok) finish(r.mail ? msg.okMail : msg.okNoMail, 'ok', true);
+      else if (r.error === 'duplicate') finish(msg.duplicate, 'ok', true);
+      else if (r.error === 'full' || r.error === 'closed') finish(msg[r.error], 'stop', true);
+      else problem.textContent = r.error === 'invalid' ? msg.invalid : msg.error;
+    } catch {
+      problem.textContent = msg.error;
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+
+  check();
+</script>
+
+<style>
+  .status { background: var(--sky); border-left: 5px solid var(--blue); border-radius: var(--radius); padding: 0.9rem 1.1rem; font-weight: 700; margin: 1.5rem 0; }
+  .status[data-kind='ok'] { background: #e7f6ec; border-color: #15803d; }
+  .status[data-kind='stop'] { background: #fff1e8; border-color: var(--orange); }
+  fieldset { border: 2px solid #cbd5e1; border-radius: var(--radius); margin: 0 0 1.5rem; padding: 0.5rem 1.25rem 1.25rem; min-width: 0; }
+  legend { font-weight: 800; color: var(--navy); font-size: 1.2rem; padding-inline: 0.4rem; }
+  fieldset > label, .label { display: block; font-weight: 700; margin: 1rem 0 0.3rem; }
+  .hint { margin: 0 0 0.5rem; color: var(--muted); }
+  input:not([type='checkbox']) { width: 100%; font: inherit; padding: 0.6rem 0.8rem; border: 2px solid #64748b; border-radius: 8px; background: #fff; color: var(--text); }
+  input.short { max-width: 8rem; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+  .check { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; }
+  .checks .check { border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.4rem 0.8rem; font-weight: 600; }
+  .checks .check:has(:checked) { border-color: var(--blue); background: var(--sky); }
+  input[type='checkbox'] { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--blue); }
+  .consent { align-items: flex-start; }
+  .problem { color: #b91c1c; font-weight: 700; }
+  .problem:empty { display: none; }
+  .trap { position: absolute; left: -9999px; }
+  button.btn { border: 0; margin-top: 1.25rem; font-family: inherit; cursor: pointer; }
+  button.btn:disabled { background: var(--muted); cursor: progress; }
+</style>

@@ -22,6 +22,7 @@ place: "Plaża w Mechelinkach"         # nazwa miejsca (widoczna w kalendarzu)
 address: "ul. Nadmorska 36, 81-198 Mechelinki"   # opcjonalnie: adres do mapy i kalendarza
 summary: "1–2 zdania: co, dla kogo, co zabrać."
 link: "https://…"                     # opcjonalnie: zapisy / szczegóły u partnera
+signup: true                          # opcjonalnie: przycisk „Zapisz się” i formularz (docs/zapisy.md)
 tags: ["Morsowanie"]                  # łączą z albumami galerii (patrz docs/galeria.md)
 project: cassubia-active              # opcjonalnie
 album: 2026-12-morsowanie             # opcjonalnie: album wprost
