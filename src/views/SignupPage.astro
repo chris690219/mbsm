@@ -12,7 +12,7 @@ const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const tr = await translationOf('events', e.data.key, other);
 const altHref = (tr && signupHref(tr)) || route(other, 'calendar');
 const styles = ['kraul', 'zabka', 'grzbiet', 'delfin'] as const;
-const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'error', 'okMail', 'okNoMail'] as const)
+const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'phoneInvalid', 'error', 'okMail', 'okNoMail'] as const)
   .map((k) => [k, t(lang, `signup.${k}`)]));
 if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.data.signupNote}`;
 ---
@@ -49,7 +49,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
         <label for="opiekun">{t(lang, 'signup.name')} *</label>
         <input id="opiekun" name="opiekun" type="text" required minlength="3" maxlength="80" autocomplete="name" />
         <label for="telefon">{t(lang, 'signup.phone')} *</label>
-        <input id="telefon" name="telefon" type="tel" required maxlength="20" autocomplete="tel" />
+        <input id="telefon" name="telefon" type="tel" value="+48 " required maxlength="30" autocomplete="tel" />
         <label for="email">{t(lang, 'signup.email')} *</label>
         <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" />
       </fieldset>
@@ -68,6 +68,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
 </Base>
 
 <script>
+  import { normalizePhone } from '../phone';
   const form = document.querySelector<HTMLFormElement>('#signup')!;
   const status = document.querySelector<HTMLElement>('#status')!;
   const problem = document.querySelector<HTMLElement>('#problem')!;
@@ -97,11 +98,10 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
     }
   }
 
+  phone.addEventListener('change', () => { phone.value = normalizePhone(phone.value) ?? (phone.value.trim() || '+48 '); });
   phone.addEventListener('input', () => phone.setCustomValidity(''));
   button.addEventListener('click', () => {
-    const digits = phone.value.replace(/\D/g, '').length;
-    const ok = /^\s*\+?[\d ()\-]+$/.test(phone.value) && digits >= 9 && digits <= 15;
-    phone.setCustomValidity(phone.value && !ok ? msg.invalid : '');
+    phone.setCustomValidity(normalizePhone(phone.value) ? '' : msg.phoneInvalid);
   });
 
   form.addEventListener('submit', async (ev) => {
@@ -119,7 +119,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
         body: JSON.stringify({
           zajecia: key, lang,
           uczestnik: f.get('uczestnik'), wiek: Number(f.get('wiek')), style: f.getAll('style'),
-          opiekun: f.get('opiekun'), telefon: f.get('telefon'), email: f.get('email'),
+          opiekun: f.get('opiekun'), telefon: normalizePhone(phone.value), email: f.get('email'),
           zgoda: f.get('zgoda') === 'on', website: f.get('website'),
         }),
       });

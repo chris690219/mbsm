@@ -11,7 +11,7 @@ Zakładka **Ustawienia**:
 - **Informacje do e-maila** – termin i miejsce w potwierdzeniu.
 - **E-mail organizatora** – tu przychodzą powiadomienia i odpowiedzi rodziców.
 
-Zakładka **Zgłoszenia**: lista uczestników. Ktoś zrezygnował → w kolumnie Status wybierz **Rezygnacja**, miejsce zwalnia się samo. Nie zmieniaj kolejności kolumn.
+Zakładka **Zgłoszenia**: lista uczestników. Ktoś zrezygnował → w kolumnie Status wybierz **Rezygnacja**, miejsce zwalnia się samo. Nie zmieniaj kolejności kolumn. Telefony formularz zapisuje zawsze jako `+48 500 600 700`.
 
 Jeden zapis = jedno miejsce na cały cykl zajęć (nie na pojedynczy wtorek).
 
