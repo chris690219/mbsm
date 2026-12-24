@@ -18,7 +18,7 @@ function konfiguracja() {
     var u = plik.insertSheet(USTAWIENIA);
     u.getRange(1, 1, 2, 6).setValues([
       ['Kod zajęć (nie zmieniać)', 'Nazwa', 'Liczba miejsc', 'Zapisy otwarte', 'Informacje do e-maila', 'E-mail organizatora'],
-      ['zajecia-basenowe-klub', 'Zajęcia basenowe – projekt „KLUB”', '', 'TAK',
+      ['zajecia-basenowe-klub', 'Zajęcia basenowe – projekt „KLUB”', 4, 'TAK',
         'Wtorki 18:00–19:00, od 12 stycznia do końca czerwca 2027, Pływalnia ACS AMW Gdynia', 's.borek@mbsm.org.pl'],
     ]);
     u.getRange('D2:D100').setDataValidation(
@@ -34,6 +34,14 @@ function konfiguracja() {
       SpreadsheetApp.newDataValidation().requireValueInList([ZAPISANY, REZYGNACJA], true).build());
     z.setFrozenRows(1);
   }
+  SpreadsheetApp.flush();
+
+  // Próba poczty: konto Google bez Gmaila (np. adres we własnej domenie) nie może wysyłać e-maili ze skryptu.
+  var organizator = String(plik.getSheetByName(USTAWIENIA).getRange('F2').getValue()).trim();
+  if (!mail_(organizator, 'Zapisy MBSM: poczta działa', ['To próbna wiadomość ze skryptu zapisów. Potwierdzenia dla rodziców będą wysyłane z tego konta.'])) {
+    throw new Error('Arkusz jest gotowy, ale to konto Google nie może wysyłać e-maili. Napisz o tym Claude.');
+  }
+  console.log('Gotowe. Próbny e-mail wysłany na ' + organizator + '.');
 }
 
 /** Wolne miejsca: ?zajecia=<kod>. */

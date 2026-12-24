@@ -16,10 +16,10 @@ Zakładka **Zgłoszenia**: lista uczestników. Ktoś zrezygnował → w kolumnie
 Jeden zapis = jedno miejsce na cały cykl zajęć (nie na pojedynczy wtorek).
 
 ## Pierwsza konfiguracja (raz, na komputerze, ok. 10 minut)
-1. Zaloguj się na konto Google stowarzyszenia, otwórz https://sheets.new i nazwij arkusz, np. „Zapisy MBSM”. Nikomu go nie udostępniaj publicznie.
+1. Zaloguj się na konto Google stowarzyszenia (s.borek@mbsm.org.pl), otwórz https://sheets.new i nazwij arkusz, np. „Zapisy MBSM”. Nikomu go nie udostępniaj publicznie.
 2. **Rozszerzenia → Apps Script**. Usuń przykładowy kod, wklej całość z `integrations/zapisy/Kod.gs`, zapisz.
-3. Na górze wybierz funkcję `konfiguracja` i kliknij **Uruchom**. Zaakceptuj uprawnienia (arkusz i wysyłka e-maili). Przy ostrzeżeniu „Google nie zweryfikował tej aplikacji”: **Zaawansowane → Przejdź do…** (to Twój własny skrypt).
-4. W arkuszu, w zakładce **Ustawienia**, wpisz **liczbę miejsc**.
+3. Na górze wybierz funkcję `konfiguracja` i kliknij **Uruchom**. Zaakceptuj uprawnienia (arkusz i wysyłka e-maili). Przy ostrzeżeniu „Google nie zweryfikował tej aplikacji”: **Zaawansowane → Przejdź do…** (to Twój własny skrypt). Na adres organizatora przyjdzie próbny e-mail. Błąd „to konto Google nie może wysyłać e-maili” oznacza konto bez Gmaila: załóż arkusz na zwykłym koncie @gmail.com, a adres organizatora zostaw bez zmian.
+4. W zakładce **Ustawienia** sprawdź **liczbę miejsc** (domyślnie 4).
 5. W Apps Script: **Wdróż → Nowe wdrożenie → Aplikacja internetowa**. Wykonaj jako: **Ja**. Kto ma dostęp: **Wszyscy** (nie „Wszyscy z kontem Google”). **Wdróż**.
 6. Skopiuj adres kończący się na `/exec` i podaj go Claude. Trafi do `signupUrl` w `src/site.ts`.
 
