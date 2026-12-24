@@ -13,4 +13,5 @@ summary: "Sport water rescue pool classes, a continuation of the KLUB project. E
 tags: ["KLUB"]
 project: klub
 signup: true
+signupNote: "The next step is a swimming test. The instructor will let you know the details."
 ---

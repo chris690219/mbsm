@@ -14,6 +14,7 @@ const altHref = (tr && signupHref(tr)) || route(other, 'calendar');
 const styles = ['kraul', 'zabka', 'grzbiet', 'delfin'] as const;
 const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'error', 'okMail', 'okNoMail'] as const)
   .map((k) => [k, t(lang, `signup.${k}`)]));
+if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.data.signupNote}`;
 ---
 <Base lang={lang} title={`${t(lang, 'signup.title')}: ${e.data.title}`} description={e.data.summary} altHref={altHref}>
   <div class="container section prose">
