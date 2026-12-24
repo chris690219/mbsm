@@ -14,7 +14,7 @@ export const org = {
   donateUrl: '' as string,
   /** Adres wdrożenia Apps Script z arkusza zapisów (docs/zapisy.md), https://script.google.com/macros/s/…/exec.
    *  Pusty = przycisk „Zapisz się” i formularz się nie pokazują. */
-  signupUrl: (import.meta.env.PUBLIC_SIGNUP_URL ?? '') as string,
+  signupUrl: (import.meta.env.PUBLIC_SIGNUP_URL ?? 'https://script.google.com/macros/s/AKfycbyPE9p4d5QW7FMvFDbt7u9Ib1OfnDFbMucrtf-qsMe1ISbUfZyISRbC15rQtIc7LE5r1A/exec') as string,
   osm: 'https://www.openstreetmap.org/search?query=Nadmorska%2036%2C%20Mechelinki',
 } as const;
 

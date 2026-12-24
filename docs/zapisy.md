@@ -16,7 +16,7 @@ Zakładka **Zgłoszenia**: lista uczestników. Ktoś zrezygnował → w kolumnie
 Jeden zapis = jedno miejsce na cały cykl zajęć (nie na pojedynczy wtorek).
 
 ## Pierwsza konfiguracja (raz, na komputerze, ok. 10 minut)
-1. Zaloguj się na konto Google stowarzyszenia (s.borek@mbsm.org.pl), otwórz https://sheets.new i nazwij arkusz, np. „Zapisy MBSM”. Nikomu go nie udostępniaj publicznie.
+1. Zaloguj się na konto Google stowarzyszenia (biuro@mbsm.org.pl), otwórz https://sheets.new i nazwij arkusz, np. „Zapisy MBSM”. Nikomu go nie udostępniaj publicznie.
 2. **Rozszerzenia → Apps Script**. Usuń przykładowy kod, wklej całość z `integrations/zapisy/Kod.gs`, zapisz.
 3. Na górze wybierz funkcję `konfiguracja` i kliknij **Uruchom**. Zaakceptuj uprawnienia (arkusz i wysyłka e-maili). Przy ostrzeżeniu „Google nie zweryfikował tej aplikacji”: **Zaawansowane → Przejdź do…** (to Twój własny skrypt). Na adres organizatora przyjdzie próbny e-mail. Błąd „to konto Google nie może wysyłać e-maili” oznacza konto bez Gmaila: załóż arkusz na zwykłym koncie @gmail.com, a adres organizatora zostaw bez zmian.
 4. W zakładce **Ustawienia** sprawdź **liczbę miejsc** (domyślnie 4).
@@ -35,4 +35,4 @@ Zmiana kodu skryptu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Wersja
 Darmowe konto Gmail wysyła do 100 e-maili na dobę, a jeden zapis to 2 e-maile, czyli ok. 50 zapisów dziennie. Po przekroczeniu zgłoszenia nadal się zapisują, tylko w kolumnie „E-mail z potwierdzeniem” jest „NIE WYSŁANO”.
 
 ## Podgląd lokalny
-`PUBLIC_SIGNUP_URL=<adres /exec> npm run build`. Bez tego adresu (i przy pustym `signupUrl`) przycisk i formularz się nie pokazują.
+`PUBLIC_SIGNUP_URL=<adres /exec> npm run build`. Zmienna zastępuje adres z `src/site.ts`. Przy pustym adresie przycisk i formularz się nie pokazują.
