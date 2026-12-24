@@ -1,6 +1,7 @@
 // Kalendarz: wystąpienia wydarzeń (z powtarzaniem), linki „Dodaj do kalendarza” i pliki .ics.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { route, type Lang } from '../i18n/ui';
+import { org } from '../site';
 
 export type Ev = CollectionEntry<'events'>;
 const TZ = 'Europe/Warsaw';
@@ -11,6 +12,12 @@ export const localDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone
 
 export const eventHref = (e: Ev) => `${route(e.data.lang as Lang, 'calendar')}${e.data.url}/`;
 export const icsHref = (e: Ev) => `${route(e.data.lang as Lang, 'calendar')}${e.data.url}.ics`;
+
+/** Adres formularza zapisów. Brak, gdy wydarzenie nie ma zapisów albo nie podłączono arkusza (`org.signupUrl`). */
+export const signupHref = (e: Ev) =>
+  e.data.signup && org.signupUrl ? `${eventHref(e)}${e.data.lang === 'pl' ? 'zapisy' : 'signup'}/` : undefined;
+export const signupEvents = async (lang: Lang) =>
+  (await getCollection('events')).filter((e) => e.data.lang === lang && signupHref(e));
 
 /** Wydarzenia dla języka; w EN brakujące tłumaczenia uzupełnia wersja PL. */
 export async function calendarEvents(lang: Lang) {

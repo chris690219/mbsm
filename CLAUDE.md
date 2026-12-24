@@ -14,7 +14,7 @@ Portal Stowarzyszenia Morska Baza Szkoleniowa Mechelinki (MBSM). Zastępuje stro
 - Adres bazy: ul. Nadmorska 36, Hangar, Boks 1, 81-198 Mechelinki (stara strona błędnie: 34 / 28).
 - Korespondencja: Stanisława Lema 20A, 81-198 Suchy Dwór. KRS 0000721677, NIP 5871715213.
 - MBSM ma status OPP (1,5% podatku) -> sekcja „Wesprzyj”.
-- Oferta bez cen i zapisów online, tylko kontakt (zajęcia zwykle bezpłatne, finansowane z grantów).
+- Oferta bez cen i zapisów online, tylko kontakt (zajęcia zwykle bezpłatne, finansowane z grantów). Wyjątek: zajęcia basenowe KLUB mają formularz zapisów z limitem miejsc.
 - Archiwum wpisów 2020–2026 przenosimy całe, z możliwością usunięcia nieaktualnych po weryfikacji. Stare URL-e -> przekierowania 301.
 
 ## Technologia
@@ -37,6 +37,7 @@ Portal Stowarzyszenia Morska Baza Szkoleniowa Mechelinki (MBSM). Zastępuje stro
 - docs/galeria.md – jak dodać album i jak łączy się z wpisami/wydarzeniami.
 - docs/dokumenty-i-referencje.md – jak dodać sprawozdanie lub referencje (foldery na stronie „O nas”).
 - docs/kalendarz.md – jak dodać wydarzenie (pola, powtarzanie, .ics).
+- docs/zapisy.md – formularz zapisów na zajęcia (Arkusz Google + Apps Script, limit miejsc).
 
 ## Język
 Treści i komunikacja po polsku. Konkretnie, bez lania wody.

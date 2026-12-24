@@ -12,6 +12,9 @@ export const org = {
   /** Link do wpłat online (np. Stripe Payment Link / Tpay / Przelewy24): BLIK, Apple Pay, karta.
    *  Pusty = na stronie „Wesprzyj” jest tylko przelew. */
   donateUrl: '' as string,
+  /** Adres wdrożenia Apps Script z arkusza zapisów (docs/zapisy.md), https://script.google.com/macros/s/…/exec.
+   *  Pusty = przycisk „Zapisz się” i formularz się nie pokazują. */
+  signupUrl: (import.meta.env.PUBLIC_SIGNUP_URL ?? '') as string,
   osm: 'https://www.openstreetmap.org/search?query=Nadmorska%2036%2C%20Mechelinki',
 } as const;
 

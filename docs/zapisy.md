@@ -1,0 +1,38 @@
+# Zapisy na zajęcia
+
+Przycisk „Zapisz się” → formularz na stronie → prywatny Arkusz Google. Skrypt w arkuszu liczy miejsca, zamyka zapisy po zapełnieniu, wysyła potwierdzenie rodzicowi i powiadomienie organizatorowi. Nie zależy od hostingu strony.
+
+**Repozytorium jest publiczne: nigdy nie wgrywaj tu listy zgłoszeń ani linku do arkusza.**
+
+## Codzienna obsługa (w arkuszu)
+Zakładka **Ustawienia**:
+- **Liczba miejsc** – Twój limit. Puste lub 0 = zapisy zamknięte. Zmiana działa od razu, bez budowania strony.
+- **Zapisy otwarte** – TAK / NIE.
+- **Informacje do e-maila** – termin i miejsce w potwierdzeniu.
+- **E-mail organizatora** – tu przychodzą powiadomienia i odpowiedzi rodziców.
+
+Zakładka **Zgłoszenia**: lista uczestników. Ktoś zrezygnował → w kolumnie Status wybierz **Rezygnacja**, miejsce zwalnia się samo. Nie zmieniaj kolejności kolumn.
+
+Jeden zapis = jedno miejsce na cały cykl zajęć (nie na pojedynczy wtorek).
+
+## Pierwsza konfiguracja (raz, na komputerze, ok. 10 minut)
+1. Zaloguj się na konto Google stowarzyszenia, otwórz https://sheets.new i nazwij arkusz, np. „Zapisy MBSM”. Nikomu go nie udostępniaj publicznie.
+2. **Rozszerzenia → Apps Script**. Usuń przykładowy kod, wklej całość z `integrations/zapisy/Kod.gs`, zapisz.
+3. Na górze wybierz funkcję `konfiguracja` i kliknij **Uruchom**. Zaakceptuj uprawnienia (arkusz i wysyłka e-maili). Przy ostrzeżeniu „Google nie zweryfikował tej aplikacji”: **Zaawansowane → Przejdź do…** (to Twój własny skrypt).
+4. W arkuszu, w zakładce **Ustawienia**, wpisz **liczbę miejsc**.
+5. W Apps Script: **Wdróż → Nowe wdrożenie → Aplikacja internetowa**. Wykonaj jako: **Ja**. Kto ma dostęp: **Wszyscy** (nie „Wszyscy z kontem Google”). **Wdróż**.
+6. Skopiuj adres kończący się na `/exec` i podaj go Claude. Trafi do `signupUrl` w `src/site.ts`.
+
+„Wszyscy” oznacza tylko, że każdy może wysłać formularz i zobaczyć liczbę wolnych miejsc. Lista zgłoszeń pozostaje prywatna.
+
+Zmiana kodu skryptu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Wersja: Nowa wersja**. Adres zostaje ten sam.
+
+## Zapisy na inne zajęcia
+1. W pliku wydarzenia (PL i EN) dodaj `signup: true`.
+2. W zakładce **Ustawienia** dopisz wiersz; „Kod zajęć” = `key` wydarzenia.
+
+## Limity
+Darmowe konto Gmail wysyła do 100 e-maili na dobę, a jeden zapis to 2 e-maile, czyli ok. 50 zapisów dziennie. Po przekroczeniu zgłoszenia nadal się zapisują, tylko w kolumnie „E-mail z potwierdzeniem” jest „NIE WYSŁANO”.
+
+## Podgląd lokalny
+`PUBLIC_SIGNUP_URL=<adres /exec> npm run build`. Bez tego adresu (i przy pustym `signupUrl`) przycisk i formularz się nie pokazują.
