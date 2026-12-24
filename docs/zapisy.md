@@ -28,7 +28,7 @@ Jeden zapis = jedno miejsce na cały cykl zajęć (nie na pojedynczy wtorek).
 Zmiana kodu skryptu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Wersja: Nowa wersja**. Adres zostaje ten sam.
 
 ## Zapisy na inne zajęcia
-1. W pliku wydarzenia (PL i EN) dodaj `signup: true`.
+1. W pliku wydarzenia (PL i EN) dodaj `signup: true` i opcjonalnie `signupNote: "…"` (dopisek do komunikatu po udanym zapisie).
 2. W zakładce **Ustawienia** dopisz wiersz; „Kod zajęć” = `key` wydarzenia.
 
 ## Limity

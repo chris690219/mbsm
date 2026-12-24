@@ -13,4 +13,5 @@ summary: "Zajęcia basenowe ze sportowego ratownictwa wodnego w ramach kontynuac
 tags: ["KLUB"]
 project: klub
 signup: true
+signupNote: "Teraz pozostał jeszcze sprawdzian pływacki, o którym poinformuje instruktor prowadzący."
 ---
