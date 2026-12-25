@@ -11,7 +11,7 @@ summary: "Bezpłatne warsztaty dla mieszkańców gminy Kosakowo, którzy ukończ
 tags: ["Seniorzy"]
 signup: true
 signupForm: adult
-signupConfirm: ["Jestem z Gminy Kosakowo", "Mam powyżej 55 lat"]
+signupConfirm: ["Jestem z Gminy Kosakowo", "Mam ukończone 55 lat"]
 signupPhone: "+48 789 945 309"
 signupFor: "Bezpłatne warsztaty dla mieszkańców gminy Kosakowo, którzy ukończyli 55 lat. Jeden zapis to miejsce na wszystkie siedem spotkań."
 signupNote: "O godzinach i miejscu spotkań poinformujemy telefonicznie."

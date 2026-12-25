@@ -15,10 +15,10 @@ const styles = ['kraul', 'zabka', 'grzbiet', 'delfin'] as const;
 const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'phoneInvalid', 'error', 'okMail', 'okNoMail'] as const)
   .map((k) => [k, t(lang, `signup.${k}`)]));
 const adult = e.data.signupForm === 'adult';
-if (adult) for (const k of ['duplicate', 'invalid', 'okMail', 'okNoMail', 'okNoAddress'] as const) msg[k] = t(lang, `signup.adult.${k}`);
+if (adult) for (const k of ['duplicate', 'invalid', 'okMail', 'okNoMail'] as const) msg[k] = t(lang, `signup.adult.${k}`);
 const nameField = adult ? 'uczestnik' : 'opiekun';
 const phone = e.data.signupPhone ?? org.phone;
-if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if (msg[k]) msg[k] += ` ${e.data.signupNote}`;
+if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.data.signupNote}`;
 ---
 <Base lang={lang} title={`${t(lang, 'signup.title')}: ${e.data.title}`} description={e.data.summary} altHref={altHref}>
   <div class="container section prose">
@@ -33,8 +33,8 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
     <p class="status" id="status" role="status" tabindex="-1">{t(lang, 'signup.checking')}</p>
     <noscript><p class="status">{t(lang, 'signup.noscript')}</p></noscript>
 
-    <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-adult-fallback={adult ? org.email : undefined} data-msg={JSON.stringify(msg)}>
-      <p class="meta">{t(lang, 'signup.required')}</p>
+    <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-form={e.data.signupForm} data-msg={JSON.stringify(msg)}>
+      <p class="meta">{t(lang, adult ? 'signup.adult.required' : 'signup.required')}</p>
       {!adult && <fieldset>
         <legend>{t(lang, 'signup.participant')}</legend>
         <label for="uczestnik">{t(lang, 'signup.name')} *</label>
@@ -55,9 +55,9 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
         <input id={nameField} name={nameField} type="text" required minlength="3" maxlength="80" autocomplete="name" />
         <label for="telefon">{t(lang, 'signup.phone')} *</label>
         <input id="telefon" name="telefon" type="tel" value="+48 " required maxlength="30" autocomplete="tel" />
-        <label for="email">{adult ? t(lang, 'signup.adult.emailOptional') : `${t(lang, 'signup.email')} *`}</label>
+        <label for="email">{t(lang, 'signup.email')} *</label>
         {adult && <p class="hint" id="email-h">{t(lang, 'signup.adult.emailHint')}</p>}
-        <input id="email" name="email" type="email" required={!adult} aria-describedby={adult ? 'email-h' : undefined} maxlength="120" autocomplete="email" />
+        <input id="email" name="email" type="email" required aria-describedby={adult ? 'email-h' : undefined} maxlength="120" autocomplete="email" />
       </fieldset>
       {adult && e.data.signupConfirm.length > 0 && <fieldset>
         <legend>{t(lang, 'signup.adult.confirm')}</legend>
@@ -86,7 +86,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
   const problem = document.querySelector<HTMLElement>('#problem')!;
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const phone = form.querySelector<HTMLInputElement>('#telefon')!;
-  const { endpoint, key, lang, adultFallback } = form.dataset as Record<string, string>;
+  const { endpoint, key, lang, form: kind } = form.dataset as Record<string, string>;
   const msg = JSON.parse(form.dataset.msg!) as Record<string, string>;
 
   /** Komunikat zamiast formularza (koniec miejsc, zapisy zamknięte, sukces). */
@@ -120,13 +120,10 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
     ev.preventDefault();
     if (button.disabled) return;
     const f = new FormData(form);
-    // Dorosły zapisuje się sam. Pierwsza wersja skryptu w arkuszu wymaga wieku, opiekuna i e-maila,
+    // Dorosły zapisuje się sam. Pierwsza wersja skryptu w arkuszu wymaga wieku i opiekuna,
     // więc dostaje wartości zastępcze; nowsza rozpoznaje `forma: 'adult'` i ich nie używa (docs/zapisy.md).
-    const adult = !!adultFallback;
-    const email = String(f.get('email')).trim() || adultFallback;
-    const noAddress = adult && email === adultFallback;
-    const extra = adult
-      ? { forma: 'adult', bezEmaila: noAddress, oswiadczenia: f.getAll('oswiadczenie'), wiek: 55, opiekun: 'Potwierdzenia zaznaczone' }
+    const extra = kind === 'adult'
+      ? { forma: 'adult', oswiadczenia: f.getAll('oswiadczenie'), wiek: 55, opiekun: 'Potwierdzenia zaznaczone' }
       : {};
     const label = button.textContent;
     problem.textContent = '';
@@ -139,12 +136,12 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
         body: JSON.stringify({
           zajecia: key, lang,
           uczestnik: f.get('uczestnik'), wiek: Number(f.get('wiek')), style: f.getAll('style'),
-          opiekun: f.get('opiekun'), telefon: normalizePhone(phone.value), email,
+          opiekun: f.get('opiekun'), telefon: normalizePhone(phone.value), email: f.get('email'),
           zgoda: f.get('zgoda') === 'on', website: f.get('website'), ...extra,
         }),
       });
       const r = await res.json();
-      if (r.ok) finish(noAddress ? msg.okNoAddress : r.mail ? msg.okMail : msg.okNoMail, 'ok', true);
+      if (r.ok) finish(r.mail ? msg.okMail : msg.okNoMail, 'ok', true);
       else if (r.error === 'duplicate') finish(msg.duplicate, 'ok', true);
       else if (r.error === 'full' || r.error === 'closed') finish(msg[r.error], 'stop', true);
       else problem.textContent = r.error === 'invalid' ? msg.invalid : msg.error;
