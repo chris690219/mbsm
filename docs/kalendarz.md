@@ -18,6 +18,7 @@ allDay: false                         # true = cały dzień (wtedy start: 2026-1
 repeat:                               # opcjonalnie: powtarzanie co tydzień
   freq: weekly
   until: 2027-04-25
+color: navy                           # opcjonalnie: kolor w kalendarzu (patrz niżej)
 place: "Plaża w Mechelinkach"         # nazwa miejsca (widoczna w kalendarzu)
 address: "ul. Nadmorska 36, 81-198 Mechelinki"   # opcjonalnie: adres do mapy i kalendarza
 summary: "1–2 zdania: co, dla kogo, co zabrać."
@@ -29,6 +30,15 @@ album: 2026-12-morsowanie             # opcjonalnie: album wprost
 ---
 Dłuższy opis (opcjonalnie).
 ```
+
+## Kolory
+Pole `color` (ustaw to samo w pliku PL i EN):
+- `green` (zielony): zajęcia dla seniorów
+- `blue` (niebieski): zajęcia basenowe
+- `pink` (różowy): Aqua Fit
+- `navy` (granatowy): pozostałe, gdy pola brak
+
+Nowy kolor: dopisz go w `src/content.config.ts` i w stylach `src/views/Calendar.astro` (`.ev-…`). Biały tekst musi mieć na nim kontrast co najmniej 4,5:1.
 
 ## „Dodaj do kalendarza” w innych miejscach
 - Strona wydarzenia: przycisk „Dodaj do kalendarza” (Google + plik .ics dla Apple/Outlook).

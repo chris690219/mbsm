@@ -8,6 +8,7 @@ end: 2027-01-13T21:00:00+01:00
 repeat:
   freq: weekly
   until: 2027-06-30
+color: pink
 place: "ACS AMW swimming pool, Gdynia"
 summary: "Aqua Fit classes for parents and carers of people with disabilities. Every Wednesday, 20:00–21:00, from 13 January (after the Christmas break) to the end of June 2027. Contact: tel. +48 509 412 001, e-mail s.borek@mbsm.org.pl."
 tags: ["Projekt Wytchnieniowy"]

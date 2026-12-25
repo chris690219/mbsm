@@ -88,6 +88,8 @@ const events = defineCollection({
     allDay: z.boolean().default(false),
     /** Powtarzanie, np. co tydzień do końca sezonu. */
     repeat: z.object({ freq: z.enum(['weekly']), until: z.coerce.date() }).optional(),
+    /** Kolor w kalendarzu: zielony = seniorzy, niebieski = basen, różowy = Aqua Fit, granatowy = pozostałe. */
+    color: z.enum(['green', 'blue', 'pink', 'navy']).default('navy'),
     place: z.string(),
     /** Adres do mapy / kalendarza (opcjonalnie, domyślnie `place`). */
     address: z.string().optional(),
