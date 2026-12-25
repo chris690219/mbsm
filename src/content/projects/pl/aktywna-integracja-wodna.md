@@ -11,6 +11,7 @@ status: current
 period: "2026"
 audience: "Seniorzy i dzieci z niepełnosprawnościami"
 funding: "Ministerstwo Sportu i Turystyki"
+fundingUrl: "https://www.gov.pl/web/sport"
 order: 3
 ---
 

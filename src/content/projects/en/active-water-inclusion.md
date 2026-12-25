@@ -11,6 +11,7 @@ status: current
 period: "2026"
 audience: "Seniors and children with disabilities"
 funding: "Ministry of Sport and Tourism of Poland"
+fundingUrl: "https://www.gov.pl/web/ministry-of-sports-and-tourism"
 order: 3
 ---
 
