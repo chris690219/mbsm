@@ -16,6 +16,7 @@ const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending'
   .map((k) => [k, t(lang, `signup.${k}`)]));
 const adult = e.data.signupForm === 'adult';
 if (adult) for (const k of ['duplicate', 'invalid', 'okMail', 'okNoMail', 'okNoAddress'] as const) msg[k] = t(lang, `signup.adult.${k}`);
+const nameField = adult ? 'uczestnik' : 'opiekun';
 const phone = e.data.signupPhone ?? org.phone;
 if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if (msg[k]) msg[k] += ` ${e.data.signupNote}`;
 ---
@@ -34,32 +35,36 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
 
     <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-adult-fallback={adult ? org.email : undefined} data-msg={JSON.stringify(msg)}>
       <p class="meta">{t(lang, 'signup.required')}</p>
-      <fieldset>
-        <legend>{t(lang, adult ? 'signup.adult.participant' : 'signup.participant')}</legend>
+      {!adult && <fieldset>
+        <legend>{t(lang, 'signup.participant')}</legend>
         <label for="uczestnik">{t(lang, 'signup.name')} *</label>
-        <input id="uczestnik" name="uczestnik" type="text" required minlength="3" maxlength="80" autocomplete={adult ? 'name' : 'off'} />
+        <input id="uczestnik" name="uczestnik" type="text" required minlength="3" maxlength="80" autocomplete="off" />
         <label for="wiek">{t(lang, 'signup.age')} *</label>
-        <input id="wiek" name="wiek" class="short" type="number" inputmode="numeric" required min={e.data.signupMinAge} max="99" step="1" />
-        {!adult && <div role="group" aria-labelledby="style-l" aria-describedby="style-h">
+        <input id="wiek" name="wiek" class="short" type="number" inputmode="numeric" required min="1" max="99" step="1" />
+        <div role="group" aria-labelledby="style-l" aria-describedby="style-h">
           <p class="label" id="style-l">{t(lang, 'signup.styles')}</p>
           <p class="hint" id="style-h">{t(lang, 'signup.stylesHint')}</p>
           <div class="checks">
             {styles.map((s) => <label class="check"><input type="checkbox" name="style" value={s} /> {t(lang, `signup.style.${s}`)}</label>)}
           </div>
-        </div>}
-      </fieldset>
+        </div>
+      </fieldset>}
       <fieldset>
-        <legend>{t(lang, adult ? 'signup.adult.contact' : 'signup.guardian')}</legend>
-        {!adult && <>
-          <label for="opiekun">{t(lang, 'signup.name')} *</label>
-          <input id="opiekun" name="opiekun" type="text" required minlength="3" maxlength="80" autocomplete="name" />
-        </>}
+        <legend>{t(lang, adult ? 'signup.adult.participant' : 'signup.guardian')}</legend>
+        <label for={nameField}>{t(lang, 'signup.name')} *</label>
+        <input id={nameField} name={nameField} type="text" required minlength="3" maxlength="80" autocomplete="name" />
         <label for="telefon">{t(lang, 'signup.phone')} *</label>
         <input id="telefon" name="telefon" type="tel" value="+48 " required maxlength="30" autocomplete="tel" />
         <label for="email">{adult ? t(lang, 'signup.adult.emailOptional') : `${t(lang, 'signup.email')} *`}</label>
         {adult && <p class="hint" id="email-h">{t(lang, 'signup.adult.emailHint')}</p>}
         <input id="email" name="email" type="email" required={!adult} aria-describedby={adult ? 'email-h' : undefined} maxlength="120" autocomplete="email" />
       </fieldset>
+      {adult && e.data.signupConfirm.length > 0 && <fieldset>
+        <legend>{t(lang, 'signup.adult.confirm')}</legend>
+        <div class="checks confirm">
+          {e.data.signupConfirm.map((c) => <label class="check"><input type="checkbox" name="oswiadczenie" value={c} required /> {c} *</label>)}
+        </div>
+      </fieldset>}
       <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
       <label class="check consent">
         <input type="checkbox" name="zgoda" required />
@@ -115,10 +120,14 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
     ev.preventDefault();
     if (button.disabled) return;
     const f = new FormData(form);
-    // Dorosły zapisuje się sam: skrypt wymaga opiekuna i e-maila, więc opiekun = uczestnik,
-    // a bez e-maila potwierdzenie trafia do organizatora (docs/zapisy.md).
+    // Dorosły zapisuje się sam. Pierwsza wersja skryptu w arkuszu wymaga wieku, opiekuna i e-maila,
+    // więc dostaje wartości zastępcze; nowsza rozpoznaje `forma: 'adult'` i ich nie używa (docs/zapisy.md).
+    const adult = !!adultFallback;
     const email = String(f.get('email')).trim() || adultFallback;
-    const noAddress = !!adultFallback && email === adultFallback;
+    const noAddress = adult && email === adultFallback;
+    const extra = adult
+      ? { forma: 'adult', bezEmaila: noAddress, oswiadczenia: f.getAll('oswiadczenie'), wiek: 55, opiekun: 'Potwierdzenia zaznaczone' }
+      : {};
     const label = button.textContent;
     problem.textContent = '';
     button.disabled = true;
@@ -130,8 +139,8 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
         body: JSON.stringify({
           zajecia: key, lang,
           uczestnik: f.get('uczestnik'), wiek: Number(f.get('wiek')), style: f.getAll('style'),
-          opiekun: f.get(adultFallback ? 'uczestnik' : 'opiekun'), telefon: normalizePhone(phone.value), email,
-          zgoda: f.get('zgoda') === 'on', website: f.get('website'),
+          opiekun: f.get('opiekun'), telefon: normalizePhone(phone.value), email,
+          zgoda: f.get('zgoda') === 'on', website: f.get('website'), ...extra,
         }),
       });
       const r = await res.json();
@@ -161,6 +170,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if
   input:not([type='checkbox']) { width: 100%; font: inherit; padding: 0.6rem 0.8rem; border: 2px solid #64748b; border-radius: 8px; background: #fff; color: var(--text); }
   input.short { max-width: 8rem; }
   .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+  .checks.confirm { grid-template-columns: 1fr; margin-top: 0.6rem; }
   .check { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; }
   .checks .check { border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.4rem 0.8rem; font-weight: 600; }
   .checks .check:has(:checked) { border-color: var(--blue); background: var(--sky); }

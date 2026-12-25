@@ -11,7 +11,7 @@ summary: "Free workshops for residents of the Kosakowo municipality aged 55 and 
 tags: ["Seniorzy"]
 signup: true
 signupForm: adult
-signupMinAge: 55
+signupConfirm: ["I live in the Kosakowo municipality", "I am over 55"]
 signupPhone: "+48 789 945 309"
 signupFor: "Free workshops for residents of the Kosakowo municipality aged 55 and over. One registration covers all seven sessions."
 signupNote: "We will let you know the times and venue by phone."
