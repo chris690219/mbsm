@@ -11,8 +11,11 @@ status: current
 period: "2026"
 audience: "Dzieci i młodzież od 12 lat z gminy Kosakowo, bardzo dobrze pływające"
 funding: "Gmina Kosakowo"
+fundingUrl: "https://gminakosakowo.pl"
 order: 5
 ---
+
+Zadanie publiczne współfinansowane ze środków Gminy Kosakowo w ramach otwartego konkursu ofert dla organizacji pozarządowych.
 
 Edycja 2026 odbyła się od 29 czerwca do 3 lipca na plaży w Mechelinkach.
 
