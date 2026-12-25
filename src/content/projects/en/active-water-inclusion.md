@@ -10,7 +10,8 @@ summary: "“Aktywni Lokalnie” project: water activities for seniors and child
 status: current
 period: "2026"
 audience: "Seniors and children with disabilities"
+funding: "Ministry of Sport and Tourism of Poland"
 order: 3
 ---
 
-
+The “Active Water Inclusion Mechelinki 2026” project is co-funded by the Ministry of Sport and Tourism of Poland.
