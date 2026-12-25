@@ -5,14 +5,14 @@ url: kurs-mlodszego-ratownika
 title: "Kurs Młodszego Ratownika"
 short: "Kurs Młodszego Ratownika"
 summary: "Bezpłatne szkolenie z ratownictwa wodnego dla dzieci i młodzieży z gminy Kosakowo, na stopień Młodszy Ratownik WOPR."
+cover: ../../../assets/projects/kurs-mlodszego-ratownika.jpg
+coverAlt: "Kursanci płyną kraulem z żółtymi bojkami asekuracyjnymi obok mola w Mechelinkach"
 status: current
 period: "2026"
 audience: "Dzieci i młodzież od 12 lat z gminy Kosakowo, bardzo dobrze pływające"
 funding: "Gmina Kosakowo"
 order: 5
 ---
-
-<!-- Zdjęcie (`cover` i `coverAlt`) do uzupełnienia. -->
 
 Edycja 2026 odbyła się od 29 czerwca do 3 lipca na plaży w Mechelinkach.
 
