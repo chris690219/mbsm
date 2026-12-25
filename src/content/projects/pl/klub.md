@@ -8,9 +8,14 @@ summary: "Cykliczne zajęcia ze sportowego ratownictwa wodnego dla dzieci i mło
 status: current
 period: "2026"
 audience: "Dzieci i młodzież"
+funding: "Ministerstwo Sportu i Turystyki"
 cover: ../../../assets/projects/klub.jpg
 coverAlt: "Dzieci w czepkach ćwiczą na basenie z żółtymi bojami ratowniczymi"
 order: 1
 ---
 
-<!-- Opis, finansowanie, partnerzy i efekty do uzupełnienia. -->
+Dofinansowano ze Środków Funduszu Rozwoju Kultury Fizycznej, których dysponentem jest Minister Sportu i Turystyki.
+
+Operator Krajowy: Krajowe Zrzeszenie LZS.
+
+<!-- Opis, partnerzy i efekty do uzupełnienia. -->
