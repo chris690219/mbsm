@@ -17,6 +17,13 @@ import refK38Borek from './assets/references/2026-09-k38-poland-summit-sebastian
 import refGminaMbsm from './assets/references/2026-08-gmina-kosakowo-mbsm.jpg';
 import refGminaMonika from './assets/references/2026-08-gmina-kosakowo-monika-borek.jpg';
 import refGminaSebastian from './assets/references/2026-08-gmina-kosakowo-sebastian-borek.jpg';
+import refFrancuskiMonika from './assets/references/2021-07-wieczor-francuski-monika-borek.jpg';
+import refFrancuskiSebastian from './assets/references/2021-07-wieczor-francuski-sebastian-borek.jpg';
+import refCopernicus from './assets/references/2020-06-copernicus.jpg';
+import refMostyList from './assets/references/2019-01-zsp-mosty-list-referencyjny.jpg';
+import refMostyWarsztaty from './assets/references/2019-01-zsp-mosty-warsztaty.jpg';
+import refPogorze from './assets/references/2019-01-sp-pogorze.jpg';
+import refKompasDyplom from './assets/references/2020-10-kordierytowy-kompas-dyplom.jpg';
 import refKompas from './assets/references/2020-10-kordierytowy-kompas.jpg';
 
 /** Foldery na dole strony „O nas”. Jak dodać dokument: docs/dokumenty-i-referencje.md */
@@ -31,6 +38,8 @@ export interface Reference {
   from: Text;   // kto wystawił / nazwa wyróżnienia
   text: Text;   // cytat albo jedno zdanie opisu
   alt: Text;
+  /** Drugi obraz do tej samej pozycji (np. dyplom do zdjęcia statuetki), z własnym linkiem. */
+  extra?: { image: ImageMetadata; link: Text; alt: Text };
 }
 
 /** Referencje, podziękowania i wyróżnienia. Strona sama układa je po dacie, od najnowszych. */
@@ -296,6 +305,38 @@ export const references: Reference[] = [
     },
   },
   {
+    image: refFrancuskiMonika,
+    date: '2021-07-14',
+    from: {
+      pl: 'Wieczór Francuski, Gmina Kosakowo',
+      en: 'French Evening, Kosakowo Municipality',
+    },
+    text: {
+      pl: 'Dla Moniki Borek „za wsparcie inicjatyw aktywizujących lokalne środowisko senioralne, życzliwość i otwartość na potrzeby innych”.',
+      en: 'For Monika Borek, “for supporting initiatives that activate the local senior community, for kindness and openness to the needs of others.”',
+    },
+    alt: {
+      pl: 'Podziękowanie dla Moniki Borek z Wieczoru Francuskiego w Rewskiej Siedzibie Senioralnej',
+      en: 'Thank-you certificate for Monika Borek from the French Evening at the senior centre in Rewa (in Polish)',
+    },
+  },
+  {
+    image: refFrancuskiSebastian,
+    date: '2021-07-14',
+    from: {
+      pl: 'Wieczór Francuski, Gmina Kosakowo',
+      en: 'French Evening, Kosakowo Municipality',
+    },
+    text: {
+      pl: 'Dla Sebastiana Borka „za wsparcie inicjatyw aktywizujących lokalne środowisko senioralne, życzliwość i otwartość na potrzeby innych”.',
+      en: 'For Sebastian Borek, “for supporting initiatives that activate the local senior community, for kindness and openness to the needs of others.”',
+    },
+    alt: {
+      pl: 'Podziękowanie dla Sebastiana Borka z Wieczoru Francuskiego w Rewskiej Siedzibie Senioralnej',
+      en: 'Thank-you certificate for Sebastian Borek from the French Evening at the senior centre in Rewa (in Polish)',
+    },
+  },
+  {
     image: refKompas,
     date: '2020-10-16',
     from: { pl: 'Nagroda „Kordierytowy Kompas”', en: '“Kordierytowy Kompas” award' },
@@ -306,6 +347,30 @@ export const references: Reference[] = [
     alt: {
       pl: 'Statuetka i dyplom nagrody „Kordierytowy Kompas” dla Sebastiana Borka',
       en: 'Statuette and certificate of the “Kordierytowy Kompas” award for Sebastian Borek',
+    },
+    extra: {
+      image: refKompasDyplom,
+      link: { pl: 'Zobacz dyplom', en: 'View certificate' },
+      alt: {
+        pl: 'Dyplom nagrody „Kordierytowy Kompas” w kategorii Osoba dla Sebastiana Borka, Gdynia, 16.10.2020',
+        en: 'Certificate of the “Kordierytowy Kompas” award in the Person category for Sebastian Borek, Gdynia, 16 October 2020 (in Polish)',
+      },
+    },
+  },
+  {
+    image: refCopernicus,
+    date: '2020-06-17',
+    from: {
+      pl: 'COPERNICUS Podmiot Leczniczy, Gdańsk',
+      en: 'COPERNICUS healthcare provider, Gdańsk',
+    },
+    text: {
+      pl: 'Za pomoc w czasie pandemii COVID-19: „Wsparcie z Państwa strony stanowiło dla nas ważny sygnał wsparcia i motywację do kontynuowania naszej pracy”.',
+      en: 'For help during the COVID-19 pandemic: “Your support was an important signal of solidarity for us and motivation to continue our work.”',
+    },
+    alt: {
+      pl: 'Podziękowanie spółki COPERNICUS Podmiot Leczniczy dla MBSM za wsparcie w czasie pandemii COVID-19',
+      en: 'Thank-you letter from COPERNICUS to MBSM for support during the COVID-19 pandemic (in Polish)',
     },
   },
   {
@@ -322,6 +387,54 @@ export const references: Reference[] = [
     alt: {
       pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia z 2020 roku',
       en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, 2020',
+    },
+  },
+  {
+    image: refMostyList,
+    date: '2019-01-09',
+    from: {
+      pl: 'Zespół Szkolno-Przedszkolny w Mostach',
+      en: 'School and Preschool Complex in Mosty',
+    },
+    text: {
+      pl: '„Zajęcia były przygotowane i poprowadzone z pełnym profesjonalizmem”.',
+      en: '“The classes were prepared and delivered with full professionalism.”',
+    },
+    alt: {
+      pl: 'List referencyjny Zespołu Szkolno-Przedszkolnego w Mostach za warsztaty pierwszej pomocy',
+      en: 'Reference letter from the School and Preschool Complex in Mosty for first aid workshops (in Polish)',
+    },
+  },
+  {
+    image: refMostyWarsztaty,
+    date: '2019-01-09',
+    from: {
+      pl: 'Zespół Szkolno-Przedszkolny w Mostach',
+      en: 'School and Preschool Complex in Mosty',
+    },
+    text: {
+      pl: 'Potwierdzenie warsztatów pierwszej pomocy z października 2018 dla 70 uczniów klas VIII. Pismo dla MBSM i OSP Kosakowo.',
+      en: 'Confirmation of first aid workshops held in October 2018 for 70 eighth-grade pupils. Letter to MBSM and the Kosakowo volunteer fire brigade.',
+    },
+    alt: {
+      pl: 'Pismo Zespołu Szkolno-Przedszkolnego w Mostach potwierdzające warsztaty pierwszej pomocy dla 70 uczniów',
+      en: 'Letter from the School and Preschool Complex in Mosty confirming first aid workshops for 70 pupils (in Polish)',
+    },
+  },
+  {
+    image: refPogorze,
+    date: '2019-01-08',
+    from: {
+      pl: 'Szkoła Podstawowa w Pogórzu',
+      en: 'Primary School in Pogórze',
+    },
+    text: {
+      pl: '„Szkolenie zostało przygotowane i przeprowadzone w sposób profesjonalny, z należytą starannością”. W warsztatach pierwszej pomocy wzięło udział 201 uczniów.',
+      en: '“The training was prepared and delivered professionally and with due care.” 201 pupils took part in the first aid workshops.',
+    },
+    alt: {
+      pl: 'List referencyjny Szkoły Podstawowej w Pogórzu za warsztaty pierwszej pomocy',
+      en: 'Reference letter from the Primary School in Pogórze for first aid workshops (in Polish)',
     },
   },
 ];
