@@ -32,7 +32,7 @@ Zmiana kodu skryptu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Wersja
 2. W zakładce **Ustawienia** dopisz wiersz; „Kod zajęć” = `key` wydarzenia.
 
 ### Zajęcia dla dorosłych (np. warsztaty dla seniorów)
-W pliku wydarzenia dodaj też `signupForm: adult`. Formularz pyta wtedy o imię i nazwisko, telefon i e-mail (nieobowiązkowy). Opcjonalnie: `signupConfirm: ["Mam powyżej 55 lat"]` (pola, które trzeba zaznaczyć), `signupFor: "…"` (dla kogo, nad formularzem), `signupPhone: "+48 …"` (telefon do zapisów inny niż ogólny).
+W pliku wydarzenia dodaj też `signupForm: adult`. Formularz pyta wtedy o imię i nazwisko, telefon i e-mail (nieobowiązkowy). Opcjonalnie: `signupConfirm: ["Mam ukończone 55 lat"]` (pola, które trzeba zaznaczyć), `signupFor: "…"` (dla kogo, nad formularzem), `signupPhone: "+48 …"` (telefon do zapisów inny niż ogólny).
 
 Działa też z pierwszą wersją skryptu w arkuszu (24.12.2026), ale wtedy w zakładce **Zgłoszenia** są wartości zastępcze:
 - „Wiek” zawsze 55, „Style pływania” – „nie zaznaczono”, „Rodzic / opiekun” – „Potwierdzenia zaznaczone”; wiek i style są też w e-mailu do uczestnika,
