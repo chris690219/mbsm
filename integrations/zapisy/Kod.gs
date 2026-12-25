@@ -71,14 +71,15 @@ function doPost(e) {
     if (!z || !z.otwarte) return json_({ ok: false, error: 'closed' });
     var zapisani = aktywne_(z.kod);
     var powtorka = zapisani.some(function (r) {
-      return norm_(r[2]) === norm_(zgl.uczestnik) && norm_(r[7]) === norm_(zgl.email);
+      return norm_(r[2]) === norm_(zgl.uczestnik)
+        && (zgl.email ? norm_(r[7]) === norm_(zgl.email) : norm_(r[6]) === norm_(zgl.telefon));
     });
     if (powtorka) return json_({ ok: false, error: 'duplicate' });
     if (zapisani.length >= z.limit) return json_({ ok: false, error: 'full' });
     wiersz = arkusz.getLastRow() + 1;
     arkusz.getRange(wiersz, 1, 1, 11).setValues([[
-      new Date(), z.kod, tekst_(zgl.uczestnik), zgl.wiek, zgl.style.join(', ') || 'nie zaznaczono',
-      tekst_(zgl.opiekun), tekst_(zgl.telefon), tekst_(zgl.email), 'TAK', ZAPISANY, '']]);
+      new Date(), z.kod, tekst_(zgl.uczestnik), zgl.wiek, zgl.dorosly ? '' : zgl.style.join(', ') || 'nie zaznaczono',
+      tekst_(zgl.dorosly ? zgl.oswiadczenia : zgl.opiekun), tekst_(zgl.telefon), tekst_(zgl.email), 'TAK', ZAPISANY, '']]);
     SpreadsheetApp.flush();
     wolne = z.limit - zapisani.length - 1;
   } finally {
@@ -86,8 +87,8 @@ function doPost(e) {
   }
 
   // Zgłoszenie jest już zapisane: błąd poczty nie może go cofnąć.
-  var wyslano = potwierdzenie_(z, zgl, d.lang === 'en');
-  arkusz.getRange(wiersz, 11).setValue(wyslano ? 'wysłany' : 'NIE WYSŁANO');
+  var wyslano = zgl.email ? potwierdzenie_(z, zgl, d.lang === 'en') : false;
+  arkusz.getRange(wiersz, 11).setValue(wyslano ? 'wysłany' : zgl.email ? 'NIE WYSŁANO' : 'brak e-maila');
   powiadomienie_(z, zgl, wolne);
   return json_({ ok: true, left: wolne, mail: wyslano });
 }
@@ -126,11 +127,20 @@ function sprawdz_(d) {
       .filter(function (s, i, a) { return Object.prototype.hasOwnProperty.call(STYLE, s) && a.indexOf(s) === i; })
       .map(function (s) { return STYLE[s]; }),
   };
+  // Formularz dla dorosłych: bez wieku, stylów i opiekuna; e-mail nieobowiązkowy.
+  z.dorosly = d.forma === 'adult';
+  if (z.dorosly) {
+    z.wiek = '';
+    z.oswiadczenia = (Array.isArray(d.oswiadczenia) ? d.oswiadczenia : []).slice(0, 5)
+      .map(function (o) { return czysty_(o).slice(0, 100) + ': TAK'; }).join('; ');
+    if (d.bezEmaila === true) z.email = '';
+  }
   var cyfry = z.telefon.replace(/\D/g, '').length;
-  var ok = imie.test(z.uczestnik) && imie.test(z.opiekun)
-    && z.wiek % 1 === 0 && z.wiek >= 1 && z.wiek <= 99
+  var ok = imie.test(z.uczestnik)
+    && (z.dorosly || (imie.test(z.opiekun) && z.wiek % 1 === 0 && z.wiek >= 1 && z.wiek <= 99))
     && /^\+?[\d ()\-]+$/.test(z.telefon) && cyfry >= 9 && cyfry <= 15
-    && z.email.length <= 120 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(z.email)
+    && ((z.dorosly && !z.email)
+      || (z.email.length <= 120 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(z.email)))
     && d.zgoda === true;
   return ok ? z : null;
 }
@@ -138,24 +148,26 @@ function sprawdz_(d) {
 function potwierdzenie_(z, zgl, en) {
   var style = zgl.style.join(', ') || '–';
   var tresc = en
-    ? ['Hello,', '', 'We have registered ' + zgl.uczestnik + ' (age ' + zgl.wiek + ') for:', z.nazwa, z.info, '',
+    ? ['Hello,', '', 'We have registered ' + zgl.uczestnik + (zgl.dorosly ? '' : ' (age ' + zgl.wiek + ')') + ' for:', z.nazwa, z.info, '',
       'If you need to cancel, please reply to this e-mail so that we can offer the place to someone else.', '',
       'Morska Baza Szkoleniowa Mechelinki']
     : ['Dzień dobry,', '', 'potwierdzamy zapis na zajęcia:', z.nazwa, z.info, '',
-      'Uczestnik: ' + zgl.uczestnik, 'Wiek: ' + zgl.wiek, 'Style pływania: ' + style, '',
+      'Uczestnik: ' + zgl.uczestnik].concat(zgl.dorosly ? [] : ['Wiek: ' + zgl.wiek, 'Style pływania: ' + style], ['',
       'W razie rezygnacji prosimy odpisać na tę wiadomość, zwolnimy miejsce dla kolejnej osoby.', '',
-      'Morska Baza Szkoleniowa Mechelinki'];
+      'Morska Baza Szkoleniowa Mechelinki']);
   return mail_(zgl.email, (en ? 'Registration confirmed: ' : 'Potwierdzenie zapisu: ') + z.nazwa, tresc, z.organizator);
 }
 
 function powiadomienie_(z, zgl, wolne) {
   if (!z.organizator) return;
   mail_(z.organizator, 'Nowy zapis: ' + zgl.uczestnik + ' (wolnych miejsc: ' + wolne + ')', [
-    z.nazwa, '', 'Uczestnik: ' + zgl.uczestnik + ', wiek ' + zgl.wiek,
-    'Style: ' + (zgl.style.join(', ') || 'nie zaznaczono'),
-    'Rodzic / opiekun: ' + zgl.opiekun, 'Telefon: ' + zgl.telefon, 'E-mail: ' + zgl.email, '',
+    z.nazwa, ''].concat(zgl.dorosly
+    ? ['Uczestnik: ' + zgl.uczestnik, zgl.oswiadczenia]
+    : ['Uczestnik: ' + zgl.uczestnik + ', wiek ' + zgl.wiek,
+      'Style: ' + (zgl.style.join(', ') || 'nie zaznaczono'), 'Rodzic / opiekun: ' + zgl.opiekun], [
+    'Telefon: ' + zgl.telefon, 'E-mail: ' + (zgl.email || 'brak'), '',
     'Wolnych miejsc: ' + wolne + ' z ' + z.limit,
-    'Lista: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()], zgl.email);
+    'Lista: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()]), zgl.email);
 }
 
 function mail_(do_, temat, linie, odpowiedz) {

@@ -96,10 +96,10 @@ const events = defineCollection({
     signup: z.boolean().default(false),
     /** Dopisek do komunikatu po udanym zapisie, np. co dalej. */
     signupNote: z.string().optional(),
-    /** Formularz: `child` = dane uczestnika + style pływania + kontakt do opiekuna; `adult` = uczestnik zapisuje się sam, e-mail nieobowiązkowy. */
+    /** Formularz: `child` = dane uczestnika + style pływania + kontakt do opiekuna; `adult` = uczestnik zapisuje się sam, bez wieku, e-mail nieobowiązkowy. */
     signupForm: z.enum(['child', 'adult']).default('child'),
-    /** Najniższy wiek uczestnika. */
-    signupMinAge: z.number().int().min(1).max(99).default(1),
+    /** Oświadczenia do zaznaczenia (wszystkie wymagane), tylko dla `adult`. */
+    signupConfirm: z.array(z.string().max(100)).max(5).default([]),
     /** Dla kogo są zajęcia: zdanie nad formularzem. */
     signupFor: z.string().optional(),
     /** Telefon do zapisów, jeśli inny niż `org.phone`. */
