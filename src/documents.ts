@@ -32,6 +32,19 @@ import refKompas from './assets/references/2020-10-kordierytowy-kompas.jpg';
 export const reportYears = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
 
 type Text = { pl: string; en: string };
+
+/** Inne dokumenty w folderze „Sprawozdania i statut” (pod statutem). Plik: public/dokumenty/<file> */
+export const officialDocuments: { file: string; date: string; label: Text }[] = [
+  {
+    file: 'decyzja-ochrona-ludnosci-2026.pdf',
+    date: '2026-10-21',
+    label: {
+      pl: 'Decyzja Wójta Gminy Kosakowo o uznaniu MBSM za podmiot ochrony ludności',
+      en: 'Decision of the Mayor of Kosakowo Municipality recognising MBSM as a civil protection entity',
+    },
+  },
+];
+
 export interface Reference {
   image: ImageMetadata;
   date: string; // RRRR-MM-DD, RRRR-MM albo RRRR (gdy nie znamy dnia lub miesiąca)

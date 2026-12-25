@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Folder from '../components/Folder.astro';
 import { t, route, asset, formatPartialDate, docsLabel, type Lang } from '../i18n/ui';
 import { org, board } from '../site';
-import { reportYears, references } from '../documents';
+import { reportYears, officialDocuments, references } from '../documents';
 import baza from '../assets/about/baza-z-lotu-ptaka.jpg';
 import hangar from '../assets/about/hangar.jpg';
 
@@ -17,6 +17,7 @@ const pdf = lang === 'pl' ? 'PDF' : 'PDF, in Polish';
 const reports = [
   ...reportYears.map((y) => ({ href: asset(`/dokumenty/sprawozdanie-${y}.pdf`), label: `${t(lang, 'about.report')} ${y}` })),
   { href: asset('/dokumenty/statut.pdf'), label: t(lang, 'about.statute') },
+  ...officialDocuments.map((d) => ({ href: asset(`/dokumenty/${d.file}`), label: `${d.label[lang]}, ${formatPartialDate(d.date, lang)}` })),
 ];
 const fullSrc = async (image: ImageMetadata) => (await getImage({ src: image, width: Math.min(1600, image.width), format: 'webp' })).src;
 const refs = await Promise.all([...references].sort((a, b) => b.date.localeCompare(a.date)).map(async (r) => ({
