@@ -52,6 +52,8 @@ const projects = defineCollection({
     endYear: z.number().int().optional(),
     audience: z.string(),
     funding: z.string().optional(),
+    /** Strona instytucji finansującej: nazwa z `funding` staje się linkiem. */
+    fundingUrl: z.url().optional(),
     partners: z.array(z.string()).default([]),
     order: z.number().default(100),
   }),

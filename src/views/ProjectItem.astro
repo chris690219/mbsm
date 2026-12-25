@@ -22,7 +22,7 @@ const projectAlbums = await albumsForProject(d.key);
     <dl class="facts">
       <dt>{t(lang, 'project.period')}</dt><dd>{d.period}</dd>
       <dt>{t(lang, 'project.audience')}</dt><dd>{d.audience}</dd>
-      {d.funding && <><dt>{t(lang, 'project.funding')}</dt><dd>{d.funding}</dd></>}
+      {d.funding && <><dt>{t(lang, 'project.funding')}</dt><dd>{d.fundingUrl ? <a href={d.fundingUrl} rel="noopener">{d.funding}</a> : d.funding}</dd></>}
       {d.partners.length > 0 && <><dt>{t(lang, 'project.partners')}</dt><dd>{d.partners.join(', ')}</dd></>}
     </dl>
     <Content />
