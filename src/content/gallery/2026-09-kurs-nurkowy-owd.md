@@ -3,6 +3,7 @@ title: "Kurs nurkowy OWD z KRS Formoza (SSI)"
 titleEn: "Open Water Diver course with KRS Formoza (SSI)"
 date: 2026-08-31
 tags: ["Nurkowanie", "Szkolenia"]
+project: "open-water-diver-course"
 photos:
   - src: ../../assets/gallery/2026-09-kurs-nurkowy-owd/01.jpg
     alt: "Kurs nurkowy OWD z KRS Formoza (SSI) – zdjęcie 1 z 15"
