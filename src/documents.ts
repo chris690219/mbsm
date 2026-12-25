@@ -10,6 +10,7 @@ import refFormozaMbsm from './assets/references/2025-10-04-jw-formoza.jpg';
 import refOnDuty2024 from './assets/references/2024-lifeguard-gdynia-on-duty.jpg';
 import refGrom from './assets/references/2022-05-10-sprzymierzeni-z-grom.jpg';
 import refOnDuty2022 from './assets/references/2022-05-lifeguard-gdynia-on-duty.jpg';
+import refNagrodaWojta from './assets/references/2022-03-17-nagroda-wojta-gminy-kosakowo.jpg';
 import refLifeguard2020 from './assets/references/2020-lifeguard-gdynia.jpg';
 import refK38Mbsm from './assets/references/2026-09-k38-poland-summit-mbsm.jpg';
 import refK38Borek from './assets/references/2026-09-k38-poland-summit-sebastian-borek.jpg';
@@ -276,6 +277,22 @@ export const references: Reference[] = [
     alt: {
       pl: 'Pamiątkowa deska surfingowa z podziękowaniem od Lifeguard Gdynia, konferencja On Duty 2022',
       en: 'Commemorative surfboard with a thank-you from Lifeguard Gdynia, On Duty 2022 conference',
+    },
+  },
+  {
+    image: refNagrodaWojta,
+    date: '2022-03-17',
+    from: {
+      pl: 'Nagroda Wójta Gminy Kosakowo',
+      en: 'Kosakowo Mayor’s Award',
+    },
+    text: {
+      pl: 'Nasze Stowarzyszenie podczas Gali Nagród Wójta 2022 otrzymuje nagrodę za wybitne osiągnięcia w dziedzinie sportu.',
+      en: 'Our Association receives an award for outstanding achievements in sport at the 2022 Mayor’s Awards Gala.',
+    },
+    alt: {
+      pl: 'Dyplom „Nagroda Wójta za działalność sportową” dla Morskiej Bazy Szkoleniowej Mechelinki, 2000 złotych, 17.03.2022',
+      en: 'Certificate of the Mayor’s Award for sports activity for Morska Baza Szkoleniowa Mechelinki, PLN 2,000, 17 March 2022 (in Polish)',
     },
   },
   {
