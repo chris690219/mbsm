@@ -1,6 +1,7 @@
 ---
 // „O nas”: opis (slot), zdjęcia bazy, zarząd i foldery z dokumentami.
 import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Folder from '../components/Folder.astro';
 import { t, route, asset, formatPartialDate, docsLabel, type Lang } from '../i18n/ui';
@@ -17,9 +18,11 @@ const reports = [
   ...reportYears.map((y) => ({ href: asset(`/dokumenty/sprawozdanie-${y}.pdf`), label: `${t(lang, 'about.report')} ${y}` })),
   { href: asset('/dokumenty/statut.pdf'), label: t(lang, 'about.statute') },
 ];
+const fullSrc = async (image: ImageMetadata) => (await getImage({ src: image, width: Math.min(1600, image.width), format: 'webp' })).src;
 const refs = await Promise.all([...references].sort((a, b) => b.date.localeCompare(a.date)).map(async (r) => ({
   ...r,
-  full: (await getImage({ src: r.image, width: Math.min(1600, r.image.width), format: 'webp' })).src,
+  full: await fullSrc(r.image),
+  extraFull: r.extra && (await fullSrc(r.extra.image)),
 })));
 const photos = lang === 'pl'
   ? [{ src: hangar, alt: 'Hangar z siedzibą MBSM w Mechelinkach, za nim plaża i Zatoka Pucka' }, { src: baza, alt: 'Widok z lotu ptaka na hangar, parking i plażę w Mechelinkach' }]
@@ -77,12 +80,16 @@ const photos = lang === 'pl'
           <ul class="plain refs">
             {refs.map((r) => (
               <li>
-                <Image src={r.image} alt={r.alt[lang]} width={Math.min(320, r.image.width)} loading="lazy" />
+                <div class="thumbs">
+                  <Image src={r.image} alt={r.alt[lang]} width={Math.min(320, r.image.width)} loading="lazy" />
+                  {r.extra && <Image src={r.extra.image} alt={r.extra.alt[lang]} width={320} loading="lazy" />}
+                </div>
                 <div>
                   <h4>{r.from[lang]}</h4>
                   <p class="meta"><time datetime={r.date}>{formatPartialDate(r.date, lang)}</time></p>
                   <p>{r.text[lang]}</p>
                   <p><a href={r.full} aria-label={`${t(lang, 'about.refOpen')}: ${r.alt[lang]}`}>{t(lang, 'about.refOpen')}</a></p>
+                  {r.extra && <p><a href={r.extraFull} aria-label={`${r.extra.link[lang]}: ${r.extra.alt[lang]}`}>{r.extra.link[lang]}</a></p>}
                 </div>
               </li>
             ))}
@@ -117,7 +124,8 @@ const photos = lang === 'pl'
   .refs { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
   .refs li { display: flex; gap: 1.25rem; align-items: flex-start; }
   .refs li { border-bottom: 1px solid #cbd5e1; padding-bottom: 1.5rem; }
-  .refs img { width: 8rem; flex: none; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 2px 3px 8px rgba(11,42,91,0.2); }
+  .thumbs { display: grid; gap: 0.75rem; flex: none; }
+  .refs img { width: 8rem; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 2px 3px 8px rgba(11,42,91,0.2); }
   .refs h4 { margin: 0; color: var(--navy); font-size: 1.1rem; line-height: 1.25; }
   .refs p { margin: 0.25rem 0 0; }
   @media (max-width: 30rem) { .board li { padding: 1rem; gap: 1rem; } .refs li { gap: 0.9rem; } .refs img { width: 6rem; } }
