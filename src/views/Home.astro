@@ -17,11 +17,12 @@ const projects = (await projectsFor(lang)).filter((p) => p.data.status === 'curr
 // Projekt bez własnego zdjęcia dostaje okładkę najnowszego wpisu o nim (wpisy PL, bo EN jest mniej).
 const plPosts = await postsFor('pl');
 const coverFor = (key: string) => plPosts.find((p) => p.data.project === key && p.data.cover)?.data.cover;
-const pillars: { icon: 'lifebuoy' | 'cap' | 'swim' | 'people'; key: UiKey }[] = [
+const pillars: { icon: 'lifebuoy' | 'cap' | 'swim' | 'people' | 'wheelchair'; key: UiKey }[] = [
   { icon: 'lifebuoy', key: 'pillar.safety' },
   { icon: 'cap', key: 'pillar.edu' },
   { icon: 'swim', key: 'pillar.sport' },
   { icon: 'people', key: 'pillar.social' },
+  { icon: 'wheelchair', key: 'pillar.access' },
 ];
 // Zdjęcie w tle hero: wrzuć plik do src/assets/hero/ (np. hero.jpg).
 const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -150,9 +151,10 @@ const hero = Object.values(heroFiles)[0]?.default;
   .slogan { font-family: var(--script); font-size: clamp(1.4rem, 3vw, 2.2rem); text-align: right; margin: 1rem 0 0; transform: rotate(-6deg); }
   .pillars { background: var(--navy); color: #fff; padding-block: 1.5rem 2.5rem; }
   .pillars ul { display: grid; gap: 1.25rem 1rem; grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 56rem) { .pillars ul { grid-template-columns: repeat(4, 1fr); } }
+  .pillars li:last-child { grid-column: 1 / -1; } /* piąty znak: na telefonie sam w rzędzie, na środku */
+  @media (min-width: 56rem) { .pillars ul { grid-template-columns: repeat(5, 1fr); } .pillars li:last-child { grid-column: auto; } }
   .pillars li { display: flex; flex-direction: column; text-align: center; align-items: center; gap: 0.6rem; font-size: 0.95rem; line-height: 1.3; }
-  @media (min-width: 56rem) { .pillars li { flex-direction: row; justify-content: center; text-align: left; font-size: 1.05rem; } }
+  @media (min-width: 75rem) { .pillars li { flex-direction: row; text-align: left; font-size: 1.05rem; } }
   .ring { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; border: 3px solid #fff; font-size: 1.8rem; }
   @media (min-width: 56rem) { .ring { width: 4.5rem; height: 4.5rem; font-size: 2.2rem; } }
   .waves { background: linear-gradient(180deg, var(--sky), #fff 60%); }
