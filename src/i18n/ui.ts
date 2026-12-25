@@ -34,7 +34,7 @@ export const ui = {
   pl: {
     'site.name': 'Morska Baza Szkoleniowa Mechelinki',
     'site.short': 'MBSM',
-    'site.tagline': 'Ratownictwo, nurkowanie, pływanie i morsowanie nad Zatoką Pucką',
+    'site.tagline': 'Ratownictwo, nurkowanie i pływanie nad Zatoką Pucką',
     'nav.home': 'Strona główna',
     'nav.offer': 'Szkolenia',
     'nav.projects': 'Nasze projekty',
@@ -78,7 +78,6 @@ export const ui = {
     'project.posts': 'Wpisy o projekcie',
     'offer.training': 'Szkolenia',
     'offer.water': 'Zajęcia wodne',
-    'offer.winter': 'Morsowanie',
     'offer.audience': 'Dla kogo',
     'offer.when': 'Kiedy',
     'offer.where': 'Gdzie',
@@ -190,7 +189,7 @@ export const ui = {
   en: {
     'site.name': 'Mechelinki Maritime Training Base',
     'site.short': 'MBSM',
-    'site.tagline': 'Water rescue, diving, swimming and winter swimming on the Bay of Puck',
+    'site.tagline': 'Water rescue, diving and swimming on the Bay of Puck',
     'nav.home': 'Home',
     'nav.offer': 'Training',
     'nav.projects': 'Our projects',
@@ -234,7 +233,6 @@ export const ui = {
     'project.posts': 'Related news',
     'offer.training': 'Training',
     'offer.water': 'Water activities',
-    'offer.winter': 'Winter swimming',
     'offer.audience': 'Who it is for',
     'offer.when': 'When',
     'offer.where': 'Where',

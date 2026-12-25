@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const offer = await offerFor(lang);
-const groups = ['training', 'water', 'winter'] as const;
+const groups = ['training', 'water'] as const;
 const photos = new Map(await Promise.all(offer.map(async (o) => [o.id, await offerPhoto(o)] as const)));
 ---
 <Base lang={lang} title={t(lang, 'nav.offer')} altHref={route(other, 'offer')}>
