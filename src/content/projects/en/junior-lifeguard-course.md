@@ -11,8 +11,11 @@ status: current
 period: "2026"
 audience: "Strong swimmers aged 12+ from Kosakowo municipality"
 funding: "Municipality of Kosakowo"
+fundingUrl: "https://gminakosakowo.pl"
 order: 5
 ---
+
+Public task co-funded by the Municipality of Kosakowo through an open call for proposals for non-governmental organisations.
 
 The 2026 course ran from 29 June to 3 July on the beach in Mechelinki.
 
