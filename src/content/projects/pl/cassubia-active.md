@@ -10,7 +10,11 @@ summary: "Zajęcia wodne w Mechelinkach dla dzieci i młodzieży z niepełnospra
 status: current
 period: "2024–2026"
 audience: "Dzieci i młodzież z niepełnosprawnościami"
+funding: "Urząd Marszałkowski Województwa Pomorskiego"
+fundingUrl: "https://pomorskie.eu/urzad-marszalkowski-wojewodztwa-pomorskiego/"
 order: 2
 ---
 
-<!-- Opis, finansowanie, partnerzy i efekty do uzupełnienia. -->
+Projekt zrealizowany dla Stowarzyszenia „Dlaczego NIE”, które otrzymało dofinansowanie z Urzędu Marszałkowskiego Województwa Pomorskiego.
+
+<!-- Opis, partnerzy i efekty do uzupełnienia. -->
