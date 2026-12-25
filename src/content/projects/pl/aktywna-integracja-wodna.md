@@ -10,7 +10,10 @@ summary: "Projekt „Aktywni Lokalnie”: zajęcia wodne dla seniorów i dzieci 
 status: current
 period: "2026"
 audience: "Seniorzy i dzieci z niepełnosprawnościami"
+funding: "Ministerstwo Sportu i Turystyki"
 order: 3
 ---
 
-<!-- Opis, finansowanie, partnerzy i efekty do uzupełnienia. -->
+Projekt „Aktywna Integracja Wodna Mechelinki 2026” realizowany jest przy dofinansowaniu ze środków Ministerstwa Sportu i Turystyki.
+
+<!-- Opis, partnerzy i efekty do uzupełnienia. -->
