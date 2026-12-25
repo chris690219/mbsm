@@ -31,6 +31,15 @@ Zmiana kodu skryptu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Wersja
 1. W pliku wydarzenia (PL i EN) dodaj `signup: true` i opcjonalnie `signupNote: "…"` (dopisek do komunikatu po udanym zapisie).
 2. W zakładce **Ustawienia** dopisz wiersz; „Kod zajęć” = `key` wydarzenia.
 
+### Zajęcia dla dorosłych (np. warsztaty dla seniorów)
+W pliku wydarzenia dodaj też `signupForm: adult`. Formularz pyta wtedy tylko o imię i nazwisko, wiek, telefon i e-mail (nieobowiązkowy). Opcjonalnie: `signupMinAge: 55`, `signupFor: "…"` (dla kogo, nad formularzem), `signupPhone: "+48 …"` (telefon do zapisów inny niż ogólny).
+
+Skrypt w arkuszu jest ten sam, bez zmian w kodzie. Dlatego w zakładce **Zgłoszenia**:
+- w kolumnie „Rodzic / opiekun” jest to samo nazwisko co w „Uczestnik”, a w „Style pływania” – „nie zaznaczono”,
+- adres s.borek@mbsm.org.pl (`org.email`) w kolumnie „E-mail” oznacza osobę bez e-maila. Jej potwierdzenie przychodzi do organizatora, a z nią trzeba się skontaktować telefonicznie.
+
+W e-mailu z potwierdzeniem jest wiersz „Style pływania: –”. Usunięcie go wymaga zmiany `Kod.gs` i nowej wersji wdrożenia.
+
 ## Limity
 Darmowe konto Gmail wysyła do 100 e-maili na dobę, a jeden zapis to 2 e-maile, czyli ok. 50 zapisów dziennie. Po przekroczeniu zgłoszenia nadal się zapisują, tylko w kolumnie „E-mail z potwierdzeniem” jest „NIE WYSŁANO”.
 

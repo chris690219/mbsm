@@ -9,6 +9,12 @@ allDay: true
 place: "Kosakowo municipality"
 summary: "Free workshops for residents of the Kosakowo municipality aged 55 and over. Seven 2-hour sessions. Booking: tel. +48 789 945 309, e-mail s.borek@mbsm.org.pl."
 tags: ["Seniorzy"]
+signup: true
+signupForm: adult
+signupMinAge: 55
+signupPhone: "+48 789 945 309"
+signupFor: "Free workshops for residents of the Kosakowo municipality aged 55 and over. One registration covers all seven sessions."
+signupNote: "We will let you know the times and venue by phone."
 ---
 
-Ask about the exact dates, times and venue when you book: tel. [+48 789 945 309](tel:+48789945309), e-mail [s.borek@mbsm.org.pl](mailto:s.borek@mbsm.org.pl).
+Book with the “Sign up” form or by phone. To ask about the exact dates, times and venue: tel. [+48 789 945 309](tel:+48789945309), e-mail [s.borek@mbsm.org.pl](mailto:s.borek@mbsm.org.pl).
