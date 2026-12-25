@@ -25,6 +25,9 @@ import logoKosakowo from './assets/partners/gmina-kosakowo.png';
 import logoJit from './assets/partners/jit-team.png';
 import logoGsp from './assets/partners/gas-storage-poland.png';
 import logoTicada from './assets/partners/ticada.png';
+import logoOspRw from './assets/partners/osp-rw-gdynia.png';
+import logoFormozaDive from './assets/partners/formoza-dive.png';
+import logoKrsFormoza from './assets/partners/krs-formoza.png';
 
 /** Zarząd (strona „O nas”). */
 export const board = [
@@ -32,12 +35,15 @@ export const board = [
   { name: 'Monika Borek', role: { pl: 'wiceprezes zarządu', en: 'Vice President of the Board' }, photo: fotoWiceprezes, email: 'biuro@mbsm.org.pl', facebook: 'https://www.facebook.com/monika.borek.5811' },
 ];
 
-/** Partnerzy na stronie głównej (logo w src/assets/partners/). */
-export const partners: { name: string; url: string; logo: ImageMetadata }[] = [
+/** Partnerzy na stronie głównej (logo w src/assets/partners/). Pierwsze 4 w górnej linii, kolejne 3 wyśrodkowane pod nimi. Bez `url` logo nie jest linkiem. */
+export const partners: { name: string; url?: string; logo: ImageMetadata }[] = [
   { name: 'Gmina Kosakowo', url: 'https://gminakosakowo.pl', logo: logoKosakowo },
   { name: 'Gas Storage Poland', url: 'https://ipi.gasstoragepoland.pl', logo: logoGsp },
   { name: 'Jit Team', url: 'https://jit.team', logo: logoJit },
   { name: 'Ticada', url: 'https://ticada.pl', logo: logoTicada },
+  { name: 'OSP Ratownictwo Wodne Gdynia', url: 'https://ospgdynia.pl', logo: logoOspRw },
+  { name: 'Formoza Dive', logo: logoFormozaDive },
+  { name: 'KRS Formoza', url: 'https://www.facebook.com/krsformoza', logo: logoKrsFormoza },
 ];
 
 export const coords = '54°36′N / 18°30′E';

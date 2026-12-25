@@ -97,13 +97,21 @@ const hero = Object.values(heroFiles)[0]?.default;
       <div>
         <div class="heading"><h2>{t(lang, 'home.partners')}</h2></div>
         <ul class="logos plain">
-          {partners.map((p) => (
-            <li>
-              <a href={p.url} rel="noopener" target="_blank">
-                <Image src={p.logo} alt={`${p.name} (${t(lang, 'a11y.newTab')})`} height={64} densities={[1, 2]} />
-              </a>
-            </li>
-          ))}
+          {partners.map((p, i) => {
+            const height = Math.min(i < 4 ? 64 : 96, p.logo.height);
+            const densities = p.logo.height >= height * 2 ? [1, 2] : [1];
+            return (
+              <li>
+                {p.url ? (
+                  <a class="logo" href={p.url} rel="noopener" target="_blank">
+                    <Image src={p.logo} alt={`${p.name} (${t(lang, 'a11y.newTab')})`} height={height} densities={densities} />
+                  </a>
+                ) : (
+                  <span class="logo"><Image src={p.logo} alt={p.name} height={height} densities={densities} /></span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <p class="slogan-orange">{t(lang, 'home.partnersSlogan')}</p>
@@ -164,12 +172,21 @@ const hero = Object.values(heroFiles)[0]?.default;
   .news-card:hover h3 a { text-decoration: underline; }
   .partners { background: var(--sky); }
   .partners-row { display: grid; gap: 2rem; align-items: center; }
-  /* loga: 4 w jednej linii, na telefonie 2 × 2 */
-  .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 13rem)); gap: 1rem; }
-  .logos a { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0.75rem 1rem; background: #fff; border-radius: 8px; transition: box-shadow 0.15s; }
-  .logos a:hover { box-shadow: 0 4px 14px rgb(10 45 94 / 0.18); }
+  /* loga: 4 w górnej linii (na telefonie 2 × 2), pod nimi 3 wyśrodkowane */
+  .logos { display: grid; grid-template-columns: repeat(8, minmax(0, 6rem)); gap: 1rem; }
+  .logos li { grid-column: span 2; }
+  .logos li:nth-child(5) { grid-column: 2 / span 2; }
+  .logo { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0.75rem 1rem; background: #fff; border-radius: 8px; transition: box-shadow 0.15s; }
+  a.logo:hover { box-shadow: 0 4px 14px rgb(10 45 94 / 0.18); }
   .logos img { display: block; width: auto; height: auto; max-width: 100%; max-height: 44px; }
-  @media (max-width: 40rem) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } .logos img { max-height: 40px; } }
+  .logos li:nth-child(n + 5) img { max-height: 96px; }
+  @media (max-width: 40rem) {
+    .logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; }
+    .logos li { grid-column: span 3; }
+    .logos li:nth-child(n + 5) { grid-column: span 2; }
+    .logos li:nth-child(n + 5) .logo { padding: 0.5rem; }
+    .logos img { max-height: 40px; }
+  }
   .slogan-orange { font-family: var(--script); color: var(--orange-text); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.3; transform: rotate(-1deg); margin: 0; }
   /* szeroki ekran: węższy napis obok log, żeby loga zmieściły się w jednej linii */
   @media (min-width: 72rem) { .partners-row { grid-template-columns: minmax(0, 1fr) auto; } .slogan-orange { font-size: 1.55rem; max-width: 14ch; border-left: 2px solid var(--navy); padding-left: 1.5rem; transform: rotate(-4deg); } }
