@@ -9,6 +9,7 @@ export const org = {
   nip: '5871715213',
   bank: { name: 'mBank', account: '74 1140 2004 0000 3502 7916 6823' },
   facebook: 'https://www.facebook.com/MorskaBazaMechelinki',
+  instagram: 'https://www.instagram.com/mbsmechelinki/',
   /** Link do wpłat online (np. Stripe Payment Link / Tpay / Przelewy24): BLIK, Apple Pay, karta.
    *  Pusty = na stronie „Wesprzyj” jest tylko przelew. */
   donateUrl: '' as string,
