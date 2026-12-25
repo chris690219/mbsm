@@ -64,7 +64,7 @@ const offer = defineCollection({
   schema: z.object({
     ...base,
     summary: z.string(),
-    group: z.enum(['training', 'water', 'winter']),
+    group: z.enum(['training', 'water']),
     audience: z.string(),
     when: z.string().optional(),
     where: z.string().optional(),
