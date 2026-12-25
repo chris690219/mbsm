@@ -6,15 +6,20 @@
  * Na zewnątrz wychodzi tylko liczba miejsc, nigdy dane uczestników.
  */
 var USTAWIENIA = 'Ustawienia';
-var ZGLOSZENIA = 'Zgłoszenia';
+var ZGLOSZENIA = 'Zgłoszenia'; // stara, wspólna lista (do 25.12.2026); skrypt tylko z niej przenosi
 var STYLE = { kraul: 'kraul', zabka: 'żabka', grzbiet: 'grzbiet', delfin: 'delfin' };
 var ZAPISANY = 'Zapisany';
 var REZYGNACJA = 'Rezygnacja';
+var PRZENIESIONE = 'Przeniesione do zakładki';
+/** Kolumny zakładki wydarzenia. Skrypt szuka ich po nagłówku, więc kolejność można zmieniać, nazw nie. */
+var KOLUMNY = ['Data zgłoszenia', 'Uczestnik', 'Wiek', 'Style pływania', 'Rodzic / opiekun', 'Telefon', 'E-mail', 'Zgoda', 'Status', 'E-mail z potwierdzeniem'];
+var KOLUMNY_DOROSLI = ['Data zgłoszenia', 'Uczestnik', 'Telefon', 'E-mail', 'Potwierdzenia', 'Zgoda', 'Status', 'E-mail z potwierdzeniem'];
 
-/** Uruchom raz po wklejeniu skryptu: tworzy zakładki. Istniejących danych nie rusza. */
+/** Uruchom po wklejeniu skryptu: tworzy Ustawienia i rozdziela stare zapisy na zakładki. Można uruchamiać wielokrotnie. */
 function konfiguracja() {
   var plik = SpreadsheetApp.getActiveSpreadsheet();
-  if (!plik.getSheetByName(USTAWIENIA)) {
+  var nowy = !plik.getSheetByName(USTAWIENIA);
+  if (nowy) {
     var u = plik.insertSheet(USTAWIENIA);
     u.getRange(1, 1, 2, 6).setValues([
       ['Kod zajęć (nie zmieniać)', 'Nazwa', 'Liczba miejsc', 'Zapisy otwarte', 'Informacje do e-maila', 'E-mail organizatora'],
@@ -25,23 +30,29 @@ function konfiguracja() {
       SpreadsheetApp.newDataValidation().requireValueInList(['TAK', 'NIE'], true).build());
     u.setFrozenRows(1);
   }
-  if (!plik.getSheetByName(ZGLOSZENIA)) {
-    var z = plik.insertSheet(ZGLOSZENIA);
-    z.getRange(1, 1, 1, 11).setValues([[
-      'Data zgłoszenia', 'Kod zajęć', 'Uczestnik', 'Wiek', 'Style pływania', 'Rodzic / opiekun',
-      'Telefon', 'E-mail', 'Zgoda', 'Status', 'E-mail z potwierdzeniem']]);
-    z.getRange('J2:J1000').setDataValidation(
-      SpreadsheetApp.newDataValidation().requireValueInList([ZAPISANY, REZYGNACJA], true).build());
-    z.setFrozenRows(1);
-  }
   SpreadsheetApp.flush();
 
-  // Próba poczty: konto Google bez Gmaila (np. adres we własnej domenie) nie może wysyłać e-maili ze skryptu.
-  var organizator = String(plik.getSheetByName(USTAWIENIA).getRange('F2').getValue()).trim();
-  if (!mail_(organizator, 'Zapisy MBSM: poczta działa', ['To próbna wiadomość ze skryptu zapisów. Potwierdzenia dla rodziców będą wysyłane z tego konta.'])) {
-    throw new Error('Arkusz jest gotowy, ale to konto Google nie może wysyłać e-maili. Napisz o tym Claude.');
+  if (nowy) {
+    // Próba poczty: konto Google bez Gmaila (np. adres we własnej domenie) nie może wysyłać e-maili ze skryptu.
+    var organizator = String(plik.getSheetByName(USTAWIENIA).getRange('F2').getValue()).trim();
+    if (!mail_(organizator, 'Zapisy MBSM: poczta działa', ['To próbna wiadomość ze skryptu zapisów. Potwierdzenia dla uczestników będą wysyłane z tego konta.'])) {
+      throw new Error('Arkusz jest gotowy, ale to konto Google nie może wysyłać e-maili. Napisz o tym Claude.');
+    }
   }
-  console.log('Gotowe. Próbny e-mail wysłany na ' + organizator + '.');
+
+  // Zapisy ze starej, wspólnej zakładki trafiają do osobnych zakładek wydarzeń.
+  var blokada = LockService.getScriptLock();
+  blokada.waitLock(20000);
+  try {
+    plik.getSheetByName(USTAWIENIA).getDataRange().getValues().slice(1).forEach(function (w) {
+      var z = zajecia_(String(w[0]).trim());
+      if (z && stareZgloszenia_(z.kod).length) przenies_(z);
+    });
+    SpreadsheetApp.flush();
+  } finally {
+    blokada.releaseLock();
+  }
+  console.log('Gotowe.');
 }
 
 /** Wolne miejsca: ?zajecia=<kod>. */
@@ -62,7 +73,7 @@ function doPost(e) {
   if (!zgl) return json_({ ok: false, error: 'invalid' });
 
   var z, wiersz, wolne;
-  var arkusz = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ZGLOSZENIA);
+  var arkusz;
   // Blokada: dwa zgłoszenia naraz nie zajmą tego samego ostatniego miejsca.
   var blokada = LockService.getScriptLock();
   if (!blokada.tryLock(20000)) return json_({ ok: false, error: 'busy' });
@@ -71,14 +82,22 @@ function doPost(e) {
     if (!z || !z.otwarte) return json_({ ok: false, error: 'closed' });
     var zapisani = aktywne_(z.kod);
     var powtorka = zapisani.some(function (r) {
-      return norm_(r[2]) === norm_(zgl.uczestnik) && norm_(r[7]) === norm_(zgl.email);
+      return norm_(r['Uczestnik']) === norm_(zgl.uczestnik) && norm_(r['E-mail']) === norm_(zgl.email);
     });
     if (powtorka) return json_({ ok: false, error: 'duplicate' });
     if (zapisani.length >= z.limit) return json_({ ok: false, error: 'full' });
-    wiersz = arkusz.getLastRow() + 1;
-    arkusz.getRange(wiersz, 1, 1, 11).setValues([[
-      new Date(), z.kod, tekst_(zgl.uczestnik), zgl.wiek, zgl.dorosly ? '' : zgl.style.join(', ') || 'nie zaznaczono',
-      tekst_(zgl.dorosly ? zgl.oswiadczenia : zgl.opiekun), tekst_(zgl.telefon), tekst_(zgl.email), 'TAK', ZAPISANY, '']]);
+    arkusz = przenies_(z, zgl.dorosly);
+    var rekord = {
+      'Data zgłoszenia': new Date(), 'Uczestnik': zgl.uczestnik, 'Telefon': zgl.telefon, 'E-mail': zgl.email,
+      'Zgoda': 'TAK', 'Status': ZAPISANY,
+    };
+    if (zgl.dorosly) rekord['Potwierdzenia'] = zgl.oswiadczenia;
+    else {
+      rekord['Wiek'] = zgl.wiek;
+      rekord['Style pływania'] = zgl.style.join(', ') || 'nie zaznaczono';
+      rekord['Rodzic / opiekun'] = zgl.opiekun;
+    }
+    wiersz = dopisz_(arkusz, rekord);
     SpreadsheetApp.flush();
     wolne = z.limit - zapisani.length - 1;
   } finally {
@@ -87,8 +106,8 @@ function doPost(e) {
 
   // Zgłoszenie jest już zapisane: błąd poczty nie może go cofnąć.
   var wyslano = potwierdzenie_(z, zgl, d.lang === 'en');
-  arkusz.getRange(wiersz, 11).setValue(wyslano ? 'wysłany' : 'NIE WYSŁANO');
-  powiadomienie_(z, zgl, wolne);
+  arkusz.getRange(wiersz, kolumna_(arkusz, 'E-mail z potwierdzeniem')).setValue(wyslano ? 'wysłany' : 'NIE WYSŁANO');
+  powiadomienie_(z, zgl, wolne, arkusz);
   return json_({ ok: true, left: wolne, mail: wyslano });
 }
 
@@ -111,10 +130,112 @@ function zajecia_(kod) {
 
 /** Zgłoszenia zajmujące miejsce (wszystkie poza „Rezygnacja”). */
 function aktywne_(kod) {
-  var wiersze = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ZGLOSZENIA).getDataRange().getValues();
-  return wiersze.slice(1).filter(function (r) {
-    return String(r[1]).trim() === kod && norm_(r[9]) !== norm_(REZYGNACJA);
+  var arkusz = zakladka_(kod);
+  return (arkusz ? rekordy_(arkusz) : []).concat(stareZgloszenia_(kod)).filter(function (r) {
+    return czysty_(r['Uczestnik']) && norm_(r['Status']) !== norm_(REZYGNACJA);
   });
+}
+
+/** Zakładka wydarzenia. Pamiętana po numerze, więc można zmieniać jej nazwę. */
+function zakladka_(kod) {
+  var id = PropertiesService.getScriptProperties().getProperty('zakladka:' + kod);
+  if (!id) return null;
+  return SpreadsheetApp.getActiveSpreadsheet().getSheets().filter(function (s) { return String(s.getSheetId()) === id; })[0] || null;
+}
+
+function nowaZakladka_(z, dorosli) {
+  var plik = SpreadsheetApp.getActiveSpreadsheet();
+  // Nazwa z Ustawień bez znaków niedozwolonych. Zajęta (np. zakładka dodana ręcznie) = kolejny numer.
+  var baza = ('Zapisy – ' + z.nazwa).replace(/[\[\]*?:\/\\']/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+  var nazwa = baza;
+  for (var n = 2; plik.getSheetByName(nazwa); n++) nazwa = baza + ' (' + n + ')';
+  var kolumny = dorosli ? KOLUMNY_DOROSLI : KOLUMNY;
+  var a = plik.insertSheet(nazwa, plik.getSheets().length);
+  a.getRange(1, 1, 1, kolumny.length).setValues([kolumny]).setFontWeight('bold');
+  a.getRange(2, kolumny.indexOf('Status') + 1, 999, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList([ZAPISANY, REZYGNACJA], true).build());
+  a.setFrozenRows(1);
+  PropertiesService.getScriptProperties().setProperty('zakladka:' + z.kod, String(a.getSheetId()));
+  return a;
+}
+
+/** Zakładka wydarzenia (w razie potrzeby nowa) z dopisanymi zapisami ze starej listy. Wywołuj tylko pod blokadą. */
+function przenies_(z, dorosli) {
+  var stare = stareZgloszenia_(z.kod);
+  var arkusz = zakladka_(z.kod) || nowaZakladka_(z, stare.length ? stare[0].dorosly : dorosli);
+  if (stare.length) {
+    var lista = stare[0].arkusz, nr = stare[0].znacznik;
+    if (lista.getMaxColumns() < nr) lista.insertColumnsAfter(lista.getMaxColumns(), nr - lista.getMaxColumns());
+    lista.getRange(1, nr).setValue(PRZENIESIONE);
+  }
+  stare.forEach(function (r) {
+    var rekord = {};
+    KOLUMNY.concat('Potwierdzenia').forEach(function (k) { if (r[k] !== undefined && r[k] !== '') rekord[k] = r[k]; });
+    dopisz_(arkusz, rekord);
+    // Wiersz w starej zakładce zostaje, tylko oznaczony: nie policzy się i nie przeniesie drugi raz.
+    r.arkusz.getRange(r.wiersz, r.znacznik).setValue(arkusz.getName());
+  });
+  return arkusz;
+}
+
+/** Zapisy ze starej, wspólnej zakładki, których jeszcze nie przeniesiono. */
+function stareZgloszenia_(kod) {
+  var arkusz = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ZGLOSZENIA);
+  if (!arkusz || !arkusz.getLastRow()) return [];
+  var dane = arkusz.getDataRange().getValues();
+  var znacznik = dane[0].indexOf(PRZENIESIONE);
+  if (znacznik < 0) znacznik = Math.max(11, dane[0].length);
+  return dane.map(function (r, i) {
+    var dorosly = r[5] === 'Potwierdzenia zaznaczone' || /: TAK$/.test(r[5]); // zależnie od wersji skryptu
+    var o = {
+      kod: String(r[1]).trim(), przeniesiony: !!r[znacznik], arkusz: arkusz, wiersz: i + 1, znacznik: znacznik + 1, dorosly: dorosly,
+      'Data zgłoszenia': r[0], 'Uczestnik': r[2], 'Telefon': r[6], 'E-mail': r[7], 'Zgoda': r[8], 'Status': r[9], 'E-mail z potwierdzeniem': r[10],
+    };
+    if (dorosly) o['Potwierdzenia'] = r[5];
+    else { o['Wiek'] = r[3]; o['Style pływania'] = r[4]; o['Rodzic / opiekun'] = r[5]; }
+    return o;
+  }).slice(1).filter(function (o) { return o.kod === kod && !o.przeniesiony && czysty_(o['Uczestnik']); });
+}
+
+/** Wiersze zakładki wydarzenia jako obiekty { nagłówek: wartość }. */
+function rekordy_(arkusz) {
+  var dane = arkusz.getDataRange().getValues();
+  var naglowki = naglowki_(dane[0]);
+  return dane.slice(1).map(function (r) {
+    var o = {};
+    naglowki.forEach(function (n, i) { if (n && !(n in o)) o[n] = r[i]; });
+    return o;
+  });
+}
+
+/** Bez tych nagłówków nie da się policzyć miejsc: lepiej błąd niż zapisy ponad limit. */
+function naglowki_(wiersz) {
+  var n = wiersz.map(czysty_);
+  ['Uczestnik', 'E-mail', 'Status'].forEach(function (k) {
+    if (n.indexOf(k) < 0) throw new Error('W pierwszym wierszu zakładki brakuje nagłówka „' + k + '”.');
+  });
+  return n;
+}
+
+/** Numer kolumny o danym nagłówku; brakującą dopisuje na końcu. */
+function kolumna_(arkusz, nazwa) {
+  var szer = arkusz.getLastColumn();
+  var i = naglowki_(arkusz.getRange(1, 1, 1, szer).getValues()[0]).indexOf(nazwa);
+  if (i >= 0) return i + 1;
+  if (arkusz.getMaxColumns() <= szer) arkusz.insertColumnsAfter(szer, 1);
+  arkusz.getRange(1, szer + 1).setValue(nazwa);
+  return szer + 1;
+}
+
+function dopisz_(arkusz, rekord) {
+  var nr = Object.keys(rekord).map(function (k) { return [kolumna_(arkusz, k), rekord[k]]; });
+  var wiersz = arkusz.getLastRow() + 1;
+  var pola = [];
+  for (var i = 0; i < arkusz.getLastColumn(); i++) pola.push('');
+  nr.forEach(function (p) { pola[p[0] - 1] = typeof p[1] === 'string' ? tekst_(p[1]) : p[1]; });
+  if (wiersz > arkusz.getMaxRows()) arkusz.insertRowsAfter(arkusz.getMaxRows(), 100);
+  arkusz.getRange(wiersz, 1, 1, pola.length).setValues([pola]);
+  return wiersz;
 }
 
 function sprawdz_(d) {
@@ -155,7 +276,7 @@ function potwierdzenie_(z, zgl, en) {
   return mail_(zgl.email, (en ? 'Registration confirmed: ' : 'Potwierdzenie zapisu: ') + z.nazwa, tresc, z.organizator);
 }
 
-function powiadomienie_(z, zgl, wolne) {
+function powiadomienie_(z, zgl, wolne, arkusz) {
   if (!z.organizator) return;
   mail_(z.organizator, 'Nowy zapis: ' + zgl.uczestnik + ' (wolnych miejsc: ' + wolne + ')', [
     z.nazwa, ''].concat(zgl.dorosly
@@ -164,7 +285,7 @@ function powiadomienie_(z, zgl, wolne) {
       'Style: ' + (zgl.style.join(', ') || 'nie zaznaczono'), 'Rodzic / opiekun: ' + zgl.opiekun], [
     'Telefon: ' + zgl.telefon, 'E-mail: ' + zgl.email, '',
     'Wolnych miejsc: ' + wolne + ' z ' + z.limit,
-    'Lista: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()]), zgl.email);
+    'Lista: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '#gid=' + arkusz.getSheetId()]), zgl.email);
 }
 
 function mail_(do_, temat, linie, odpowiedz) {
