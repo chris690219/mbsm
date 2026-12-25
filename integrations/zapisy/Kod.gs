@@ -71,8 +71,7 @@ function doPost(e) {
     if (!z || !z.otwarte) return json_({ ok: false, error: 'closed' });
     var zapisani = aktywne_(z.kod);
     var powtorka = zapisani.some(function (r) {
-      return norm_(r[2]) === norm_(zgl.uczestnik)
-        && (zgl.email ? norm_(r[7]) === norm_(zgl.email) : norm_(r[6]) === norm_(zgl.telefon));
+      return norm_(r[2]) === norm_(zgl.uczestnik) && norm_(r[7]) === norm_(zgl.email);
     });
     if (powtorka) return json_({ ok: false, error: 'duplicate' });
     if (zapisani.length >= z.limit) return json_({ ok: false, error: 'full' });
@@ -87,8 +86,8 @@ function doPost(e) {
   }
 
   // Zgłoszenie jest już zapisane: błąd poczty nie może go cofnąć.
-  var wyslano = zgl.email ? potwierdzenie_(z, zgl, d.lang === 'en') : false;
-  arkusz.getRange(wiersz, 11).setValue(wyslano ? 'wysłany' : zgl.email ? 'NIE WYSŁANO' : 'brak e-maila');
+  var wyslano = potwierdzenie_(z, zgl, d.lang === 'en');
+  arkusz.getRange(wiersz, 11).setValue(wyslano ? 'wysłany' : 'NIE WYSŁANO');
   powiadomienie_(z, zgl, wolne);
   return json_({ ok: true, left: wolne, mail: wyslano });
 }
@@ -127,20 +126,18 @@ function sprawdz_(d) {
       .filter(function (s, i, a) { return Object.prototype.hasOwnProperty.call(STYLE, s) && a.indexOf(s) === i; })
       .map(function (s) { return STYLE[s]; }),
   };
-  // Formularz dla dorosłych: bez wieku, stylów i opiekuna; e-mail nieobowiązkowy.
+  // Formularz dla dorosłych: bez wieku, stylów i opiekuna.
   z.dorosly = d.forma === 'adult';
   if (z.dorosly) {
     z.wiek = '';
     z.oswiadczenia = (Array.isArray(d.oswiadczenia) ? d.oswiadczenia : []).slice(0, 5)
       .map(function (o) { return czysty_(o).slice(0, 100) + ': TAK'; }).join('; ');
-    if (d.bezEmaila === true) z.email = '';
   }
   var cyfry = z.telefon.replace(/\D/g, '').length;
   var ok = imie.test(z.uczestnik)
     && (z.dorosly || (imie.test(z.opiekun) && z.wiek % 1 === 0 && z.wiek >= 1 && z.wiek <= 99))
     && /^\+?[\d ()\-]+$/.test(z.telefon) && cyfry >= 9 && cyfry <= 15
-    && ((z.dorosly && !z.email)
-      || (z.email.length <= 120 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(z.email)))
+    && z.email.length <= 120 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(z.email)
     && d.zgoda === true;
   return ok ? z : null;
 }
@@ -165,7 +162,7 @@ function powiadomienie_(z, zgl, wolne) {
     ? ['Uczestnik: ' + zgl.uczestnik, zgl.oswiadczenia]
     : ['Uczestnik: ' + zgl.uczestnik + ', wiek ' + zgl.wiek,
       'Style: ' + (zgl.style.join(', ') || 'nie zaznaczono'), 'Rodzic / opiekun: ' + zgl.opiekun], [
-    'Telefon: ' + zgl.telefon, 'E-mail: ' + (zgl.email || 'brak'), '',
+    'Telefon: ' + zgl.telefon, 'E-mail: ' + zgl.email, '',
     'Wolnych miejsc: ' + wolne + ' z ' + z.limit,
     'Lista: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()]), zgl.email);
 }
