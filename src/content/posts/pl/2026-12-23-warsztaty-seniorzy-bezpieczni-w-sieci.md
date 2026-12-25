@@ -24,7 +24,7 @@ Podczas siedmiu 2-godzinnych spotkań uczymy:
 
 ## Zapisy
 
-Zadzwoń lub napisz już dziś, aby zarezerwować miejsce:
+Wypełnij [formularz zapisów](../../kalendarz/warsztaty-seniorzy-bezpieczni-w-sieci-styczen-2027/zapisy/), zadzwoń lub napisz już dziś, aby zarezerwować miejsce:
 
 - telefon: [789 945 309](tel:+48789945309)
 - e-mail: [s.borek@mbsm.org.pl](mailto:s.borek@mbsm.org.pl)

@@ -24,7 +24,7 @@ Over seven 2-hour sessions we teach:
 
 ## Booking
 
-Call or write today to book your place:
+Fill in the [registration form](../../calendar/seniors-safe-online-workshops-january-2027/signup/), call or write today to book your place:
 
 - phone: [+48 789 945 309](tel:+48789945309)
 - e-mail: [s.borek@mbsm.org.pl](mailto:s.borek@mbsm.org.pl)

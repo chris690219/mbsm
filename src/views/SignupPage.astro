@@ -14,7 +14,10 @@ const altHref = (tr && signupHref(tr)) || route(other, 'calendar');
 const styles = ['kraul', 'zabka', 'grzbiet', 'delfin'] as const;
 const msg = Object.fromEntries((['checking', 'left', 'full', 'closed', 'sending', 'duplicate', 'invalid', 'phoneInvalid', 'error', 'okMail', 'okNoMail'] as const)
   .map((k) => [k, t(lang, `signup.${k}`)]));
-if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.data.signupNote}`;
+const adult = e.data.signupForm === 'adult';
+if (adult) for (const k of ['duplicate', 'invalid', 'okMail', 'okNoMail', 'okNoAddress'] as const) msg[k] = t(lang, `signup.adult.${k}`);
+const phone = e.data.signupPhone ?? org.phone;
+if (e.data.signupNote) for (const k of ['okMail', 'okNoMail', 'okNoAddress']) if (msg[k]) msg[k] += ` ${e.data.signupNote}`;
 ---
 <Base lang={lang} title={`${t(lang, 'signup.title')}: ${e.data.title}`} description={e.data.summary} altHref={altHref}>
   <div class="container section prose">
@@ -24,45 +27,49 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
       <dt>{t(lang, 'cal.when')}</dt><dd><EventWhen event={e} lang={lang} /></dd>
       <dt>{t(lang, 'cal.where')}</dt><dd>{e.data.place}</dd>
     </dl>
+    {e.data.signupFor && <p class="lead">{e.data.signupFor}</p>}
 
     <p class="status" id="status" role="status" tabindex="-1">{t(lang, 'signup.checking')}</p>
     <noscript><p class="status">{t(lang, 'signup.noscript')}</p></noscript>
 
-    <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-msg={JSON.stringify(msg)}>
+    <form id="signup" data-endpoint={org.signupUrl} data-key={e.data.key} data-lang={lang} data-adult-fallback={adult ? org.email : undefined} data-msg={JSON.stringify(msg)}>
       <p class="meta">{t(lang, 'signup.required')}</p>
       <fieldset>
-        <legend>{t(lang, 'signup.participant')}</legend>
+        <legend>{t(lang, adult ? 'signup.adult.participant' : 'signup.participant')}</legend>
         <label for="uczestnik">{t(lang, 'signup.name')} *</label>
-        <input id="uczestnik" name="uczestnik" type="text" required minlength="3" maxlength="80" autocomplete="off" />
+        <input id="uczestnik" name="uczestnik" type="text" required minlength="3" maxlength="80" autocomplete={adult ? 'name' : 'off'} />
         <label for="wiek">{t(lang, 'signup.age')} *</label>
-        <input id="wiek" name="wiek" class="short" type="number" inputmode="numeric" required min="1" max="99" step="1" />
-        <div role="group" aria-labelledby="style-l" aria-describedby="style-h">
+        <input id="wiek" name="wiek" class="short" type="number" inputmode="numeric" required min={e.data.signupMinAge} max="99" step="1" />
+        {!adult && <div role="group" aria-labelledby="style-l" aria-describedby="style-h">
           <p class="label" id="style-l">{t(lang, 'signup.styles')}</p>
           <p class="hint" id="style-h">{t(lang, 'signup.stylesHint')}</p>
           <div class="checks">
             {styles.map((s) => <label class="check"><input type="checkbox" name="style" value={s} /> {t(lang, `signup.style.${s}`)}</label>)}
           </div>
-        </div>
+        </div>}
       </fieldset>
       <fieldset>
-        <legend>{t(lang, 'signup.guardian')}</legend>
-        <label for="opiekun">{t(lang, 'signup.name')} *</label>
-        <input id="opiekun" name="opiekun" type="text" required minlength="3" maxlength="80" autocomplete="name" />
+        <legend>{t(lang, adult ? 'signup.adult.contact' : 'signup.guardian')}</legend>
+        {!adult && <>
+          <label for="opiekun">{t(lang, 'signup.name')} *</label>
+          <input id="opiekun" name="opiekun" type="text" required minlength="3" maxlength="80" autocomplete="name" />
+        </>}
         <label for="telefon">{t(lang, 'signup.phone')} *</label>
         <input id="telefon" name="telefon" type="tel" value="+48 " required maxlength="30" autocomplete="tel" />
-        <label for="email">{t(lang, 'signup.email')} *</label>
-        <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" />
+        <label for="email">{adult ? t(lang, 'signup.adult.emailOptional') : `${t(lang, 'signup.email')} *`}</label>
+        {adult && <p class="hint" id="email-h">{t(lang, 'signup.adult.emailHint')}</p>}
+        <input id="email" name="email" type="email" required={!adult} aria-describedby={adult ? 'email-h' : undefined} maxlength="120" autocomplete="email" />
       </fieldset>
       <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
       <label class="check consent">
         <input type="checkbox" name="zgoda" required />
-        <span>{t(lang, 'signup.consent')} <a href={route(lang, 'privacy')} target="_blank">{t(lang, 'nav.privacy')}<span class="sr"> ({t(lang, 'a11y.newTab')})</span></a>. *</span>
+        <span>{t(lang, adult ? 'signup.adult.consent' : 'signup.consent')} <a href={route(lang, 'privacy')} target="_blank">{t(lang, 'nav.privacy')}<span class="sr"> ({t(lang, 'a11y.newTab')})</span></a>. *</span>
       </label>
       <p class="problem" id="problem" role="alert"></p>
       <button class="btn" type="submit">{t(lang, 'signup.submit')}</button>
     </form>
 
-    <p>{t(lang, 'signup.help')} <a href={`tel:${org.phone.replaceAll(' ', '')}`}>{org.phone}</a>, <a href={`mailto:${org.email}`}>{org.email}</a></p>
+    <p>{t(lang, 'signup.help')} <a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>, <a href={`mailto:${org.email}`}>{org.email}</a></p>
     <p><a href={eventHref(e)}>← {t(lang, 'cal.event')}: {e.data.title}</a></p>
   </div>
 </Base>
@@ -74,7 +81,7 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
   const problem = document.querySelector<HTMLElement>('#problem')!;
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const phone = form.querySelector<HTMLInputElement>('#telefon')!;
-  const { endpoint, key, lang } = form.dataset as Record<string, string>;
+  const { endpoint, key, lang, adultFallback } = form.dataset as Record<string, string>;
   const msg = JSON.parse(form.dataset.msg!) as Record<string, string>;
 
   /** Komunikat zamiast formularza (koniec miejsc, zapisy zamknięte, sukces). */
@@ -108,6 +115,10 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
     ev.preventDefault();
     if (button.disabled) return;
     const f = new FormData(form);
+    // Dorosły zapisuje się sam: skrypt wymaga opiekuna i e-maila, więc opiekun = uczestnik,
+    // a bez e-maila potwierdzenie trafia do organizatora (docs/zapisy.md).
+    const email = String(f.get('email')).trim() || adultFallback;
+    const noAddress = !!adultFallback && email === adultFallback;
     const label = button.textContent;
     problem.textContent = '';
     button.disabled = true;
@@ -119,12 +130,12 @@ if (e.data.signupNote) for (const k of ['okMail', 'okNoMail']) msg[k] += ` ${e.d
         body: JSON.stringify({
           zajecia: key, lang,
           uczestnik: f.get('uczestnik'), wiek: Number(f.get('wiek')), style: f.getAll('style'),
-          opiekun: f.get('opiekun'), telefon: normalizePhone(phone.value), email: f.get('email'),
+          opiekun: f.get(adultFallback ? 'uczestnik' : 'opiekun'), telefon: normalizePhone(phone.value), email,
           zgoda: f.get('zgoda') === 'on', website: f.get('website'),
         }),
       });
       const r = await res.json();
-      if (r.ok) finish(r.mail ? msg.okMail : msg.okNoMail, 'ok', true);
+      if (r.ok) finish(noAddress ? msg.okNoAddress : r.mail ? msg.okMail : msg.okNoMail, 'ok', true);
       else if (r.error === 'duplicate') finish(msg.duplicate, 'ok', true);
       else if (r.error === 'full' || r.error === 'closed') finish(msg[r.error], 'stop', true);
       else problem.textContent = r.error === 'invalid' ? msg.invalid : msg.error;
