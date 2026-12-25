@@ -35,8 +35,8 @@ export const board = [
 /** Partnerzy na stronie głównej (logo w src/assets/partners/). */
 export const partners: { name: string; url: string; logo: ImageMetadata }[] = [
   { name: 'Gmina Kosakowo', url: 'https://gminakosakowo.pl', logo: logoKosakowo },
-  { name: 'Jit Team', url: 'https://jit.team', logo: logoJit },
   { name: 'Gas Storage Poland', url: 'https://ipi.gasstoragepoland.pl', logo: logoGsp },
+  { name: 'Jit Team', url: 'https://jit.team', logo: logoJit },
   { name: 'Ticada', url: 'https://ticada.pl', logo: logoTicada },
 ];
 
