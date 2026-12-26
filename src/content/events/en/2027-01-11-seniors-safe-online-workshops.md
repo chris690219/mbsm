@@ -6,6 +6,7 @@ title: "“Seniors – Safe Online” workshops"
 start: 2027-01-11
 end: 2027-01-24T23:59:00+01:00
 allDay: true
+color: green
 place: "Kosakowo municipality"
 summary: "Free workshops for residents of the Kosakowo municipality aged 55 and over. Seven 2-hour sessions. Booking: tel. +48 789 945 309, e-mail s.borek@mbsm.org.pl."
 tags: ["Seniorzy"]

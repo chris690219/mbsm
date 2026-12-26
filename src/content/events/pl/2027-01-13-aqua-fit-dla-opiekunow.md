@@ -8,6 +8,7 @@ end: 2027-01-13T21:00:00+01:00
 repeat:
   freq: weekly
   until: 2027-06-30
+color: pink
 place: "Pływalnia ACS AMW Gdynia"
 summary: "Zajęcia Aqua Fit dla rodziców i opiekunów osób z niepełnosprawnościami. W każdą środę 20:00–21:00, od 13 stycznia (start po przerwie świątecznej) do końca czerwca 2027. Kontakt: tel. 509 412 001, e-mail s.borek@mbsm.org.pl."
 tags: ["Projekt Wytchnieniowy"]

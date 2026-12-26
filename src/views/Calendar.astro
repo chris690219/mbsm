@@ -22,6 +22,7 @@ const data = events.flatMap((e) => occurrences(e).map((o) => ({
   title: e.data.title,
   href: eventHref(e),
   place: e.data.place,
+  color: e.data.color,
   from: localDay(o.start),
   to: localDay(o.end),
   time: e.data.allDay ? '' : timeFmt(o.start),
@@ -62,14 +63,14 @@ const ui = {
       <h2>{t(lang, 'upcoming')}</h2>
       {upcoming.length === 0 ? <p>{t(lang, 'noUpcoming')}</p> : (
         <ul class="grid plain">{upcoming.map((e) => (
-          <li class="card"><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p></li>
+          <li class={`card ev-card ev-${e.data.color}`}><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p></li>
         ))}</ul>
       )}
       {past.length > 0 && (
         <>
           <h2>{t(lang, 'past')}</h2>
           <ul class="grid plain">{past.map((e) => (
-            <li class="card"><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p>{photos.get(e.id)! > 0 && <p><a href={eventHref(e)}>{t(lang, 'gallery.related')} →</a></p>}</li>
+            <li class={`card ev-card ev-${e.data.color}`}><p class="meta"><EventWhen event={e} lang={lang} /> · {e.data.place}</p><h3><a href={eventHref(e)}>{e.data.title}</a></h3><p>{e.data.summary}</p>{photos.get(e.id)! > 0 && <p><a href={eventHref(e)}>{t(lang, 'gallery.related')} →</a></p>}</li>
           ))}</ul>
         </>
       )}
@@ -79,7 +80,7 @@ const ui = {
   <script type="application/json" id="cal-data" set:html={JSON.stringify({ lang, events: data, ui })} />
 </Base>
 <script>
-  type E = { title: string; href: string; place: string; from: string; to: string; time: string };
+  type E = { title: string; href: string; place: string; color: string; from: string; to: string; time: string };
   const { lang, events, ui } = JSON.parse(document.getElementById('cal-data')!.textContent!) as { lang: string; events: E[]; ui: Record<string, string> };
   const loc = lang === 'pl' ? 'pl-PL' : 'en-GB';
   const month = document.querySelector<HTMLElement>('[data-month]')!;
@@ -127,7 +128,7 @@ const ui = {
       if (evs.length) td.classList.add('has-events');
       const label = new Date(Date.UTC(y, m, d)).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
       td.innerHTML = `<span class="day" aria-label="${label}">${d}</span>` +
-        evs.slice(0, 3).map((e) => `<a class="chip" href="${e.href}" title="${esc(e.title)}">${e.time && e.from === k ? `<b>${e.time}</b> ` : ''}${esc(e.title)}</a>`).join('') +
+        evs.slice(0, 3).map((e) => `<a class="chip ev-${e.color}" href="${e.href}" title="${esc(e.title)}">${e.time && e.from === k ? `<b>${e.time}</b> ` : ''}${esc(e.title)}</a>`).join('') +
         (evs.length > 3 ? `<span class="more">+${evs.length - 3} ${ui.more}</span>` : '');
       tr.append(td);
       if ((lead + d) % 7 === 0) { body.append(tr); tr = document.createElement('tr'); }
@@ -137,7 +138,7 @@ const ui = {
     const mStart = key(y, m, 1), mEnd = key(y, m, days);
     const inM = events.filter((e) => e.from <= mEnd && e.to >= mStart).sort((a, b) => a.from.localeCompare(b.from));
     const fmt = (k: string) => new Date(k + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'long', timeZone: 'UTC' });
-    list.innerHTML = inM.length ? inM.map((e) => `<li><span class="when">${fmt(e.from)}${e.to !== e.from ? ` – ${fmt(e.to)}` : ''}${e.time ? `, ${e.time}` : ` · ${ui.allDay}`}</span> <a href="${e.href}">${esc(e.title)}</a> <span class="place">· ${esc(e.place)}</span></li>`).join('') : `<li class="none">${ui.none}</li>`;
+    list.innerHTML = inM.length ? inM.map((e) => `<li class="ev-${e.color}"><span class="dot" aria-hidden="true"></span><span class="when">${fmt(e.from)}${e.to !== e.from ? ` – ${fmt(e.to)}` : ''}${e.time ? `, ${e.time}` : ` · ${ui.allDay}`}</span> <a href="${e.href}">${esc(e.title)}</a> <span class="place">· ${esc(e.place)}</span></li>`).join('') : `<li class="none">${ui.none}</li>`;
     history.replaceState(null, '', `#${y}-${pad(m + 1)}`);
   }
   const move = (n: number) => { m += n; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } render(); };
@@ -172,8 +173,15 @@ const ui = {
   .grid-month td:empty { background: #f6f9fd; }
   .grid-month .day { display: inline-block; font-weight: 700; color: var(--navy); min-width: 1.8rem; height: 1.8rem; line-height: 1.8rem; text-align: center; border-radius: 999px; }
   .grid-month .is-today .day { background: var(--orange); color: #fff; }
-  .grid-month .chip { display: block; margin-top: 0.2rem; padding: 0.15rem 0.4rem; border-radius: 5px; background: var(--navy); color: #fff; font-size: 0.8rem; line-height: 1.3; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .grid-month .chip:hover, .grid-month .chip:focus-visible { background: var(--blue); color: #fff; }
+  /* Kolory wydarzeń (pole `color`); biały tekst na każdym z nich ma kontrast ≥ 4.5:1 */
+  .ev-navy { --ev: var(--navy); }
+  .ev-blue { --ev: var(--blue); }
+  .ev-green { --ev: #1b7a3d; }
+  .ev-pink { --ev: #d62a8c; }
+  .ev-card { border-top: 6px solid var(--ev); }
+  .month-list .dot { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.5rem; border-radius: 999px; background: var(--ev); }
+  .grid-month .chip { display: block; margin-top: 0.2rem; padding: 0.15rem 0.4rem; border-radius: 5px; background: var(--ev); color: #fff; font-size: 0.8rem; line-height: 1.3; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid-month .chip:hover, .grid-month .chip:focus-visible { color: #fff; text-decoration: underline; }
   .grid-month .more { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
   .in-month { margin-top: 1.75rem; }
   .month-list li { padding: 0.6rem 0; border-bottom: 1px solid #e3ebf5; }
@@ -183,7 +191,7 @@ const ui = {
   @media (max-width: 40rem) {
     .grid-month td { height: 3.2rem; padding: 0.15rem; text-align: center; }
     .grid-month th { text-align: center; padding: 0.2rem; font-size: 0.75rem; }
-    .grid-month .chip { font-size: 0; height: 0.45rem; width: 0.45rem; padding: 0; margin: 0.15rem auto 0; border-radius: 999px; background: var(--orange); }
+    .grid-month .chip { font-size: 0; height: 0.45rem; width: 0.45rem; padding: 0; margin: 0.15rem auto 0; border-radius: 999px; }
     .grid-month .chip b { display: none; }
     .grid-month .more { display: none; }
     .month-bar h2 { font-size: 1.25rem; min-width: 0; }
