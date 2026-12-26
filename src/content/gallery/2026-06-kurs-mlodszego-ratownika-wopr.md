@@ -10,8 +10,8 @@ photos:
     alt: "Kurs Młodszego Ratownika WOPR dla dzieci z Gminy Kosakowo – zdjęcie 1 z 16"
     altEn: "Junior Lifeguard (WOPR) course for children from Kosakowo – photo 1 of 16"
   - src: ../../assets/gallery/2026-06-kurs-mlodszego-ratownika-wopr/02.jpg
-    alt: "Kurs Młodszego Ratownika WOPR dla dzieci z Gminy Kosakowo – zdjęcie 2 z 16"
-    altEn: "Junior Lifeguard (WOPR) course for children from Kosakowo – photo 2 of 16"
+    alt: "Instruktaż z pływającego pomostu: uczestnicy z żółtymi bojkami słuchają w wodzie przy plaży"
+    altEn: "Briefing from the floating pontoon: participants with yellow buoys listening in the water by the beach"
   - src: ../../assets/gallery/2026-06-kurs-mlodszego-ratownika-wopr/03.jpg
     alt: "Kurs Młodszego Ratownika WOPR dla dzieci z Gminy Kosakowo – zdjęcie 3 z 16"
     altEn: "Junior Lifeguard (WOPR) course for children from Kosakowo – photo 3 of 16"
