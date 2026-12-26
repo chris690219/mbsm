@@ -7,13 +7,13 @@ summary: "A water rescue course leading to the WOPR Junior Lifeguard grade: theo
 group: training
 album: 2026-06-kurs-mlodszego-ratownika-wopr
 photo: 1
-audience: "Children and young people aged 12 and over from Kosakowo municipality who swim very well"
+audience: "Children and young people aged 12 and over who swim well and hold a swimming card"
 when: "Date coming soon in the calendar"
 where: "Theory: MBSM base, ul. Nadmorska 36, Mechelinki. Practice: Mechelinki beach and the Bay of Gdańsk"
 order: 2
 ---
 
-You will learn to help others in the water and to look after your own safety. This is not a learn-to-swim course: you need to be a very good swimmer from the start.
+You will learn to help others in the water and to look after your own safety. This is not a learn-to-swim course: you need to swim well from the start.
 
 ## Course plan
 
@@ -23,14 +23,18 @@ You will learn to help others in the water and to look after your own safety. Th
 
 We will give exact times together with the course date. In bad weather, theory at the base replaces some of the sessions on the water.
 
-## What you need to be able to do
+## Entry requirements
 
-- swim at least three strokes,
+- aged 12 or over by the day the course starts,
+- a Polish swimming card (karta pływacka),
+- no health reasons not to take part, confirmed by a signed statement (a parent or guardian signs for anyone under 18),
+- written consent from a parent or guardian for anyone under 18.
+
+We check swimming skills at the start of the course. You need to:
+
 - swim 50 m in any stroke in 40 seconds or less,
 - swim at least 15 m under water,
 - swim 25 m on your back using only a breaststroke kick.
-
-Participants must be 12 or older by the day the course starts. Anyone under 18 needs written consent from a parent or guardian, who also confirms that there are no health reasons not to take part.
 
 ## What you will learn
 

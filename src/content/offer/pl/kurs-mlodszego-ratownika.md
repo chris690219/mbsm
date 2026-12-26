@@ -7,13 +7,13 @@ summary: "Kurs ratownictwa wodnego na stopień Młodszy Ratownik WOPR: teoria w 
 group: training
 album: 2026-06-kurs-mlodszego-ratownika-wopr
 photo: 1
-audience: "Dzieci i młodzież od 12 lat z gminy Kosakowo, bardzo dobrze pływające"
+audience: "Dzieci i młodzież od 12 lat, dobrze pływające, z kartą pływacką"
 when: "Termin wkrótce w kalendarzu"
 where: "Teoria: baza MBSM, ul. Nadmorska 36, Mechelinki. Praktyka: plaża w Mechelinkach i Zatoka Gdańska"
 order: 2
 ---
 
-Nauczysz się pomagać innym w wodzie i dbać o własne bezpieczeństwo. To nie jest kurs nauki pływania: na starcie trzeba już pływać bardzo dobrze.
+Nauczysz się pomagać innym w wodzie i dbać o własne bezpieczeństwo. To nie jest kurs nauki pływania: na starcie trzeba już dobrze pływać.
 
 ## Plan kursu
 
@@ -23,14 +23,18 @@ Nauczysz się pomagać innym w wodzie i dbać o własne bezpieczeństwo. To nie 
 
 Dokładne godziny podamy razem z terminem kursu. Przy złej pogodzie część zajęć na wodzie zastępuje teoria w bazie.
 
-## Co trzeba umieć na starcie
+## Warunki przyjęcia
 
-- pływać co najmniej trzema stylami,
+- ukończone 12 lat najpóźniej w dniu rozpoczęcia kursu,
+- karta pływacka,
+- brak przeciwwskazań zdrowotnych, potwierdzony oświadczeniem (za osobę niepełnoletnią składa je rodzic lub opiekun),
+- pisemna zgoda rodzica lub opiekuna, jeśli uczestnik jest niepełnoletni.
+
+Na początku kursu sprawdzamy umiejętności pływackie. Trzeba:
+
 - przepłynąć 50 m dowolnym stylem w najwyżej 40 sekund,
 - przepłynąć pod wodą co najmniej 15 m,
 - przepłynąć 25 m na plecach, pracując tylko nogami do żabki.
-
-Uczestnik ma ukończone 12 lat najpóźniej w dniu rozpoczęcia kursu. Osoba niepełnoletnia potrzebuje pisemnej zgody rodzica lub opiekuna oraz jego oświadczenia o braku przeciwwskazań zdrowotnych.
 
 ## Czego się nauczysz
 
