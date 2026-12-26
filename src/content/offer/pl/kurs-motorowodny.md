@@ -8,17 +8,18 @@ group: training
 album: wpis-2020-09-01-sternik-motorowodny
 photo: 0
 audience: "Młodzież od 14 lat i dorośli, także bez doświadczenia na wodzie"
-when: "Od wiosny 2027, od środy do soboty, egzamin w sobotę"
+when: "Od wiosny 2027, od środy do soboty, egzamin w sobotę po południu"
 where: "Teoria: baza MBSM, ul. Nadmorska 36, Mechelinki. Praktyka: Zatoka Gdańska w rejonie Mechelinek"
 order: 4
 ---
 
-Nauczysz się bezpiecznie prowadzić łódź motorową i przygotujesz się do egzaminu na patent sternika motorowodnego. Ćwiczysz od razu na morzu, w rejonie Mechelinek.
+Nauczysz się bezpiecznie prowadzić łódź motorową i przygotujesz się do egzaminu na patent sternika motorowodnego. Praktyka odbywa się na morzu, w rejonie Mechelinek.
 
 ## Plan kursu
 
-- **Środa, czwartek i piątek:** teoria w bazie po południu i wieczorem oraz zajęcia praktyczne na wodzie.
-- **Sobota:** zajęcia i egzamin.
+- **Środa i czwartek:** teoria w bazie, po południu i wieczorem.
+- **Piątek:** dalsza teoria i pierwsze zajęcia praktyczne na wodzie.
+- **Sobota:** od rana ćwiczenie manewrów na wodzie, po południu egzamin.
 
 Dokładne godziny podamy razem z terminami kursów.
 

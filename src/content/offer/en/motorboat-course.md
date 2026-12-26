@@ -8,17 +8,18 @@ group: training
 album: wpis-2020-09-01-sternik-motorowodny
 photo: 0
 audience: "Teenagers aged 14 and over and adults, including complete beginners"
-when: "From spring 2027, Wednesday to Saturday, exam on Saturday"
+when: "From spring 2027, Wednesday to Saturday, exam on Saturday afternoon"
 where: "Theory: MBSM base, ul. Nadmorska 36, Mechelinki. Practice: Bay of Gdańsk near Mechelinki"
 order: 4
 ---
 
-You will learn to handle a motorboat safely and prepare for the Polish motorboat helmsman exam (sternik motorowodny). You practise at sea from the start, in the waters near Mechelinki.
+You will learn to handle a motorboat safely and prepare for the Polish motorboat helmsman exam (sternik motorowodny). Practical sessions take place at sea, in the waters near Mechelinki.
 
 ## Course plan
 
-- **Wednesday, Thursday and Friday:** theory at the base in the afternoon and evening, plus practical sessions on the water.
-- **Saturday:** training and the exam.
+- **Wednesday and Thursday:** theory at the base, in the afternoon and evening.
+- **Friday:** more theory and the first practical session on the water.
+- **Saturday:** manoeuvring practice on the water from the morning, exam in the afternoon.
 
 We will give exact times together with the course dates.
 
